@@ -140,7 +140,7 @@ def inspect():
     contents=(SRC/'r61_text.inc').read_text().split('*/',1)[1]
     assert [int(n) for n in re.findall(r'\d+',contents)]==words
     assert f'g_r61_text[{z.TEXT_WORDS}]' in (SRC/'pro_ui_font_icons.c').read_text()
-    assert "'V','3','.','2','3',' '" in (SRC/'pro_ui_font_icons.c').read_text()
+    assert "'V','3','.','3','0',' '" in (SRC/'pro_ui_font_icons.c').read_text()
     assert f'#define ZH_WORDS {z.TEXT_WORDS}u' in (SRC/'r5_locale.c').read_text()
     assert not set(z.ZH)&z.KEEP
     for i in (24,25,26,28,29,30,31,33,47,48,50,53,56,57,58):
