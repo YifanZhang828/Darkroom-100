@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: GPL-2.0-only
-"""Check V3.23 guide imprints offline against local IANA time-zone data.
+"""Check V3.30 guide imprints offline against local IANA time-zone data.
 
 Python 3.9+ with zoneinfo data and Node.js 18+ are required. From a source
 tree, run python3 -B tests/host64/check_dst322.py or pass --guide FILE.
@@ -20,11 +20,11 @@ import sys
 from datetime import datetime, timedelta, timezone
 from zoneinfo import TZPATH, ZoneInfo
 
-GUIDE = "GFX100S-V3.23-Guide.html"
+GUIDE = "GFX100S-V3.30-Guide.html"
 YEARS = range(2008, 2100)
 MINUTES = (-61, -60, -1, 0, 1, 59, 60)
 MODES = ("DST BY CITY", "STANDARD TIME", "SUMMER TIME")
-# Independent mapping in the order of the 27 enabled V3.23 menu values.
+# Independent mapping in the order of the 27 enabled V3.30 menu values.
 ZONES = (
     "Etc/GMT", "Asia/Shanghai", "Asia/Hong_Kong", "Asia/Taipei", "Asia/Singapore",
     "Asia/Tokyo", "Asia/Seoul", "Asia/Bangkok", "Asia/Kolkata", "Asia/Kathmandu",
@@ -171,7 +171,7 @@ def vectors():
                     key = (index | (mode << 17), t.strftime("%Y-%m-%dT%H:%M"))
                     cases[key] = text
             require(len(cases)-before == (2 + 7*count)*3, f"Coverage gap for {name} {year}")
-    require(changes == 2576 and len(cases) == 69000, "Incomplete V3.23 coverage")
+    require(changes == 2576 and len(cases) == 69000, "Incomplete V3.30 coverage")
     print(f"2008..2099 | 27 zones | {changes} clock changes | "
           f"{changes * 7 * 3} transition labels | {len(cases)-changes * 7 * 3} year-edge labels")
     return cases
@@ -179,7 +179,7 @@ def vectors():
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--guide", type=Path, help="Path to the standalone V3.23 HTML guide")
+    parser.add_argument("--guide", type=Path, help="Path to the standalone V3.30 HTML guide")
     parser.add_argument("--node", default=os.environ.get("NODE", "node"), help="Node.js executable")
     args = parser.parse_args()
     module = load_guide(args.guide or default_path())

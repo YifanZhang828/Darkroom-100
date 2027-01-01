@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: GPL-2.0-only
-"""Exercise the two local V3.23 handouts against an unchanged release ZIP.
+"""Exercise the two local V3.30 handouts against an unchanged release ZIP.
 Run from the source root with Python, Playwright and Chromium installed.
 All writes to a card tree target a new temporary directory.
 """
@@ -26,7 +26,7 @@ def checkwidth(p,width):
     assert p.evaluate("document.documentElement.scrollWidth <= window.innerWidth"), (p.url,width)
 
 def check_card(page,base,card,tmp):
-    path=base/'GFX100S-V3.23-Card-Check.html'
+    path=base/'GFX100S-V3.30-Card-Check.html'
     data=path.read_text()
     expected=json.loads(re.search(r'const expected=(.+?),zip=',data)[1])
     identity=json.loads(re.search(r',zip=(.+?),ids=id',data)[1])
@@ -56,7 +56,7 @@ def check_card(page,base,card,tmp):
         expect(page.locator('#progressCheck') if id_=='progress' else label).to_contain_text(fragment)
     def damage(data):
         return data[:315]+bytes([data[315]^1])+data[316:]
-    upload('zip',card,'pass','V3.23')
+    upload('zip',card,'pass','V3.30')
     other=tmp/'damage.zip'
     other.write_bytes(damage(payload))
     upload('zip',other,'fail','SHA-256')
@@ -136,7 +136,7 @@ def check_card(page,base,card,tmp):
 def check_guide(page,base,screens):
     from tests.replay_v32_navigation import ROWS,LABELS,CROP,ORDER,DATE_CHOICES,Q_CHOICES,BUTTON_NAMES
     from packer.zh_menu import ZH
-    file=base/'GFX100S-V3.23-Guide.html'
+    file=base/'GFX100S-V3.30-Guide.html'
     local_page(page,file)
     model=page.evaluate('guideData')
     assert model['pages']=={
@@ -286,7 +286,7 @@ def check_guide(page,base,screens):
     page.locator('#lang').click();check('返回')
     expect(page.locator('#menu')).to_contain_text('免费开源固件')
     expect(page.locator('#menu')).to_contain_text('作者 Y.Zhang')
-    do('back');check('关于固件 V3.23')
+    do('back');check('关于固件 V3.30')
     expect(page.locator('#tasks input')).to_have_count(13)
     expect(page.locator('#tasks')).to_contain_text('中间两张应为点测')
     for mark in ('SPOT', 'FACE AE', 'STD AE', 'AE WAIT'):

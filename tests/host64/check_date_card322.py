@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: GPL-2.0-only
-"""Offline checks for the V3.23 EXIF and date-back comparison page.
+"""Offline checks for the V3.30 EXIF and date-back comparison page.
 
 Uses synthetic EXIF and a two-colour coordinate chart made by the browser.
 No photos, device or network are needed. A local Chromium is required.
@@ -254,8 +254,8 @@ def main():
         raise SystemExit('Run with Python assertions on')
     if opts.screens:
         opts.screens.mkdir(parents=True,exist_ok=True)
-    doc=(opts.dir/'GFX100S-V3.23-Date-Check.html').read_text(encoding='utf-8')
-    guide=(opts.dir/'GFX100S-V3.23-Guide.html').read_text(encoding='utf-8')
+    doc=(opts.dir/'GFX100S-V3.30-Date-Check.html').read_text(encoding='utf-8')
+    guide=(opts.dir/'GFX100S-V3.30-Guide.html').read_text(encoding='utf-8')
     get_wasm=lambda s:re.findall(r"const clockBytes='([A-Za-z0-9+/=]+)'",s)
     assert len(get_wasm(doc))==1 and get_wasm(doc)==get_wasm(guide)
     menu=json.loads(re.search(r'const guideData=(.*)',guide).group(1))['opt']

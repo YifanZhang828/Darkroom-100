@@ -1,17 +1,21 @@
-# GFX100S V3.23 照片扩展源码
+# GFX100S V3.30 照片扩展源码
 
 **免费开源固件扩展　·　作者 Y.Zhang　·　GPL-2.0-only**
 
-Free and open-source photo extension for the original GFX100S on body firmware 2.13. Y.Zhang is the author of the V3.23 extension. Keep the upstream credits in [main/NOTICE.md](main/NOTICE.md). Fujifilm firmware and third-party model data retain their own terms. For the English operating guide open [Menu field guide](release/GFX100S-V3.23-Guide.html) and select English. The card build has only been tested on computers. Back up your data and keep it off critical shoots.
+Free and open-source photo extension for the original GFX100S on body firmware 2.13. Y.Zhang is the author of the V3.30 extension. Keep the upstream credits in [main/NOTICE.md](main/NOTICE.md). Fujifilm firmware and third-party model data retain their own terms. For the English operating guide open [Menu field guide](release/GFX100S-V3.30-Guide.html) and select English. The card build has only been tested on computers. Back up your data and keep it off critical shoots.
 
-适配初代 GFX100S，官方机身固件 2.13。V3.23 是本 SD 卡扩展的版本。请在电脑上解压源码，用独立的写卡包准备测试。仅构建 photos 配置，未向视频加入功能。
+适配初代 GFX100S，官方机身固件 2.13。V3.30 是本 SD 卡扩展的版本。请在电脑上解压源码，用独立的写卡包准备测试。仅构建 photos 配置，未向视频加入功能。
 
-本版基于 V3.22 的照片配置。版本号 V3.23 只标识 SD 卡扩展。沿用原有的 r5、r64、PRO_R64 和 .R64 接口。Linux 上完成构建与软件回归，尚无本版真机结果。请先备份并用独立空卡，勿用于重要拍摄。使用第三方扩展有设备损坏、数据丢失和保修受影响的风险。
+本版基于 V3.23 的照片配置。版本号 V3.30 只标识 SD 卡扩展。沿用原有的 r5、r64、PRO_R64 和 .R64 接口。Linux 上完成构建与软件回归，尚无本版真机结果。请先备份并用独立空卡，勿用于重要拍摄。使用第三方扩展有设备损坏、数据丢失和保修受影响的风险。
 
-## V3.23 的变化
+## V3.30 的变化
+
+参见 [四款常用胶片与回放测试](main/docs/V330.md)。片号固定，照片菜单顺序按构建配置调整。
+
+## 保留的 V3.23 功能
 
 - 在普通照片取景中，数码实裁达到 **2.0×** 时临时锁定原厂点测光。退回 1.8× 或关闭裁切即恢复当前档的原设定。无需加菜单，也无需配置按键。锁的是测光方式，AE 仍随亮度变化。
-- 理想的首次测试是原厂胶片模拟、A 档、单张 4:3 JPG、固定 ISO，关闭脸部与眼睛识别、重点 AE 和聚焦区域互锁、曝光锁和 35 mm 模式。把输出切回「跟随图像尺寸」。用[五张对照页](release/GFX100S-V3.23-Spot.html)比较自动和手动点测。
+- 理想的首次测试是原厂胶片模拟、A 档、单张 4:3 JPG、固定 ISO，关闭脸部与眼睛识别、重点 AE 和聚焦区域互锁、曝光锁和 35 mm 模式。把输出切回「跟随图像尺寸」。用[五张对照页](release/GFX100S-V3.30-Spot.html)比较自动和手动点测。
 - 点测范围由机身控制。低于 2.0× 保留原厂测光，四种测光的区域和权重没有重新计算。RAW + JPG 共用曝光。单独 RAW、整卷、全幅输出和单独显示辅助框不触发。
 - [本版实现和测试](main/docs/V323.md)说明哪些路径经过模拟，哪些需实机检查。[机身验收单](main/docs/Check-V323.md)提供具体步骤。
 
@@ -20,12 +24,12 @@ Free and open-source photo extension for the original GFX100S on body firmware 2
 - 在 P/S/A/M 照片取景中，默认短按 Q 关闭 LCD 和 EVF，半按快门唤醒。长按约 0.5 秒调用原厂 Q 的短按功能。原厂 Q 需保持分配给快捷菜单。前往「设置 → 按钮/拨盘设置 → Q 键短按」可恢复原厂操作。F2 快捷功能也在此页。
 - 装卷前通过「图像质量设置 → 日期后背与时区」选择固定 GMT 或城市，再设日期后背格式、内容和夏令时。印字用 24 小时制。四个选项随卷锁定。旧卷可在新版继续，使用新日期设置的卷请在新版完成或确认退卷。
 - 普通拍摄选择 52 款实物片中的任意一款，进入单张 JPG 的固定成像设置。无须装卷，可以回放和换片。曝光、ISO、对焦与构图仍可调整。原厂胶片模拟和 9 款数字参照保留原来的调节方法。
-- 装扩展前可用[拍摄时间预检](release/GFX100S-V3.23-Exif-Time.html)选择相机原片或单卷 ZIP。只读取文件头。RAF 只核对内嵌预览。此项无法证明机内印字时能取得相同的时差。
-- [实现细节与验证范围](main/docs/V322.md)列出按键、胶片、日期后背和白平衡补偿的适用条件。机主也可使用[旧版实拍验收单](main/docs/Check-V322.md)中的按键与胶片部分和[日期后背原片对照](release/GFX100S-V3.23-Date-Check.html)核对实际表现。本版没有改动传感器读出或新增视频功能。
+- 装扩展前可用[拍摄时间预检](release/GFX100S-V3.30-Exif-Time.html)选择相机原片或单卷 ZIP。只读取文件头。RAF 只核对内嵌预览。此项无法证明机内印字时能取得相同的时差。
+- [实现细节与验证范围](main/docs/V322.md)列出按键、胶片、日期后背和白平衡补偿的适用条件。机主也可使用[旧版实拍验收单](main/docs/Check-V322.md)中的按键与胶片部分和[日期后背原片对照](release/GFX100S-V3.30-Date-Check.html)核对实际表现。本版没有改动传感器读出或新增视频功能。
 
-## V3.23 菜单操作
+## V3.30 菜单操作
 
-V3.21 移除了旧的五个中间窗口。V3.23 的图像质量设置有 17 行扩展设置，屏幕设置有 10 行。按钮/拨盘设置增加 Q 与 F2 两个直接入口，并提供前拨轮的第二个入口。每一行均从原厂页面打开单个选项列表。保留原厂条目的相对顺序。
+V3.21 移除了旧的五个中间窗口。V3.30 的图像质量设置有 17 行扩展设置，屏幕设置有 10 行。按钮/拨盘设置增加 Q 与 F2 两个直接入口，并提供前拨轮的第二个入口。每一行均从原厂页面打开单个选项列表。保留原厂条目的相对顺序。
 
 1. 普通单张 JPEG、35 mm 格式模式关闭、没有活动整卷时，在「图像质量设置」找到「图像尺寸」。下面依次为「输出尺寸与超采样」和「前拨轮与虚拟定焦」，分别有 4 档及 6 档。英文名称是 FULL FRAME OUTPUT 和 CROP / VIRTUAL LENS。
 2. 用 MENU/OK 或右键打开。选择后按 MENU/OK 保存，按 DISP/BACK 取消。右键打开、左键接受的路径单独测试。返回时停在原设置行。要调节拨轮，请先将输出设为「跟随图像尺寸」。另一处入口位于「设置 → 按钮/拨盘设置」的指令拨盘设置下方，两处共用数值，各自返回。
@@ -35,14 +39,14 @@ V3.21 移除了旧的五个中间窗口。V3.23 的图像质量设置有 17 行�
 - 图像质量设置 → 自定义配方。在原厂胶片模拟、未装卷的状态下试用。四项为「关」「柔和暖调」「清透冷调」「从存储卡载入」。读取用户配方时需提供有效的 `RECIPES/RECIPE.TXT`。机内显示的是操作名称。文件缺失或无效时保留上一次选择。
 - 图像质量设置 → 图像尺寸。L、M、S 各在本档 16:9 之后提供 21:9。I.Q.、我的菜单、Fn、Q 共用选择逻辑。选回任一普通尺寸可关闭宽幅。纯 RAW、35 mm 格式模式、整卷拍摄和专用输出模式会隐藏或限制该选项。请先将「图像质量设置 → 输出尺寸与超采样」设为「跟随图像尺寸」。
 - 21:9 的全宽 JPEG 由机身原生 16:9 加居中裁切生成。原生参数只写入对应档位的 16:9。PSAM 和 C1–C6 分别保留一个内存标记，断电后须重选，机身可能仍停在 16:9。原厂模拟的 RAW + JPEG 保留 RAF。普通实物片和整卷只存 JPG。此分支不包含传感器读出或高速连拍改动。
-- 设置 → 用户设置 → 关于固件 V3.23。信息行只读，依次显示「免费开源固件」「作者 Y.Zhang」「GPL-2.0-only」。机身切到 English 时，对应 SET UP → USER SETTING → ABOUT FIRMWARE V3.23。上游项目和数据文件保留原署名及许可。
-- [双语菜单指南](release/GFX100S-V3.23-Guide.html)提供可交互的路径示例和真机检查清单。[写卡检查](release/GFX100S-V3.23-Card-Check.html)可离线核对写卡包与卡根目录。检查页只能核对发布文件及进度记录。
+- 设置 → 用户设置 → 关于固件 V3.30。信息行只读，依次显示「免费开源固件」「作者 Y.Zhang」「GPL-2.0-only」。机身切到 English 时，对应 SET UP → USER SETTING → ABOUT FIRMWARE V3.30。上游项目和数据文件保留原署名及许可。
+- [双语菜单指南](release/GFX100S-V3.30-Guide.html)提供可交互的路径示例和真机检查清单。[写卡检查](release/GFX100S-V3.30-Card-Check.html)可离线核对写卡包与卡根目录。检查页只能核对发布文件及进度记录。
 
 ## 功能与边界
 
 | 入口 | 范围 | 主要源码 |
 | --- | --- | --- |
-| 胶片模拟 | 52 款胶片和 9 个旧数字参照，原 01–32 位置保留。Q 页显示 V3.23 和两位编号 | lab/looks、r5_films.c |
+| 胶片模拟 | 52 款胶片和 9 个旧数字参照，片号 01–61 保留。Q 页显示 V3.30 和两位编号 | lab/looks、r5_films.c |
 | 整卷胶片、胶片冲洗方式 | 普通单张、整卷、增减感、滤镜、颗粒、日期后背及退出 | r64_roll.c、r31_develop.c、r64_marks.c |
 | 图像尺寸 | 原有 21 项和 3 个 21:9 JPEG 尺寸 | pro_menu_fold.inc、r64_crop.c、r64_wide.c |
 | 数码实裁点测 | 2.0× 起临时锁原厂点测光，退回时使用当前档设定 | r64_crop.c、r64_roll.c |
@@ -50,7 +54,7 @@ V3.21 移除了旧的五个中间窗口。V3.23 的图像质量设置有 17 行�
 | 菜单与关于页 | 原厂页面直达、可选项和返回页校验、旧事件隔离、只读说明 | r32_section.inc、pro_native_menus.c、main/packer/menu_builder.py |
 | 色彩处理、JPEG 画质 | JPG 输出、逐片 HDR 余量和增益图 | r64_gain.c、pro_uhdr_live.inc、r64_ev.inc |
 | 屏幕设置、按键 | 取景辅助、显示与配色、Q 短按和长按、F2 熄屏、半按唤醒 | pro_native_menus.c、main/packer/zh_menu.py |
-| 回放与检查 | 读取拍摄时的片名，兼容符合格式的 V3.22、V3.21、V3.2、V3.1、V3.0 和 R6.4 注释 | r64_name.c、r64_film_note.inc、release/check.html |
+| 回放与检查 | 读取拍摄时的片名，兼容符合格式的 V3.23、V3.22、V3.21、V3.2、V3.1、V3.0 和 R6.4 注释 | r64_name.c、r64_film_note.inc、release/check.html |
 
 源码中的相机端文件名相对 main/payload/src。只在原厂页面中增加相邻的设置行。构建时核对选项标签、入口、父页面、末尾标记和原厂行顺序。中英文文本、入口和设置表按同一编号取值。切换拍照功能时需留意旧选项冲突，包括原厂 35 mm、连拍、合成、回放转换和已经占用图像处理路径的其他模式。菜单指南列出尺寸选择、装卷与恢复步骤。
 
@@ -126,16 +130,16 @@ python3 -B tests6/consistency.py
 ~~~sh
 python3 -B main/patch.py --offline --loader-dir "$GFX_LOADER" --input "$GFX_DAT" --profile photos --output "$PWD/build/local" --keep-build
 python3 -B main/verify.py build/local
-python3 -B tests/host64/release_card.py build/local build/GFX100S-2.13-V3.23-Card.zip
-python3 -B tests/host64/release_card.py build/local build/GFX100S-2.13-V3.23-Card.zip --check
-python3 -B tests/host64/card_failures.py build/local build/GFX100S-2.13-V3.23-Card.zip
+python3 -B tests/host64/release_card.py build/local build/GFX100S-2.13-V3.30-Card.zip
+python3 -B tests/host64/release_card.py build/local build/GFX100S-2.13-V3.30-Card.zip --check
+python3 -B tests/host64/card_failures.py build/local build/GFX100S-2.13-V3.30-Card.zip
 # Playwright + Chromium
-python3 -B tests/host64/check_handbook32.py build/GFX100S-2.13-V3.23-Card.zip
+python3 -B tests/host64/check_handbook32.py build/GFX100S-2.13-V3.30-Card.zip
 # Node.js 18+ and a local copy of IANA zoneinfo
 python3 -B tests/host64/check_dst322.py
 python3 -B tests/host64/check_date_card322.py
 python3 -B tests/host64/check_exif_time322.py
-python3 -B tests/host64/date_back_engine.py --guide release/GFX100S-V3.23-Date-Check.html
+python3 -B tests/host64/date_back_engine.py --guide release/GFX100S-V3.30-Date-Check.html
 ~~~
 
 本版每个执行区使用 520,372 / 524,288 字节，剩余 3,916 字节。独立资源区使用 259,200 / 262,144 字节，剩余 2,944 字节。共享资源区使用 129,280 / 131,072 字节，剩余 1,792 字节。菜单区使用 106,704 / 131,072 字节。HYB2 元数据使用 125,924 / 126,976 字节，剩余 1,052 字节。固定代码和调用表分别剩 132 与 8 字节。部分区域会提示 LOW。静态空间校验无法衡量运行时内存、队列拥塞或真实可靠性。
@@ -218,6 +222,6 @@ python3 -B ../tests/host64/check_date_card322.py --samples ../build/stamps-a --p
 
 主菜单测试从构建目录里的 ffboot.bin 读取实际发布表，并校对源码重建的菜单数据。导航回放从原厂页面的选中行检查实际子表、返回地址与可见窗口，再向菜单控制器发送相应命令。测试框架模拟按键消息、取景和存储服务，设置页从对应表开始。物理按键到系统事件的映射、LCD 和 EVF 的最终画面仍待实机核验。触控与键盘回放能检查状态变化，实机触控校准、硬件时序、画面、按键抖动和写卡表现仍需在机身确认。
 
-另外可用 main/tests/page_walk.py、main/tests/touch_windows.py 和 main/tests/output_dial.py 核对页面滚动、触摸、返回和拨轮的两个入口。跨版本 ARM 续拍需另备原版 V3.21 或 V3.22 源码与构建目录。相关命令见 [V3.23 说明](main/docs/V323.md)。
+另外可用 main/tests/page_walk.py、main/tests/touch_windows.py 和 main/tests/output_dial.py 核对页面滚动、触摸、返回和拨轮的两个入口。跨版本 ARM 续拍需另备原版 V3.21 或 V3.22 源码与构建目录。相关命令见 [V3.30 说明](main/docs/V323.md)。
 
 各回放文件开头列明模拟的相机服务。探测用合成 JPEG 不代表机身实际画质。约束、测试记录和用户实拍清单随电脑工具包提供。

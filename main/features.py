@@ -12,7 +12,7 @@ from dataclasses import dataclass
 from typing import Dict, Iterable, List, Tuple
 
 VERSION = "0.2"
-PHOTO_VERSION = "3.23"
+PHOTO_VERSION = "3.30"
 TARGET_MODEL = "gfx100s"
 TARGET_FW_VERSION = "2.13"
 TARGET_ID = "gfx100s-213"
@@ -1256,7 +1256,7 @@ FEATURES: Dict[str, FeatureGroup] = {
     ),
     "r64": FeatureGroup(
         key="r64",
-        title="V3.23 Photo Edition",
+        title="V3.30 Photo Edition",
         status="experimental",
         required=False,
         summary="Still photos, grouped menus, 50/25 MP, virtual primes, 21:9, 135 and 120 through 6x17, development, date back, film-specific HDR and both displays off.",

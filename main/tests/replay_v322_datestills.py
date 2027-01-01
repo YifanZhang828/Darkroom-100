@@ -118,7 +118,7 @@ def sample(g, plane, handle, profile_data, case, out):
         ex = pic.getexif().get_ifd(0x8769)
         assert pic.size == wh and (ex[0xa002], ex[0xa003]) == wh
         assert ex[0x9003] == time and ex[0x9011] == offset
-        assert b'GFX100S V3.23 / Film %02d / ' % film in ex[0x9286]
+        assert b'GFX100S V3.30 / Film %02d / ' % film in ex[0x9286]
         # Full frame 11648x8736, top 6 and left 8 RAW guard samples.
         iy = top - 6 - (8736 - wh[1])//2
         assert 0 <= iy <= wh[1] - count

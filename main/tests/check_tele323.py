@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: GPL-2.0-only
-"""Independent still-crop oracle and application-only ARM checks for the V3.23 extension.
+"""Independent still-crop oracle and application-only ARM checks for the V3.30 extension.
 
 Only our application's named A/B ELF files are loaded in blank simulated memory.
 No card, firmware, raw dump, manifest, stored profiles or external calls are used.
@@ -300,7 +300,7 @@ def main():
     parser.add_argument("--source",required=True,type=Path,help="project root, work or main")
     parser.add_argument("--lib",type=Path,default=os.environ.get("GFX_UNICORN_LIB"),
                         help="Unicorn 2 shared library (defaults to GFX_UNICORN_LIB)")
-    parser.add_argument("--baseline322",action="store_true",help="no V3.23 classifier; V3.22 geometry only")
+    parser.add_argument("--baseline322",action="store_true",help="no V3.30 classifier; V3.22 geometry only")
     args = parser.parse_args()
     root = args.source.resolve()
     candidates = (root,root/"main",root/"work"/"main")
@@ -319,11 +319,11 @@ def main():
     if (build/"_build").is_dir():
         build /= "_build"
     print("GEOMETRY BASELINE V3.22 (NO tele test)" if args.baseline322 else
-          "V3.23 APP TELE TEST (no hardware, AE or menu-storage checks)")
+          "V3.30 APP TELE TEST (no hardware, AE or menu-storage checks)")
     a,b = [run_slot(build,s,lib,args.baseline322) for s in "ab"]
     if a != b:
         raise AssertionError("A/B classifications or geometry differed")
-    print("PASS A/B", "V3.22 geometry only" if args.baseline322 else "V3.23 geometry and gfx_r323_tele")
+    print("PASS A/B", "V3.22 geometry only" if args.baseline322 else "V3.30 geometry and gfx_r323_tele")
 
 if __name__ == "__main__":
     main()

@@ -25,7 +25,7 @@ def check(paths,expected=None):
             print(f.name,status,' / '.join(txt.splitlines()[2:])[:155],flush=True)
         assert not errors,errors
         assert len(rows)==len(paths)
-        if expected is None:assert all(x[0]=='on' and '胶片余量已核对' in x[1] and 'V3.23' in x[1] for x in rows)
+        if expected is None:assert all(x[0]=='on' and '胶片余量已核对' in x[1] and 'V3.30' in x[1] for x in rows)
         else:
             for f,row,want in zip(paths,rows,expected,strict=True):
                 assert row[0]==want[0] and want[1] in row[1],(f,row,want)

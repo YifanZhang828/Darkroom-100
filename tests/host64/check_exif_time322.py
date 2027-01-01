@@ -16,7 +16,7 @@ SECRET = 'private-person-42'
 UTC = '+05:45'
 TIME = '2028:02:29 00:01:02'
 HERE = Path(__file__).resolve()
-PAGE = HERE.parents[2] / 'release/GFX100S-V3.23-Exif-Time.html'
+PAGE = HERE.parents[2] / 'release/GFX100S-V3.30-Exif-Time.html'
 
 
 def jpg(*, byte='<', day=TIME, zone=UTC, body='GFX100S', version='2.13',

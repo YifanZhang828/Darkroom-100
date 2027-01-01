@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: GPL-2.0-only
-"""Read-only checks for JPEGs from the V3.23 photo code and the V3.22, V3.21, V3.2, V3.1, V3.0 and R6.4 releases. One JSON line per file.
+"""Read-only checks for JPEGs from the V3.30 photo code and the V3.22, V3.21, V3.2, V3.1, V3.0 and R6.4 releases. One JSON line per file.
 Input is never modified. No card access, firmware or external services required."""
 from io import BytesIO
 from pathlib import Path
@@ -25,7 +25,8 @@ ISO = b"urn:iso:std:iso:ts:21496:-1\0"
 XMP = b"http://ns.adobe.com/xap/1.0/\0"
 HDR = "{http://ns.adobe.com/hdr-gain-map/1.0/}"
 ITEM = "{http://ns.google.com/photos/1.0/container/item/}"
-PREFIX = b"ASCII\0\0\0GFX100S V3.23 / Film "
+V323 = b"ASCII\0\0\0GFX100S V3.23 / Film "
+PREFIX = b"ASCII\0\0\0GFX100S V3.30 / Film "
 V322 = b"ASCII\0\0\0GFX100S V3.22 / Film "
 V321 = b"ASCII\0\0\0GFX100S V3.21 / Film "
 V32 = b"ASCII\0\0\0GFX100S V3.2 / Film "
@@ -76,14 +77,14 @@ def caption(im,parts):
     user=im.getexif().get_ifd(0x8769).get(0x9286)
     if not isinstance(user,bytes):
         return None,None,None,None,False
-    for prefix, version in ((PREFIX,"3.23"),(V322,"3.22"),(V321,"3.21"),(V32,"3.2"),(V31,"3.1"),(PRIOR,"3.0"),(LEGACY,"R6.4")):
+    for prefix, version in ((PREFIX,"3.30"),(V323,"3.23"),(V322,"3.22"),(V321,"3.21"),(V32,"3.2"),(V31,"3.1"),(PRIOR,"3.0"),(LEGACY,"R6.4")):
         if user.startswith(prefix): break
     else:
         return None,None,None,None,False
     m=re.fullmatch(rb"(\d\d) / ([ -~]{1,80}?)(?: / (PULL -1|PUSH \+1|PUSH \+2))?(?: / BW ([YORGB]))?( / FINE)?\0\0*",user[len(prefix):])
     need(m,"malformed film UserComment")
     film=int(m[1])
-    extended=version in ("3.1","3.2","3.21","3.22","3.23")
+    extended=version in ("3.1","3.2","3.21","3.22","3.23","3.30")
     need(1<=film<=(61 if extended else 32) and m[2].decode('ascii')==NAMES[film],"film ID/name mismatch")
     process=m[3].decode('ascii') if m[3] else None
     need(not process or (extended and HEAD[film]),"invalid development for film/version")
@@ -169,7 +170,7 @@ def index(parts,end,size):
 
 def check(path,decode=True):
     path=Path(path)
-    need(path.suffix.lower() in ('.jpg','.jpeg'),"select a V3.23, V3.22, V3.21, V3.2, V3.1, V3.0 or R6.4 JPEG")
+    need(path.suffix.lower() in ('.jpg','.jpeg'),"select a V3.30, V3.23, V3.22, V3.21, V3.2, V3.1, V3.0 or R6.4 JPEG")
     need(4<=path.stat().st_size<=100*1024**2,"unexpected file size")
     d=path.read_bytes()
     parts,end=scan(d)

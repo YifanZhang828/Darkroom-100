@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: GPL-2.0-only
-"""Create and check the V3.23 card archive. Never write to a card/device.
+"""Create and check the V3.30 card archive. Never write to a card/device.
 
-Run from the V3.23 source checkout with a fresh --keep-build directory and
+Run from the V3.30 source checkout with a fresh --keep-build directory and
 the five pinned models. No official DAT, unmodified RAM image, build
 metadata, private files or content from an older card is added to the ZIP.
 """
@@ -42,7 +42,7 @@ def audit(card):
 def items(build, models):
     audit(build)
     m = json.loads((build / 'manifest.json').read_bytes())
-    for key, val in [('target', 'gfx100s-213'), ('version', '3.23'), ('target_firmware', '2.13'),
+    for key, val in [('target', 'gfx100s-213'), ('version', '3.30'), ('target_firmware', '2.13'),
                      ('profile', 'photos'), ('sd_cube', True), ('firmware_sha256', verify.EXPECTED_DAT_SHA256),
                      ('flash_writes', 0), ('bkup_writes', 0), ('identity_checks_preserved', True)]:
         require(m.get(key) == val, f'{key}: {m.get(key)}')
@@ -51,7 +51,7 @@ def items(build, models):
              'clarity_probe', 'user_cube', 'user_flog')), 'Unexpected profile flags')
     data = {name: (build / name).read_bytes() for name in BINS}
     known = json.loads((ROOT / 'CHECKSUMS.json').read_text('utf8'))['pair']
-    require({k: sha(v) for k, v in data.items()} == known, 'Not the exact V3.23 release pair')
+    require({k: sha(v) for k, v in data.items()} == known, 'Not the exact V3.30 release pair')
     for tag, image in zip(IMAGES, verify.hyb2_images(data['ffboot.bin'][verify.HYB2_OFFSET:]), strict=True):
         probe = build / '_build' / f'gfx100s_pro_{tag}.bin'
         require(image == probe.read_bytes(), f'Packaged {tag} differs from test input')
@@ -104,7 +104,7 @@ def main():
     p.add_argument('build', type=Path)
     p.add_argument('zip', type=Path)
     p.add_argument('--models', type=Path, default=ROOT / 'build/MODELS')
-    p.add_argument('--check', action='store_true', help='Only check an existing V3.23 ZIP')
+    p.add_argument('--check', action='store_true', help='Only check an existing V3.30 ZIP')
     a = p.parse_args()
     data = items(a.build, a.models)
     if not a.check:

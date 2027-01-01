@@ -1,4 +1,4 @@
-"""V3.23 stills. Exercise the packaged ARM saver on complete synthetic photographs.
+"""V3.30 stills. Exercise the packaged ARM saver on complete synthetic photographs.
 
 No sensor or real camera. Scene, stock development and stock memory services
 are modelled as in replay_files. Compare independently decoded pixels, JPEG
@@ -270,7 +270,7 @@ def one(g, case, plane, lamps, out, repeat_jpeg=None):
     label=info[0x9286].rstrip(b' \0')
     assert pic.size==expected==(info[0xA002],info[0xA003]),(pic.size,expected)
     dev=LOOK[p]+(b' / BW '+b'-YORGB'[bw:bw+1] if bw else b'')+(b' / FINE' if done&4 else b'')
-    assert b'GFX100S V3.23 / Film %02d / '%film in label and label.endswith(dev),label
+    assert b'GFX100S V3.30 / Film %02d / '%film in label and label.endswith(dev),label
     assert (b' / BW ' in label)==bool(bw) and (b' / FINE' in label)==bool(done&4)
     if not p: assert b' / PUS' not in label and b' / PUL' not in label
     fref=(focus[0],min(focus[1]-8*CUT[pan+1][2],expected[1]-1)) if pan else tuple(v*d//q for v,d,q in zip(focus,expected,original))
@@ -321,7 +321,7 @@ def main():
                 assert base==control, 'both capacity tests must use the same JPEG'
                 print('PASS equal source bytes, stock limits respected in both cases',flush=True)
                 del base, control
-    print('PASS slot',a.slot,'V3.23 full-size stills')
+    print('PASS slot',a.slot,'V3.30 full-size stills')
 
 
 if __name__=='__main__': main()

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: GPL-2.0-only
-"""Synthetic V3.23 JPEGs. Real portable metadata, caption and grayscale encoder,
+"""Synthetic V3.30 JPEGs. Real portable metadata, caption and grayscale encoder,
 controlled synthetic base and gain fields, no captures, colour profiles or maker serials."""
 import argparse
 import ctypes as c
@@ -25,7 +25,7 @@ from tests.replay_name import directory
 def exif(width,height,comment=bytes(256)):
     # Minimal synthetic IFD. Omit the camera model, serials and MakerNote.
     stamp=b'2026:07:21 00:05:00\0'
-    outer=[(0x10E,2,b'SYNTHETIC V3.23 TEST ONLY\0'),(0x131,2,b'GFX100S V3.23 LAB\0')]
+    outer=[(0x10E,2,b'SYNTHETIC V3.30 TEST ONLY\0'),(0x131,2,b'GFX100S V3.30 LAB\0')]
     at=8+len(directory(outer+[(0x8769,4,0)],8,0))
     entries=[(0x9003,2,stamp),(0x9011,2,b'+08:00\0'),(0x9286,7,comment),(0xa002,4,width),(0xa003,4,height)]
     tiff=struct.pack('<2sHI',b'II',42,8)+directory(outer+[(0x8769,4,at)],8,0)+directory(entries,at,0)
@@ -89,7 +89,7 @@ def setup(tmp):
 
 
 def generate(root,lib,names):
-    # Synthetic V3.23 gain data. 4, 8, 16, 32 and 64 refer to the full
+    # Synthetic V3.30 gain data. 4, 8, 16, 32 and 64 refer to the full
     # sensor grid, including the rounded pairs of the medium and small cases.
     cases=[
         ('01-800T-21x9-L',11648,4992,2912,1248,12,255),
@@ -107,7 +107,7 @@ def generate(root,lib,names):
         p=root/(stem+'.jpg')
         with p.open("xb") as stream:stream.write(data)
         info=reader.check(p)
-        assert info['film']==i and info['profile_verified'] and info['extension_version']=='3.23'
+        assert info['film']==i and info['profile_verified'] and info['extension_version']=='3.30'
         results.append(info)
         print('PASS',stem,info['film_name'],info['map'],'EV',round(info['headroom_ev'],2),len(data),flush=True)
         del pic,data
@@ -164,18 +164,18 @@ def controls(root,lib,names,web=False):
         else:
             raise AssertionError('incorrectly accepted '+name)
     print('PASS',len(bad),'invalid pairs rejected for the intended reasons')
-    for ver in ('R6.4','V3.0','V3.1','V3.2','V3.21','V3.22'):
-        shorter=label.replace(b'V3.23',ver.encode('ascii'))
+    for ver in ('R6.4','V3.0','V3.1','V3.2','V3.21','V3.22','V3.23'):
+        shorter=label.replace(b'V3.30',ver.encode('ascii'))
         # Preserve the fixed EXIF field width and the MPF offsets.
         data=swap(label,shorter.ljust(len(label),b'\0'))
         old=add('old-'+ver,data,'on',ver)
         prior=reader.check(old)
         assert prior['profile_verified'] and prior['film']==12 and prior['extension_version']==ver.removeprefix('V')
-    print('PASS R6.4, V3.0, V3.1, V3.2, V3.21 and V3.22 originals retain the old version and film')
+    print('PASS R6.4, V3.0, V3.1, V3.2, V3.21, V3.22 and V3.23 originals retain the old version and film')
     # Retain the high film IDs and full locked development record in old
     # and current rolls. Use independently specified EV values for RPX 25.
     base=reader.PREFIX+b'61 / '+reader.NAMES[61].encode('ascii')
-    for prefix,version in ((reader.V321,'3.21'),(reader.V322,'3.22'),(reader.PREFIX,'3.23')):
+    for prefix,version in ((reader.V321,'3.21'),(reader.V322,'3.22'),(reader.V323,'3.23'),(reader.PREFIX,'3.30')):
         for process,ev,caption in (('PULL -1',122,'减感 −1 档'),('PUSH +2',100,'增感 +2 档')):
             template=encode(lib,names,pic,gray,61,ev)
             assert template.count(base.ljust(256,b'\0'))==1
@@ -186,9 +186,9 @@ def controls(root,lib,names,web=False):
             assert info['extension_version']==version and info['profile_verified'] and info['film']==61
             assert info['development']==process and info['bw_filter']=='B' and info['fine_grain']
             assert round(100*info['headroom_ev'])==ev
-    print('PASS V3.21, V3.22 and V3.23 high film IDs, locked pull/push, texture, filter and EV floor')
+    print('PASS V3.21, V3.22, V3.23 and V3.30 high film IDs, locked pull/push, texture, filter and EV floor')
     for ver in ('V3.20','V3.24'):
-        data=swap(label,label.replace(b'V3.23',ver.encode('ascii')))
+        data=swap(label,label.replace(b'V3.30',ver.encode('ascii')))
         unknown=add('unknown-'+ver,data,'on','未读到完整片名')
         prior=reader.check(unknown)
         assert prior['hdr'] and prior['film'] is None and prior['extension_version'] is None and not prior['profile_verified']

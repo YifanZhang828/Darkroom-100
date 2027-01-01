@@ -1,8 +1,8 @@
-# GFX100S V3.23 电脑复测
+# GFX100S V3.30 电脑复测
 
 所有命令从本源码包根目录执行。run.py 使用可移植 C 和合成图片，不需要机身固件。下文单独列出的 ARM 回放还需要构建目录、许可范围内的本地测试输入和 Unicorn。两组测试均在电脑上离线运行。请保留 Python 断言，避免使用 -O 或 -OO。
 
-## V3.23 菜单回归
+## V3.30 菜单回归
 
 - [本版实现与验证](../../main/docs/V323.md)列出了确切的适用范围、交叉版本命令和实拍限制。
 - `replay_v323_meter.py` 对比全套手动与自动点测的工作设置，检查拨轮、原厂菜单、Q、切换自定义档、锁定和拒绝更新。实机曝光仍须另外确认。
@@ -28,7 +28,7 @@
 若只核对本版离线指南和写卡文件，无需机身输入。指定下载的 ZIP，测试在临时目录内构造缺件、损坏、套层和进度冲突，保留原始 ZIP。需要 Chromium 与 Python Playwright。
 
 ~~~sh
-python3 -B tests/host64/check_handbook32.py /path/to/GFX100S-2.13-V3.23-Card.zip
+python3 -B tests/host64/check_handbook32.py /path/to/GFX100S-2.13-V3.30-Card.zip
 ~~~
 
 ## 环境与命令
@@ -51,8 +51,8 @@ HOST_CC=gcc python3 -B tests/host64/run.py --full --sanitize --web --output ../t
 ```sh
 python3 -B tests/host64/hdr_cases.py --verify ../HDR --web
 python3 -B tests/verifyhdr64.py ../HDR/01-800T-21x9-L.jpg
-python3 -B tests/host64/make_desk.py ../V3.23.html
-python3 -B tests/host64/check_desk.py ../V3.23.html
+python3 -B tests/host64/make_desk.py ../V3.30.html
+python3 -B tests/host64/check_desk.py ../V3.30.html
 python3 -B tests/host64/export_demo.py ../demo-src
 python3 -B ../demo-src/build_demo.py --check ../recreated.html
 ```
@@ -85,7 +85,7 @@ python3 -B tests/host64/check_proof.py ../proof
 ~~~
 
 - 选片图册提供 52 款胶片及 9 个数字参照的双栏比较。逐片对照使用标准冲洗、无滤镜、固定采样位置。默认档可见点变化与颗粒尺度分开统计。激活冲洗或滤镜后，颜色和反差也会依照模拟处理变化。
-- 校准使用自定义曲线和色彩目标。参考 SHA-256 固定在 calibrate31.py、grain_pairs.py 和根目录 CHECKSUMS.json 中。旧片颜色与阶调按已发放的 V3.0 核对，新增款用首版 V3.1 各自的初始模型。精细颗粒与红晕按微调前的 V3.23 版本配对。程序检查每项预设幅度，也比较生成数据。报告只解释相对变化。可用 print_chain.py --csv 输出独立的滤镜和冲洗投影数据。
+- 校准使用自定义曲线和色彩目标。参考 SHA-256 固定在 calibrate31.py、grain_pairs.py 和根目录 CHECKSUMS.json 中。旧片颜色与阶调按已发放的 V3.0 核对，新增款用首版 V3.1 各自的初始模型。精细颗粒与红晕按微调前的 V3.30 版本配对。程序检查每项预设幅度，也比较生成数据。报告只解释相对变化。可用 print_chain.py --csv 输出独立的滤镜和冲洗投影数据。
 - 附加复核可分别运行下面四项。chroma31.py 使用实际量化表检查每款的 57,600 个色样和 65,536 级中性灰。色相只比较新旧两组 CIELAB 色度 C* 均达到 10 的样本。scene31.py 采用七组人工光照输入、四种处理和四个种子，在 32,768 个位置分别计算调整前后的可见点及亮度、色度波动。previous31.py 需要此前发放且校验值相同的 V3.0 源码 ZIP，在独立临时目录运行其中的参考色彩计算。它逐项验证 32 个历史基准的三维表、曲线节点与 4,097 级灰阶，并比较当前输出。归档文件由调用人提供。这四项都不使用相机固件。
 - gray31.py 对比线性 RGB 的残余偏色。每种拍法检查中性、冷、暖、绿、品红，四色各有两档。先将输入线性亮度归一，再做通道限幅和 sRGB 编码，使用量化矩阵、16³ 色表和 31 级曲线合成。在每个样本点用八角插值和 SciPy 交叉核对。标准冲洗无滤镜单列 18% 灰，其余统计合并全部冲洗与可用黑白滤镜。没有测量传感器和自动白平衡。
 - halation31.py 比较 50D、400D、800T 的灯光红晕。普通全幅、135 与七种 120 画幅分别测试八类合成光源、四种增益和三种白平衡。每个条件比较模拟红色总量、光源外红色总量、绿色总量、红色覆盖点与峰值。每个点采用 2×2 像素单元。量化会使峰值相同，积分则要求有光晕时比原来更强。纯蓝、暗灰和均匀亮面应无变化。输出表每行合并 12 组条件。可加 --raw 参数保存另一个文件，逐组保留原始数值。
@@ -98,7 +98,7 @@ python3 -B tests/host64/halation31.py --sanitize --csv ../halation.csv
 python3 -B tests/host64/previous31.py ../GFX100S-V3.0-Source.zip --csv ../previous.csv
 ~~~
 
-- 核对同一组 29 张 V3.23 合成片及原来 6 张回归片时，采用源码根目录指令分开存放。下例要求已生成每个版本对应的两个目录，并设置 DECODE64 指向由 reference/decode64.cpp 构建的解码器。
+- 核对同一组 29 张 V3.30 合成片及原来 6 张回归片时，采用源码根目录指令分开存放。下例要求已生成每个版本对应的两个目录，并设置 DECODE64 指向由 reference/decode64.cpp 构建的解码器。
 
 ~~~sh
 python3 -B tests/host64/check_arm_files.py build/current-a --pair build/current-b --series v31 --decoder "$DECODE64"
@@ -112,7 +112,7 @@ python3 -B tests/host64/check_arm_files.py build/original-a --pair build/origina
 python3 -B tests/host64/check_date_card322.py --samples build/stamps-a --pair build/stamps-b
 ~~~
 
-## V3.23 机身程序的离线回放
+## V3.30 机身程序的离线回放
 
 以下先按根目录 SOURCE.md 准备合法的输入和 photos 构建，目录用 build/local，构建时保留 --keep-build。此处所列命令均不操作实体相机或 SD 卡。回放会用到本地的 GFX_STOCK_RAM 以及对应版本的 GFX_DAT。项目的 tests/from_dat5.py 校验输入版本。请勿打包或分发测试镜像。
 
@@ -177,9 +177,9 @@ replay_capture_merge.py 的 refuse 仍测试第 3,400 次请求，并记录实�
 将五个固定识别模型放在 build/MODELS，名称、大小与散列见 lab/models.json。四份镜头模板由 lab/lens5.py 生成。release_card.py 只认本版 CHECKSUMS.json 的精确配对。不同编译器产生的构建可能并非同一发布版本。命令只使用本地文件和临时目录。
 
 ```sh
-python3 tests/host64/release_card.py build/local build/GFX100S-2.13-V3.23-Card.zip
-python3 tests/host64/release_card.py build/local build/GFX100S-2.13-V3.23-Card.zip --check
-python3 tests/host64/card_failures.py build/local build/GFX100S-2.13-V3.23-Card.zip
+python3 tests/host64/release_card.py build/local build/GFX100S-2.13-V3.30-Card.zip
+python3 tests/host64/release_card.py build/local build/GFX100S-2.13-V3.30-Card.zip --check
+python3 tests/host64/card_failures.py build/local build/GFX100S-2.13-V3.30-Card.zip
 ```
 
 先核对版本、配置、完整性与两个执行区，再逐一比较写卡包内的 11 个文件。card_failures.py 用临时副本模拟损坏和放错位置。正式 ZIP 在检查前后都须通过。通过这些检查不意味着能在真机上安全启动。

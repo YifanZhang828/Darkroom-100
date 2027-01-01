@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: GPL-2.0-only
-"""Rebuild or check just the calendar and imprint in the V3.23 offline guide.
+"""Rebuild or check just the calendar and imprint in the V3.30 offline guide.
 Only portable functions from the still date back and the desktop mask renderer
 are included. No camera boot files, stock firmware or device interfaces.
 """
@@ -15,7 +15,7 @@ from tempfile import TemporaryDirectory
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 SRC = ROOT / "main/payload/src"
-GUIDE = ROOT / "release/GFX100S-V3.23-Guide.html"
+GUIDE = ROOT / "release/GFX100S-V3.30-Guide.html"
 
 
 def piece(text, start, end):

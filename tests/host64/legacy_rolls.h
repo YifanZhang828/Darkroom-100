@@ -114,7 +114,7 @@ int main(void) {
 #ifdef WRITE_321
     puts("PASS V3.21 writer produced independent active and closed journal pairs.");
 #else
-    printf("PASS V3.23 resumed %u old rolls (%u empty, %u after one JPG, %u at last frame), 28 date settings and 308 film/gate combinations.\n",n,cases[0],cases[1],cases[2]);
+    printf("PASS V3.30 resumed %u old rolls (%u empty, %u after one JPG, %u at last frame), 28 date settings and 308 film/gate combinations.\n",n,cases[0],cases[1],cases[2]);
     printf("PASS both final records byte-identical to V3.21. No closed roll resumed. Schema 4..8 pair counts %u %u %u %u %u.\n",coverage[4],coverage[5],coverage[6],coverage[7],coverage[8]);
 #endif
     return 0;

@@ -5,7 +5,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
-<title>初代 GFX100S · V3.23 实拍验收单</title>
+<title>初代 GFX100S · V3.30 实拍验收单</title>
 <style>
 :root{color-scheme:light;--paper:#f5f4ee;--ink:#22251f;--muted:#595d52;--line:#d3d4c8;--green:#14584b;--rust:#973c13}
 *{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.64 system-ui,"PingFang SC","Microsoft YaHei",sans-serif}
@@ -48,7 +48,7 @@ footer{margin-top:22px;padding-top:12px;border-top:1px solid var(--line)}
 </style>
 </head>
 <body><main>
-<header><span>GFX100S　/　V3.23</span><span>机身 2.13　·　照片扩展</span></header>
+<header><span>GFX100S　/　V3.30</span><span>机身 2.13　·　照片扩展</span></header>
 <h1>实拍验收单</h1>
 <p>仅记录你在初代机身看到的结果。遇到异常时写下最后一步、画面、指示灯状态和文件编号。</p>
 <p class="warn"><b>先保护原片和机身。</b>保留原卡，备份照片和设置，用满电电池和已检查的备用空卡试拍。若无法唤醒、写卡持续异常或按键失灵，立即停止测试。写卡时不要拔卡或断电。</p>
@@ -78,7 +78,7 @@ footer{margin-top:22px;padding-top:12px;border-top:1px solid var(--line)}
 'use strict'
 const groups=[
  ['启动与操作',[
-  ['boot','核对版本与启动','确认初代 GFX100S 和原厂 2.13。用卡检查页核对全部 11 个文件。测试卡放卡槽 1，正常开机，在「设置 → 用户设置」查看「关于固件 V3.23」。不要执行固件升级。'],
+  ['boot','核对版本与启动','确认初代 GFX100S 和原厂 2.13。用卡检查页核对全部 11 个文件。测试卡放卡槽 1，正常开机，在「设置 → 用户设置」查看「关于固件 V3.30」。不要执行固件升级。'],
   ['blank','Q 短按关屏，半按唤醒','在 P/S/A/M 照片取景、机身空闲时试。等机身从节电状态恢复，解除按键锁并断开 HDMI。短按松开 Q 后靠近和移开目镜，LCD 和 EVF 都应保持熄灭。半按即可唤醒，按原有设置对焦和测光。只需唤醒时别按到底。分别从 LCD、EVF 各试一次。'],
   ['quick','Q 长按快捷菜单','保留 Q 的原厂快捷菜单分配。按住约 1 秒后松手，应只进入快捷菜单一次。菜单可操作，松手不熄屏。菜单或回放中按 Q 不应误关屏。'],
   ['f2','F2 与 Q 可分别设置','「设置 → 按钮/拨盘设置」应显示 F2。临时将 F2 设为「关闭屏幕和取景器」，半按唤醒，再选「关」恢复原分配。将 Q 键短按改回原厂功能试一次，之后恢复短按关屏。']
@@ -111,7 +111,7 @@ const groups=[
  ]]
 ]
 const $=id=>document.getElementById(id),statusText=['待实测','符合预期','遇到异常','未测试'],codes=['todo','ok','bad','skip']
-const rows=[],panels=[],schema='GFX100S/2.13/photos/3.23/field/1'
+const rows=[],panels=[],schema='GFX100S/2.13/photos/3.30/field/1'
 let dirty=false,revision=0
 function node(tag,cls,text){
  const el=document.createElement(tag)
@@ -170,17 +170,17 @@ function download(name,text,type){
  setTimeout(()=>URL.revokeObjectURL(src),2000)
 }
 $('save').onclick=()=>{
- download('GFX100S-V3.23-Field.json',JSON.stringify(data(),null,2)+'\n','application/json')
+ download('GFX100S-V3.30-Field.json',JSON.stringify(data(),null,2)+'\n','application/json')
  tell('已请求下载进度。请在关闭页面前确认 JSON 已保存。')
 }
 $('send').onclick=()=>{
- let last='',lines=['初代 GFX100S · 原厂 2.13 · 照片扩展 V3.23 · 手工验收记录',$('done').textContent,$('counts').textContent,'测试设置　'+$('setup').value]
+ let last='',lines=['初代 GFX100S · 原厂 2.13 · 照片扩展 V3.30 · 手工验收记录',$('done').textContent,$('counts').textContent,'测试设置　'+$('setup').value]
  for(const r of rows){
   if(last!==r.group){last=r.group;lines.push('',last)}
   lines.push('['+statusText[r.pick.selectedIndex]+'] '+r.title+(r.notes.value?'　'+r.notes.value:''))
  }
  lines.push('','测光和其他记录',$('memo').value)
- download('GFX100S-V3.23-Field.txt','\ufeff'+lines.join('\n')+'\n','text/plain;charset=utf-8')
+ download('GFX100S-V3.30-Field.txt','\ufeff'+lines.join('\n')+'\n','text/plain;charset=utf-8')
  tell('已请求下载文字记录。需要稍后继续填写，请另存 JSON 进度。')
 }
 $('load').onchange=async function(){

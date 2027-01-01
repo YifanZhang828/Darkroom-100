@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: GPL-2.0-only
-"""Round-trip the V3.23 field checklist in a browser without camera results."""
+"""Round-trip the V3.30 field checklist in a browser without camera results."""
 import argparse,json,shutil
 from pathlib import Path
 from playwright.sync_api import sync_playwright
@@ -8,7 +8,7 @@ parser.add_argument('--screens',type=Path)
 args=parser.parse_args()
 if not __debug__:parser.error("keep Python assertions on")
 if args.screens:args.screens.mkdir(exist_ok=True,parents=True)
-file=Path(__file__).resolve().parents[2]/'release/GFX100S-V3.23-Field.html'
+file=Path(__file__).resolve().parents[2]/'release/GFX100S-V3.30-Field.html'
 assert '5 张' in file.read_text() and 'FACE AE' in file.read_text() and 'SPOT' in file.read_text()
 errors=[]
 with sync_playwright() as pw:
@@ -38,7 +38,7 @@ with sync_playwright() as pw:
   with page.expect_download() as dl:page.locator('#'+btn).click()
   return dl.value.path().read_bytes()
  saved=export('save'); record=json.loads(saved)
- assert record['schema']=='GFX100S/2.13/photos/3.23/field/1'
+ assert record['schema']=='GFX100S/2.13/photos/3.30/field/1'
  assert len(record['rows'])==22 and record['rows'][1]['result']=='bad'
  assert record['setup']=='GF 50 mm + 上海'
  s=export('send').decode('utf-8-sig')

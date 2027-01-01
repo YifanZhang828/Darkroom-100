@@ -331,7 +331,7 @@ R64_ROWS = {k: {"r64"} for k in (24, 25, 26, 28, 29, 30, 31, 33, 48, 50, 53, 56,
 # AF IDs. All the leaf groups retain their original IDs and stored values.
 R31_CATEGORY = 0x360
 R32_SECTION = 0x830
-R32_INFO = ("ABOUT FIRMWARE V3.23", "FREE & OPEN SOURCE", "AUTHOR Y.Zhang", "GPL-2.0-only", "BACK")
+R32_INFO = ("ABOUT FIRMWARE V3.30", "FREE & OPEN SOURCE", "AUTHOR Y.Zhang", "GPL-2.0-only", "BACK")
 R32_IMAGE_SIZE = 0x435
 R32_SIZES = ((2, "L 21:9 11648x4992"), (9, "M 21:9 8256x3528"), (16, "S 21:9 4000x1712"))
 # Three banks already reserved but unlinked on the photos profile. Their
@@ -1004,7 +1004,7 @@ def build_menu_arena(
     sections = R31_SECTIONS if "r64" in (enabled_features or ()) else ()
     if sections:
         if len(sections) != 5 or elf.sym_sizes.get("g_r321_aux") != 64:
-            raise ValueError("V3.23 expects a dial alias and an About page")
+            raise ValueError("V3.30 expects a dial alias and an About page")
         if sum(row[1] for row in k_menus) > 347:
             raise ValueError("Too many native rows for photo menu restoration")
         listed_ids = [m for _, _, _, group in sections for m in group]
@@ -1218,6 +1218,13 @@ def build_menu_arena(
                          if (k != 3 or has_cube) and (k < 4 or k >= 6 or exp_dgrp == 0x451)]
                 if not stock_n or n + count >= pool_cap:
                     raise ValueError(f"Film Simulation parent {p_idx} has invalid stock count {stock_n}")
+                if exp_dgrp == 0x451:
+                    from pathlib import Path
+                    src = Path(__file__).resolve().parents[1] / "payload/src/r33_order.inc"
+                    photo_film_order = [int(v) for v in src.read_text().split(",")]
+                    if sorted(photo_film_order) != list(range(1, 62)):
+                        raise ValueError("Photo film IDs must appear exactly once")
+                    films = [k for k in films if k < 6] + [5 + ident for ident in photo_film_order]
                 for k in films:
                     row_lbl, long_lbl, rail_ic, s36_ic, tile = k_fsim_opts[k]
                     write_entry(dst_ent_va + n * 8, PRO_FSIM_VAL_BASE + k, 0)

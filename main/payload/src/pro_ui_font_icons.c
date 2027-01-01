@@ -2471,7 +2471,7 @@ static void r5_badge(u32 id,u32 *dst,u32 w,u32 h,const u32 lut[16]) {
         }
         for(u32 j=0;j<16;j++)fg[j]=j>=8?ink:bg;
         badge_line(dst+w*h1+x1+4,w,x2-x1-8,h-2*h1-6,r5_tag(i),7u,fg);
-        char number[]={'V','3','.','2','3',' ',(char)('0'+(i+1u)/10u),(char)('0'+(i+1u)%10u),0};
+        char number[]={'V','3','.','3','0',' ',(char)('0'+(i+1u)/10u),(char)('0'+(i+1u)%10u),0};
         badge_line(dst+w*(h-h1)+x1,w,x2-x1,h1-4,number,2u,fg);
     }else if(w>=30u && h>=24u) {
         u32 box=w*9u/10u;

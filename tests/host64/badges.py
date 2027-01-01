@@ -43,7 +43,7 @@ int main(void) {
             g_pro_ui_theme.starlight_enabled=(int)theme;
             r5_badge(R5_TILE+film-1,dst,w,h,palette);
             assert(frame[0]==0x57414c4c && frame[area+1]==0x57414c4c);
-            char text[9]={0}; int n=snprintf(text,sizeof text,"V3.23 %02u",film);
+            char text[9]={0}; int n=snprintf(text,sizeof text,"V3.30 %02u",film);
             assert(n==8);
             const u32 ink=dst[3*w+border],paper=dst[(h-band)*w+border+1];
             assert(ink!=paper && ink && paper);
@@ -99,6 +99,6 @@ def main():
         for i in range(61):
             im=Image.frombytes('RGBA',(width,height),data[i*frame:(i+1)*frame])
             im.save(a.output/('Q-%02d.png'%(i+1)))
-    print('PASS 488 software Q tiles, V3.23 and digits 01..61 match glyphs, 4 sizes, 2 themes, no overflow.')
+    print('PASS 488 software Q tiles, V3.30 and digits 01..61 match glyphs, 4 sizes, 2 themes, no overflow.')
 
 if __name__=='__main__': main()

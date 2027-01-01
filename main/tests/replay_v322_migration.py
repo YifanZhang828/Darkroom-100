@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: GPL-2.0-only
-"""Exercise real builds of V3.21 or V3.22 and V3.23 against the same simulated card.
+"""Exercise real builds of V3.21, V3.22 or V3.23 and V3.30 against the same simulated card.
 The old and new replay libraries run in separate Python processes. Only pairs
 of synthetic 512-byte records cross the process boundary. No camera I/O.
 """
@@ -36,7 +36,7 @@ project = args.legacy_work if old else SOURCE
 card = args.legacy_card if old else args.card
 version = json.loads((card / 'manifest.json').read_bytes())['version']
 prev = json.loads((args.legacy_card / 'manifest.json').read_bytes())['version']
-assert prev in ('3.21', '3.22') and version == (prev if old else '3.23'), (prev, version)
+assert prev in ('3.21', '3.22','3.23') and version == (prev if old else '3.30'), (prev, version)
 sys.path.insert(0,str((project/'main').resolve()))
 from tests import replay_v30 as t
 if version != '3.21':
@@ -45,7 +45,7 @@ root = args.exchange
 ram = Path(os.environ['GFX_STOCK_RAM']).read_bytes()
 cases=[((z,0,0,0),p,n) for (z,p,n) in
        ((0,0,0),(1,0,1),(12,0,7),(13,3,1),(18,1,7),(27,2,0))]
-if prev=='3.22':
+if prev in ('3.22','3.23'):
     # Each date-back pattern, information set and daylight-saving option,
     # all 27 printable zones. The closing job exercises both paths.
     cases.extend((((i%27)+1,i,(i*7+3)%10,(i//2)%3),i%4,(i*5+1)%8) for i in range(30))
@@ -107,4 +107,4 @@ with tempfile.TemporaryDirectory() as tmp:
                 with camera(slot,unpack(data[1024:])) as c:
                     assert not c.roll() and not c.writes() and c.key(t.PLAY)==t.PLAY
             print('PASS',card.name,slot,'date',style,'development',p,'start',used)
-    print('PASS', f'{prev} simulated 512-byte SD record pairs produced' if old else f'3.23 restored original {prev} SD pairs across both ARM slots, exact persistence and no stale restart')
+    print('PASS', f'{prev} simulated 512-byte SD record pairs produced' if old else f'3.30 restored original {prev} SD pairs across both ARM slots, exact persistence and no stale restart')

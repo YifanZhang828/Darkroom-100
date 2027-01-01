@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: GPL-2.0-only
-"""V3.23 photo metering. Two different, offline tests of the shipped A/B code.
+"""V3.30 photo metering. Two different, offline tests of the shipped A/B code.
 
 The first reuses the project menu adapter, including the original list, Q,
 owner store and settings builder. The second reuses the asynchronous photo

@@ -1,8 +1,8 @@
 # Credits and licence
 
-## GFX100S V3.23 photo extension
+## GFX100S V3.30 photo extension
 
-Y.Zhang is the author credited for the V3.22 and V3.23 photo extensions. Its program changes are provided under GPL-2.0-only. The base project is [YutingXu/GFX100SFirmwarePatch v0.2](https://github.com/YutingXu/GFX100SFirmwarePatch/tree/eb4f15e216a5b273f7ce2d41145ba94cdf9c2a9c). The upstream acknowledgements below remain in effect. The camera firmware and third-party data retain their respective terms.
+Y.Zhang is the author credited for the V3.22, V3.23 and V3.30 photo extensions. Its program changes are provided under GPL-2.0-only. The base project is [YutingXu/GFX100SFirmwarePatch v0.2](https://github.com/YutingXu/GFX100SFirmwarePatch/tree/eb4f15e216a5b273f7ce2d41145ba94cdf9c2a9c). The upstream acknowledgements below remain in effect. The camera firmware and third-party data retain their respective terms.
 
 ## Upstream notices
 

@@ -1,8 +1,8 @@
 /* SPDX-License-Identifier: GPL-2.0-only */
 /* The name of the film in a photo, and on the screen in Playback, for GFX100S 2.13.
  *
- * Written: stock leaves 256 blank bytes for the EXIF comment of each JPEG. "GFX100S V3.23 / Film 06 / Kodak Ektachrome E100" goes
- * there. R6.4 and V3.0 through V3.21 originals remain readable. The reserved field size is unchanged, and a comment that has anything in it stays.
+ * Written: stock leaves 256 blank bytes for the EXIF comment of each JPEG. "GFX100S V3.30 / Film 06 / Kodak Ektachrome E100" goes
+ * there. R6.4 and V3.0 through V3.23 originals remain readable. The reserved field size is unchanged, and a comment that has anything in it stays.
  * Shown: stock reads the EXIF part of a file when it gets a picture, often one or two pictures ahead. The film is noted then,
  * under the photo's time. When a picture comes on the screen, stock hands its facts to the UI, its time among them. So the name
  * belongs to the picture that is there, and a picture without such a comment has none. */
@@ -27,7 +27,7 @@ static uint32_t version_label(uint32_t film, uint8_t text[TEXT], uint32_t prior,
     /* Select the complete expected version. V3.21 adds one byte. */
     n = put(text, n, prior == 2u ? "GFX100S R6.4 / Film " : prior == 1u ? "GFX100S V3.0 / Film " :
                      prior == 3u ? "GFX100S V3.1 / Film " : prior == 4u ? "GFX100S V3.2 / Film " :
-                     prior == 5u ? "GFX100S V3.21 / Film " : prior == 6u ? "GFX100S V3.22 / Film " : "GFX100S V3.23 / Film ");
+                     prior == 5u ? "GFX100S V3.21 / Film " : prior == 6u ? "GFX100S V3.22 / Film " : prior == 7u ? "GFX100S V3.23 / Film " : "GFX100S V3.30 / Film ");
     text[n++] = (uint8_t)('0' + film / 10u);
     text[n++] = (uint8_t)('0' + film % 10u);
     n = put(text, put(text, n, " / "), k_r64_film_name[film]);
@@ -144,13 +144,13 @@ void gfx_r64_seen(const uint8_t *tiff, uint32_t size) {
     /* The writer accepts any blank field large enough for this particular
      * film, including its terminator. TEXT is only the stack bound. */
     if (!at || n < 30u) { c = tiff; n = 0u; }
-    const uint32_t digit = n && c[19] == '2' && (c[20] - (uint32_t)'1' < 3u) ? 29u : 28u;
+    const uint32_t digit = n && ((c[19] == '2' && (c[20] - (uint32_t)'1' < 3u)) || (c[19]=='3' && c[20]=='0')) ? 29u : 28u;
     uint32_t film = n >= digit+2u && c[digit] - (uint32_t)'0' < 10u && c[digit+1u] - (uint32_t)'0' < 10u ?
                     (c[digit] - (uint32_t)'0') * 10u + c[digit+1u] - (uint32_t)'0' : 0u;
     if (film > R31_LOOKS) film = 0u;
     if (film) {
         uint8_t text[TEXT];                                 /* every byte must be as written above */
-        const uint32_t prior = digit == 29u ? (c[20] == '1' ? 5u : c[20] == '2' ? 6u : 0u) : c[16] == 'R' ? 2u : c[19] == '0' ? 1u : c[19] == '1' ? 3u : 4u;
+        const uint32_t prior = digit == 29u ? (c[20] == '1' ? 5u : c[20] == '2' ? 6u : c[20] == '3' ? 7u : 0u) : c[16] == 'R' ? 2u : c[19] == '0' ? 1u : c[19] == '1' ? 3u : 4u;
         const uint32_t legacy = prior == 1u || prior == 2u;
         uint32_t match = 0u;
         const uint32_t real = !legacy && gfx_r31_ei(film, 0u);
@@ -178,8 +178,10 @@ void gfx_r64_seen(const uint8_t *tiff, uint32_t size) {
         if (!converted(tiff, size)) return;
         film = TWO;
     }
-    uint32_t free = 0u;
-    if (!__atomic_compare_exchange_n(&s_busy, &free, 1u, 0, __ATOMIC_ACQUIRE, __ATOMIC_RELAXED)) return;
+    /* Even = stable. Never wait for a reader or writer in the display interrupt. */
+    uint32_t free = __atomic_load_n(&s_busy, __ATOMIC_RELAXED);
+    if (free & 1u) return;
+    if (!__atomic_compare_exchange_n(&s_busy, &free, free + 1u, 0, __ATOMIC_ACQUIRE, __ATOMIC_RELAXED)) return;
     uint32_t i = 0u;
     while (i < SEEN && !(s_seen[i].film && s_seen[i].day == when[0] && s_seen[i].time == when[1])) ++i;
     if (i < SEEN) {
@@ -191,7 +193,7 @@ void gfx_r64_seen(const uint8_t *tiff, uint32_t size) {
         s_seen[i].time = when[1];
         s_seen[i].film = film;
     }
-    __atomic_store_n(&s_busy, 0u, __ATOMIC_RELEASE);
+    __atomic_store_n(&s_busy, free + 2u, __ATOMIC_RELEASE);
 }
 
 /* From the display interrupt. 0x03B7C56C leads to the facts that 0x0433C018 passes on with each picture, the time is at 0x9D. */
@@ -199,9 +201,14 @@ uint32_t gfx_r64_shown(void) {
     const uint32_t facts = *(const volatile uint32_t *)(uintptr_t)0x03B7C56Cu;
     uint32_t when[2];
     if (facts - 0x00800000u > 0x7F000000u || !moment((const uint8_t *)(uintptr_t)(facts + 0x9Du), when)) return 0u;
+    const uint32_t epoch = __atomic_load_n(&s_busy, __ATOMIC_ACQUIRE);
+    if (epoch & 1u) return 0u;
     for (uint32_t i = 0u; i < SEEN; ++i) {
         const uint32_t film = s_seen[i].film;
-        if (film && s_seen[i].day == when[0] && s_seen[i].time == when[1]) return film == TWO ? 0u : film;
+        if (film && s_seen[i].day == when[0] && s_seen[i].time == when[1]) {
+            __atomic_thread_fence(__ATOMIC_ACQUIRE);
+            return film != TWO && epoch == __atomic_load_n(&s_busy, __ATOMIC_RELAXED) ? film : 0u;
+        }
     }
     return 0u;
 }

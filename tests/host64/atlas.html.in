@@ -4,7 +4,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="light">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline' 'wasm-unsafe-eval'; img-src data:; base-uri 'none'; form-action 'none'">
-<title>GFX100S V3.23 · 52 款胶片对照</title>
+<title>GFX100S V3.30 · 52 款胶片对照</title>
 <style>
 *{box-sizing:border-box}body{margin:0;color:#172925;background:#f4f3ed;font:15px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Noto Sans CJK SC",sans-serif;overflow-wrap:anywhere}
 main{width:min(1120px,94%);margin:auto;padding-bottom:32px}header,.tools,.heading,.current,.label,.legend,.fields,.ops,nav,.row,.actions,footer{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
@@ -46,7 +46,7 @@ footer{border-top:1px solid #c2cbbf;margin-top:27px;padding:15px 0;font-size:13p
 @media print{.panel,.film{break-inside:avoid}body{background:white}nav,.actions,.tools,.ops{display:none}*{print-color-adjust:exact}.cards{grid-template-columns:1fr 1fr}.fields{display:none}}
 </style></head>
 <body><main>
-<header><b><svg class="logo" width="25" height="25" viewBox="0 0 25 25" aria-hidden="true"><rect x="1" y="3" width="23" height="19" rx="5" fill="#144638"/><circle cx="13" cy="12.5" r="6.4" fill="none" stroke="#f4f3ed" stroke-width="1.8"/><circle cx="13" cy="12.5" r="2.1" fill="#ef983e"/></svg>GFX100S <small>V3.23</small></b><span>胶片手册　/　01—61</span></header>
+<header><b><svg class="logo" width="25" height="25" viewBox="0 0 25 25" aria-hidden="true"><rect x="1" y="3" width="23" height="19" rx="5" fill="#144638"/><circle cx="13" cy="12.5" r="6.4" fill="none" stroke="#f4f3ed" stroke-width="1.8"/><circle cx="13" cy="12.5" r="2.1" fill="#ef983e"/></svg>GFX100S <small>V3.30</small></b><span>胶片手册　/　01—61</span></header>
 <section id="top">
 <div class="heading"><div><h1>两款胶片，同一束光</h1>
 <p>对照 52 款胶片的色彩、灰阶与颗粒。</p></div>
@@ -82,7 +82,7 @@ footer{border-top:1px solid #c2cbbf;margin-top:27px;padding:15px 0;font-size:13p
 <div class="cards" id="cards"></div>
 <p class="blank" hidden id="empty">没有符合条件的胶片。可清除筛选或更换画幅。</p>
 </section>
-<footer><span>GFX100S V3.23　·　电脑对照工具</span><span>单文件离线运行　/　不读取照片或存储卡</span><button id="back">回到对照区 ↑</button></footer>
+<footer><span>GFX100S V3.30　·　电脑对照工具</span><span>单文件离线运行　/　不读取照片或存储卡</span><button id="back">回到对照区 ↑</button></footer>
 </main>
 <script>
 'use strict';

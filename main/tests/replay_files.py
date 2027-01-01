@@ -177,7 +177,7 @@ def main():
             if wide: old, size = cut(old, 0), (size[0], lines(0))
             (a.out / (name + ".JPG")).write_bytes(new)
             photo = Image.open(io.BytesIO(new)); photo.load()
-            assert photo.size == size and b"GFX100S V3.23 / Film %02d / " % film in new[:4000]
+            assert photo.size == size and b"GFX100S V3.30 / Film %02d / " % film in new[:4000]
             assert (b" / FINE" in new[:4000]) == (not roll)
             assert changed > (0 if roll else raw.size // 4)
             if plain:

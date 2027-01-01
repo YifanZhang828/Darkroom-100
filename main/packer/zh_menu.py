@@ -450,7 +450,7 @@ ZH = {
     '120 6X9  8 FRAMES': '120 6X9，8张',
     '120 6X12  6 FRAMES': '120 6X12，6张',
     '120 6X17  4 FRAMES': '120 6X17，4张',
-    'ABOUT FIRMWARE V3.23': '关于固件 V3.23',
+    'ABOUT FIRMWARE V3.30': '关于固件 V3.30',
     'FREE & OPEN SOURCE': '免费开源固件',
     'AUTHOR Y.Zhang': '作者 Y.Zhang',
     'BACK': '返回',

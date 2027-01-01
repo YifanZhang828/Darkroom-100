@@ -62,7 +62,7 @@ def label(lib, film):
     text = C.create_string_buffer(96)
     n = lib.gfx_film_caption(film, text, C.c_size_t(96))
     assert n
-    return b"ASCII\0\0\0" + text.raw[:n].replace(b"GFX100S R6.4 /", b"GFX100S V3.23 /", 1)
+    return b"ASCII\0\0\0" + text.raw[:n].replace(b"GFX100S R6.4 /", b"GFX100S V3.30 /", 1)
 
 
 def written(uc, a, lib):
@@ -162,8 +162,8 @@ def read(uc, a, lib):
     seen(tiff(time(210), generation=64)); seen(tiff(time(210), text256(lib, 9))); assert shown(time(210)) == 9, "64 is a photo"
     seen(tiff(time(220), text256(lib, 9))); seen(tiff(time(220), text256(lib, 10))); assert shown(time(220)) == 0, "two films"
     good = text256(lib, 12)
-    for i, prior in enumerate((b"V3.0", b"R6.4", b"V3.1", b"V3.2", b"V3.21", b"V3.22")):
-        seen(tiff(time(230+i), good.replace(b"V3.23", prior)))
+    for i, prior in enumerate((b"V3.0", b"R6.4", b"V3.1", b"V3.2", b"V3.21", b"V3.22", b"V3.23")):
+        seen(tiff(time(230+i), good.replace(b"V3.30", prior)))
         assert shown(time(230+i)) == 12
     for p, suffix in enumerate((b" / PULL -1", b" / PUSH +1", b" / PUSH +2"), 1):
         tag = (good.rstrip(b"\0") + suffix + b"\0").ljust(256, b"\0")
@@ -171,7 +171,7 @@ def read(uc, a, lib):
         assert shown(time(240+p)) == 12 | (p << 6)
         seen(tiff(time(240+p), good))
         assert shown(time(240+p)) == 0, "ambiguous development at one instant"
-    for name, bad in (("another version", good.replace(b"V3.23", b"V3.9")), ("wrong minor", good.replace(b"V3.23", b"V3.20")), ("wrong patch", good.replace(b"V3.23", b"V3.231")), ("future release", good.replace(b"V3.23", b"V3.24")),
+    for name, bad in (("another version", good.replace(b"V3.30", b"V3.9")), ("wrong minor", good.replace(b"V3.30", b"V3.20")), ("wrong patch", good.replace(b"V3.30", b"V3.301")), ("future release", good.replace(b"V3.30", b"V3.24")),
                       ("another number", good.replace(b"Film 12", b"Film 13")),
                       ("film 0", good.replace(b"Film 12", b"Film 00")), ("film 33", good.replace(b"Film 12", b"Film 33")),
                       ("more behind it", good.replace(b"800T\0", b"800TX")), ("no mark", b"\0" * 8 + good[8:])):

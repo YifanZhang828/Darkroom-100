@@ -3,7 +3,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src data:; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
-<title>GFX100S V3.23 · 写卡检查</title><style>:root{--forest:#15483e;--quiet:#53645b;--mono:ui-monospace,"SFMono-Regular",Consolas,monospace;--line:#d1d9cd;--cream:#f5f4ee;--rust:#a64d2e}
+<title>GFX100S V3.30 · 写卡检查</title><style>:root{--forest:#15483e;--quiet:#53645b;--mono:ui-monospace,"SFMono-Regular",Consolas,monospace;--line:#d1d9cd;--cream:#f5f4ee;--rust:#a64d2e}
 *{box-sizing:border-box}html{scroll-padding-top:14px}body{background:var(--cream);margin:0;color:#172d26;font:16px/1.78 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Noto Sans CJK SC","Microsoft YaHei",sans-serif;overflow-wrap:anywhere}
 main{width:min(1090px,92%);margin:auto}header,.heading,.controls,.bar,.links,.filter,nav,footer{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
 header,footer,.bar{justify-content:space-between}
@@ -78,10 +78,10 @@ footer{font-size:13px;padding:18px 0 38px;color:#536259;border-top:1px solid var
 #progressFocus .progressTags span{white-space:nowrap;padding:0 1px;border-bottom:1px solid #83a097}
 </style>
 </head><body><main id="start"><header><b class="brand"><svg class="logo" width="28" height="23" viewBox="0 0 28 23" aria-hidden="true"><rect x="1" y="4" width="26" height="18" rx="4" fill="#184c40"/><path d="M6 4L8 1H18L20 4" fill="#184c40"/><circle cx="14" cy="13" r="6" fill="none" stroke="#e9e2cb" stroke-width="2"/><circle cx="23" cy="8" r="1.3" fill="#eca866"/></svg>GFX100S<small>写卡检查</small></b>
-<nav aria-label="页面目录"><a href="#perFile">文件清单</a><a href="#progressCheck">整卷进度</a><a href="GFX100S-V3.23-Guide.html">菜单指南 ↗</a></nav></header>
+<nav aria-label="页面目录"><a href="#perFile">文件清单</a><a href="#progressCheck">整卷进度</a><a href="GFX100S-V3.30-Guide.html">菜单指南 ↗</a></nav></header>
 <noscript>请在支持 JavaScript 的浏览器打开本页。完整说明请见电脑工具包内的「先读我.txt」。</noscript>
 <section class="tab" id="check">
-<div class="kicker">GFX100S　/　机身 2.13　/　照片扩展 V3.23</div>
+<div class="kicker">GFX100S　/　机身 2.13　/　照片扩展 V3.30</div>
 <h1>写卡前后，各核对一次</h1>
 <p>只适用初代 GFX100S。先用普通卡按住 DISP/BACK 开机确认版本，备份照片与机身设置。请保留原来的卡，另备一张机身能识别的空卡。</p>
 <p class="critical"><b>真机尚未验证。</b> 第三方扩展可能导致无法开机、照片丢失、机身损坏或保修失效。请勿用于重要拍摄。GFX100S II、GFX100 和其他机身版本均不适用。</p>
@@ -93,7 +93,7 @@ footer{font-size:13px;padding:18px 0 38px;color:#536259;border-top:1px solid var
 <button type="button" id="zipBtn">选择写卡 ZIP</button>
 <input type="file" accept=".zip,application/zip" hidden id="zipFile">
 <div id="zipState" class="state" role="status" aria-live="polite">尚未检查 ZIP</div>
-<details><summary>本版 ZIP 的 SHA-256</summary><p><code>GFX100S-2.13-V3.23-Card.zip</code><br><code>bca6fe4c148b91c8784ba861d118175de55ab9c5793b45bcf1c5f7d7f347ff5d</code></p></details>
+<details><summary>本版 ZIP 的 SHA-256</summary><p><code>GFX100S-2.13-V3.30-Card.zip</code><br><code>07f1e4f2ada3f3156d0d30834b56fec9ceab7095575b4434c874cdcfb40fffd7</code></p></details>
 </article>
 <article>
 <div class="kicker">02　/　复制后</div>
@@ -107,7 +107,7 @@ footer{font-size:13px;padding:18px 0 38px;color:#536259;border-top:1px solid var
 </div>
 <div class="rootList" aria-label="存储卡最外层的内容">
 <div><b>ffinit.bin</b><small>41,568 字节</small></div>
-<div><b>ffboot.bin</b><small>1,058,860 字节</small></div>
+<div><b>ffboot.bin</b><small>1,058,996 字节</small></div>
 <div><b>LENSES/</b><small>4 个镜头模板，保留 .TXT</small></div>
 <div><b>MODELS/</b><small>5 个识别模型</small></div>
 </div>
@@ -116,7 +116,7 @@ footer{font-size:13px;padding:18px 0 38px;color:#536259;border-top:1px solid var
 <p><small>所有检查在本机完成，无需联网，也不会写入卡中。浏览器可能将选择目录称为“上传”。写卡检查只读取所选 ZIP 或 11 个指定文件的内容，其他项目只核对路径。另行选择整卷进度文件时，只读取手动选中的进度记录。工具无法判断你选择的是否为物理卡的最外层，也无法检测卡速、机型或电池。建议使用电脑上的 Chrome 或 Edge。</small></p>
 <div class="steps start">
 <article><strong>03　启动</strong><h3>正常开机</h3><p>卡上不要放官方 DAT，也不要复制 ZIP、旧版文件或说明。安全弹出，断开 USB，电池充满。关机时插入卡槽 1，正常开机。不要进入固件更新界面。</p></article>
-<article><strong>04　识别</strong><h3>检查版本</h3><p>打开「设置 → 用户设置 → 关于固件 V3.23」，核对“免费开源固件”和“作者 Y.Zhang”。若未出现，正常关机后检查版本和文件。查看「设置 → 按钮/拨盘设置 → Q 键短按」和「图像质量设置 → 日期后背夏令时」。新卡第一次开机，夏令时应为「按城市自动」。</p></article>
+<article><strong>04　识别</strong><h3>检查版本</h3><p>打开「设置 → 用户设置 → 关于固件 V3.30」，核对“免费开源固件”和“作者 Y.Zhang”。若未出现，正常关机后检查版本和文件。查看「设置 → 按钮/拨盘设置 → Q 键短按」和「图像质量设置 → 日期后背夏令时」。新卡第一次开机，夏令时应为「按城市自动」。</p></article>
 <article><strong>05　回退</strong><h3>换回普通卡</h3><p>短按 Q 后双屏熄灭，先半按快门唤醒。如遇异常黑屏、过热或写卡异常，请停止试拍。等写卡结束、指示灯熄灭，正常关机后换回没有两个 BIN 的普通卡，复核机身设置。不要在写入时拔卡或断电。</p></article>
 </div>
 <details id="progressCheck">
@@ -137,10 +137,10 @@ footer{font-size:13px;padding:18px 0 38px;color:#536259;border-top:1px solid var
 
 </section>
 
-<footer><b>GFX100S　·　V3.23</b><span>作者 Y.Zhang　/　非官方照片扩展　/　仅供初代机身 2.13　/　尚待真机验证</span></footer>
+<footer><b>GFX100S　·　V3.30</b><span>作者 Y.Zhang　/　非官方照片扩展　/　仅供初代机身 2.13　/　尚待真机验证</span></footer>
 </main><script>(()=>{
 'use strict'
-const expected={"ffinit.bin":{"size":41568,"hash":"7a9406f4946340bb19152d0a173540339783577b211af1c9c3ba2a1136892a59"},"ffboot.bin":{"size":1058860,"hash":"c623f695456849deae9854f5fe1bcd083a066d0f73c813b663755971bbad8944"},"LENSES/LENS1.TXT":{"size":166,"hash":"6306921019b9ab92efbc1ec479771ba92e92e00bb1af2ffe74de348e85582cad"},"LENSES/LENS2.TXT":{"size":166,"hash":"fb5c22f111ceb2f82e02254b0b9bc88626d6e852988f4f5d8f4f046cd01d81c1"},"LENSES/LENS3.TXT":{"size":159,"hash":"31bc28eec46577aa08223d0639812f3cc34eed52515bddd0495628d1681c12d0"},"LENSES/LENS4.TXT":{"size":169,"hash":"220f58508f809a9ada2e07fb80b4f692788d1677ade567a286ffaa204fe2daad"},"MODELS/ANIMAL.GSC":{"size":100920,"hash":"56bba44127a90ef958d00dc7a3494d965ea9d8b280d3685f8d2b2b1d6a2bce3f"},"MODELS/BIRD.GSC":{"size":100520,"hash":"04a7439e2b93fc0de2532ac0b754fe0b5cc44b32cef7dfdac919bbc78de194f7"},"MODELS/EYE.GSC":{"size":16824,"hash":"8abddd292de42d5991017153dc95b1245b47fd32f3cd8388f71261b1b8eff25a"},"MODELS/PEOPLE.GSC":{"size":101120,"hash":"612e7f583abd6f96bb851d51369d327644802ecd9ecff7941ce56777d7cf63a9"},"MODELS/VEHICLE.GSC":{"size":100920,"hash":"73f3ed1034bc07dab750c767a4a26a07b57e8a18119599ce7f50563f76d3c68a"}},zip={"size":797757,"hash":"bca6fe4c148b91c8784ba861d118175de55ab9c5793b45bcf1c5f7d7f347ff5d"},ids=id=>document.getElementById(id)
+const expected={"ffinit.bin":{"size":41568,"hash":"8b835dc8ff7cf59ba319899c596b4e74728f937d120d8cf717187388978766f2"},"ffboot.bin":{"size":1058996,"hash":"b9fd25a21b2667355e333015e7f4ab64d944fe160e593af980b3b14011083df1"},"LENSES/LENS1.TXT":{"size":166,"hash":"6306921019b9ab92efbc1ec479771ba92e92e00bb1af2ffe74de348e85582cad"},"LENSES/LENS2.TXT":{"size":166,"hash":"fb5c22f111ceb2f82e02254b0b9bc88626d6e852988f4f5d8f4f046cd01d81c1"},"LENSES/LENS3.TXT":{"size":159,"hash":"31bc28eec46577aa08223d0639812f3cc34eed52515bddd0495628d1681c12d0"},"LENSES/LENS4.TXT":{"size":169,"hash":"220f58508f809a9ada2e07fb80b4f692788d1677ade567a286ffaa204fe2daad"},"MODELS/ANIMAL.GSC":{"size":100920,"hash":"56bba44127a90ef958d00dc7a3494d965ea9d8b280d3685f8d2b2b1d6a2bce3f"},"MODELS/BIRD.GSC":{"size":100520,"hash":"04a7439e2b93fc0de2532ac0b754fe0b5cc44b32cef7dfdac919bbc78de194f7"},"MODELS/EYE.GSC":{"size":16824,"hash":"8abddd292de42d5991017153dc95b1245b47fd32f3cd8388f71261b1b8eff25a"},"MODELS/PEOPLE.GSC":{"size":101120,"hash":"612e7f583abd6f96bb851d51369d327644802ecd9ecff7941ce56777d7cf63a9"},"MODELS/VEHICLE.GSC":{"size":100920,"hash":"73f3ed1034bc07dab750c767a4a26a07b57e8a18119599ce7f50563f76d3c68a"}},zip={"size":797923,"hash":"07f1e4f2ada3f3156d0d30834b56fec9ceab7095575b4434c874cdcfb40fffd7"},ids=id=>document.getElementById(id)
 const refs=Object.entries(expected), upper=new Map(refs.map(([n])=>[n.toUpperCase(),n]))
 const num=n=>n.toLocaleString('en-US')
 function add(parent,kind,value){
@@ -201,7 +201,7 @@ function connect(key,check){
 }
 connect('zip',async(files,state)=>{
  const [status,info]=await validate(files[0],zip)
- tell(state,status,status==='pass'?'ZIP 与 V3.23 写卡包一致，可解压。':'ZIP 未通过 · '+info+'。请核对下载文件。')
+ tell(state,status,status==='pass'?'ZIP 与 V3.30 写卡包一致，可解压。':'ZIP 未通过 · '+info+'。请核对下载文件。')
 })
 connect('dir',async(files,state)=>{
  const notes=ids('notes'),seen=new Map(),results=new Map()

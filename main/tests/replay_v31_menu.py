@@ -1,4 +1,4 @@
-"""Walk the nine V3.23 photography lists as actually assembled in the archive.
+"""Walk the nine V3.30 photography lists as actually assembled in the archive.
 SPDX-License-Identifier: GPL-2.0-only
 Run from the project root with a build directory and test fixture paths.
 """
@@ -58,7 +58,7 @@ def test(m,slot):
             counts['lists']+=1
             for start in vals:
                 if i==ROLL and start!=0:continue
-                mc.visit(m,'V3.23 '+str(i),table,group,vals,start,'BACK',parent,counts)
+                mc.visit(m,'V3.30 '+str(i),table,group,vals,start,'BACK',parent,counts)
                 assert not m.g.w32(m.g.sym['g_r64_roll'])
                 assert m.g.r8(m.state+20+ROLL)==0
             print('BACK',slot,i,idx,len(vals),counts['BACK'],flush=True)

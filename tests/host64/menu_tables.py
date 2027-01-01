@@ -152,7 +152,7 @@ def inspect():
     label_count=len(set(z.ZH)&pool)
     assert label_count<=(z.INDEX_BYTES-8)//4
     end=max(x+len(k)+1 for k,x in offsets.items())
-    print('PASS V3.23 Q badge, %d/%d Chinese words, up to %d/%d menu labels using these descriptors.'%
+    print('PASS V3.30 Q badge, %d/%d Chinese words, up to %d/%d menu labels using these descriptors.'%
           (end,z.TEXT_WORDS,label_count,(z.INDEX_BYTES-8)//4))
     print('PASS 27 zones plus OFF, explicit roll commands, 61 extended profiles, photo LUT test labels, F2, Q, 30 date formats, 10 imprints, 3 DST policies and 21:9')
 

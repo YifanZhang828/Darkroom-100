@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: GPL-2.0-only
-"""V3.23 photo regression suite. Native test doubles, synthetic pixels, no camera.
+"""V3.30 photo regression suite. Native test doubles, synthetic pixels, no camera.
 Only --baseline accepts an archive, and only the pinned source release is read.
 All results go in a new directory. Assertions are part of the test.
 """
@@ -93,7 +93,7 @@ def main():
         run(name,[*base,HERE/(script+'.py'),*args])
 
     with (dest/'report.txt').open('x',encoding='utf-8') as summary, tempfile.TemporaryDirectory() as d:
-        summary.write('GFX100S V3.23 · native photo tests · no camera or firmware execution\n')
+        summary.write('GFX100S V3.30 · native photo tests · no camera or firmware execution\n')
         summary.write(f'Python {platform.python_version()} · {platform.machine()} · '
                       f'full={a.full} web={a.web} sanitize={a.sanitize} '
                       f'baseline={bool(a.baseline)} decoder={bool(a.decoder)}\n')
@@ -140,10 +140,10 @@ def main():
         py('hdr','hdr_cases','--output',dest/'HDR',*(['--web'] if a.web else []),
            *(['--decoder',a.decoder.resolve()] if a.decoder else []))
         if a.web:
-            demo=dest/'GFX100S-V3.23-Demo.html'
+            demo=dest/'GFX100S-V3.30-Demo.html'
             py('demo-build','make_desk',demo)
             py('demo','check_desk',demo)
-            atlas=dest/'GFX100S-V3.23-Atlas.html'
+            atlas=dest/'GFX100S-V3.30-Atlas.html'
             py('atlas-build','make_atlas',atlas)
             py('atlas','check_atlas',atlas)
             py('proof-build','proof31',dest,dest)

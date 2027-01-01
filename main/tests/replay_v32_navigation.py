@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: GPL-2.0-only
-"""V3.23 regressions. Replay input against the actual packed A & B menu code.
+"""V3.30 regressions. Replay input against the actual packed A & B menu code.
 
 Examples from main/
  python3 tests/replay_v32_navigation.py ../build/card --stock-ram RAM --lib LIB [--baseline ../build/v32]
@@ -254,7 +254,7 @@ def structure(c, legacy=False):
             assert all(not q for q,_ in entries(g,leaf).values())
             direct+=1
     assert (direct,nested)==((1,24) if legacy else (30,0))
-    return ('V3.2 baseline' if legacy else 'V3.23')+f': {direct} direct paths including dial alias, {nested} nested value popups'
+    return ('V3.2 baseline' if legacy else 'V3.30')+f': {direct} direct paths including dial alias, {nested} nested value popups'
 
 
 def before(c):
@@ -638,8 +638,8 @@ def about(c):
     for zh in (0,1):
         g.u32(0x8A000C,0x8B3390*zh)
         g.u32(0x8A001C,0x8B3954*zh)
-        expected = (['ABOUT FIRMWARE V3.23','FREE & OPEN SOURCE','AUTHOR Y.Zhang','GPL-2.0-only','BACK'],
-                    ['关于固件 V3.23','免费开源固件','作者 Y.Zhang','GPL-2.0-only','返回'])[zh]
+        expected = (['ABOUT FIRMWARE V3.30','FREE & OPEN SOURCE','AUTHOR Y.Zhang','GPL-2.0-only','BACK'],
+                    ['关于固件 V3.30','免费开源固件','作者 Y.Zhang','GPL-2.0-only','返回'])[zh]
         for ptr, text in zip(ptrs,expected,strict=True):
             assert g.call(g.sym['gfx_pro_hook_ascii_to_u16'],ptr,0x6002000) == len(text)
             assert g.get(0x6002000,2*len(text)+2) == (text+'\0').encode('utf-16-le')
@@ -691,7 +691,7 @@ def display_states(c):
                 if mode.startswith('roll-') and i in (4,5,31,33,41,55):
                     assert status==1 and marked==BY_ROLL and 122 not in choices, (mode,i,marked)
                 if mode.startswith('roll-') and i==8:
-                    # V3.23 makes the active roll use OFF for all three saved
+                    # V3.30 makes the active roll use OFF for all three saved
                     # modes. The hidden preference must return on release.
                     assert status==1 and marked==0, ('locked speed',mode,status,marked)
                     assert not g.call(g.sym['gfx_pro_native_menus_get_val'],8)
@@ -1115,7 +1115,7 @@ def main():
                     else:
                         result=tests[part](c.again())
                     print('PASS',slot,part,result,flush=True)
-    print('PASS V3.23 navigation',flush=True)
+    print('PASS V3.30 navigation',flush=True)
 
 
 if __name__ == '__main__': main()

@@ -35,7 +35,7 @@ def units(old=None):
     write=part(cap,'        uint32_t room = 0u, blank','        live_put(t,')
     write=write.replace('(uint8_t *)(uintptr_t)w.va','j')
     read=part(cap,'enum { SEEN =','/* From the display interrupt')
-    show=part(cap,'    for (uint32_t i = 0u; i < SEEN; ++i) {','    return 0u;\n}')
+    show=part(cap,'    for (uint32_t i = 0u; i < SEEN; ++i) {' if old else '    const uint32_t epoch =','    return 0u;\n}')
     patches=part(crop,'static const struct { uint16_t width, height, from, rows;', 'static uint32_t gate(')
     patches+=part(crop,'static uint32_t be(','/* 1: the photo\'s memory')
     patches+=part(crop,'static uint32_t cut(', '#include "r31_save.inc"')
@@ -67,6 +67,7 @@ uint32_t shown(const uint8_t *time) {
 ''' + show + '''
     return 0;
 }
+''' + ('' if old else 'void force_epoch(unsigned v) { s_busy=v; }') + '''
 void clear_history(void){ memset(s_seen,0,sizeof s_seen); s_at=0; }
 enum { PIECE = 0x8000 };
 struct LiveHold { unsigned grant; };
@@ -119,7 +120,7 @@ def names(h,original):
         if clear:h.clear_history()
         h.gfx_r64_seen(data,len(data))
         return h.shown(time)
-    version='R6.4' if original else 'V3.23'
+    version='R6.4' if original else 'V3.30'
     missed=0
     detail_count=invalid_count=0
     for f in json.loads((HERE/'profiles.json').read_text())['profiles']:
@@ -140,6 +141,12 @@ def names(h,original):
                 assert h.write_label(b,1)==0
             else: assert b.raw==jpg
         if not original:
+            # Readers never wait for an interrupted writer or publish a mixed caption.
+            h.force_epoch(1)
+            assert h.shown(time)==0
+            h.force_epoch(0xfffffffe)
+            assert shown(name.tiff(comment=text))==i
+            assert h.shown(time)==i
             # The recovered number also includes the two-bit development
             # setting. The remaining two tags are saved in EXIF, not the ID.
             mono=25<=i<=32 or i>=49
@@ -151,8 +158,8 @@ def names(h,original):
                         assert len(tag)<=104
                         valid=(not (fine or process) or real) and (not filt or mono)
                         got=shown(name.tiff(comment=tag))
-                        for prior in (b'V3.1',b'V3.2',b'V3.21',b'V3.22'):
-                            same=tag.replace(b'V3.23',prior)
+                        for prior in (b'V3.1',b'V3.2',b'V3.21',b'V3.22',b'V3.23'):
+                            same=tag.replace(b'V3.30',prior)
                             assert shown(name.tiff(comment=same))==got,(prior,tag,got)
                         if valid:
                             assert got==(i|p<<6),(i,p,tag,got)
@@ -165,12 +172,12 @@ def names(h,original):
                         b' / PUSH +1 / PUSH +2',b' / PULL -2',b' / PULL -1 / BW y',b' / PUSH +2 / BW R / FIXE'):
                 assert not shown(name.tiff(comment=text[:-1]+bad+b'\0'))
                 invalid_count+=1
-            for previous in (b'V3.1',b'V3.2',b'V3.21',b'V3.22'):
-                assert shown(name.tiff(comment=text.replace(b'V3.23',previous)))==i
-            for wrong in (b'V3.20',b'V3.211',b'V3.231',b'V3.24',b'V3.23 ',b'V3.'):
-                assert not shown(name.tiff(comment=text.replace(b'V3.23',wrong)))
+            for previous in (b'V3.1',b'V3.2',b'V3.21',b'V3.22',b'V3.23'):
+                assert shown(name.tiff(comment=text.replace(b'V3.30',previous)))==i
+            for wrong in (b'V3.20',b'V3.211',b'V3.301',b'V3.24',b'V3.30 ',b'V3.'):
+                assert not shown(name.tiff(comment=text.replace(b'V3.30',wrong)))
             for old_version in (b'R6.4',b'V3.0'):
-                assert shown(name.tiff(comment=text.replace(b'V3.23',old_version)))==(i if i<=32 else 0)
+                assert shown(name.tiff(comment=text.replace(b'V3.30',old_version)))==(i if i<=32 else 0)
         for bad in (text[:-1],text.replace(b'Film %02d'%i,b'Film 99'),text[:-1]+b'!',text.replace(version.encode(),b'R6.3')):
             assert not shown(name.tiff(comment=bad))
         for old in (None,b'UNTOUCHED'.ljust(256,b'\0'),bytes(255)+b'X'):
@@ -184,8 +191,8 @@ def names(h,original):
         assert not missed
         assert detail_count==52*8+19*8*5+9+2*5 and detail_count+invalid_count==61*(48+9)
         print('PASS',detail_count,'valid development/filter/texture tags, truncation checks and',invalid_count,'invalid combinations')
-        print('PASS 2,928 development, B&W and grain cases for each of V3.23, V3.22, V3.21, V3.2 and V3.1')
-        print('PASS 61 each for V3.23, V3.22, V3.21, V3.2, V3.1 and 64 prior V3.0 and R6.4 names. 305 comment sizes, 244 incomplete/mismatched labels, 183 missing or occupied fields preserved.')
+        print('PASS 2,928 development, B&W and grain cases for each of V3.30, V3.23, V3.22, V3.21, V3.2 and V3.1')
+        print('PASS 61 each for V3.30, V3.23, V3.22, V3.21, V3.2, V3.1 and 64 prior V3.0 and R6.4 names. 305 comment sizes, 244 incomplete/mismatched labels, 183 missing or occupied fields preserved.')
     def rec(i):
         caption=('GFX100S %s / Film %02d / %s'%(version,i,json.loads((HERE/'profiles.json').read_text())['profiles'][i-1]['name'])).encode()
         return name.tiff(comment=(b'ASCII\0\0\0'+caption).ljust(256,b'\0'))

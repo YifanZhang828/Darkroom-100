@@ -2056,7 +2056,12 @@ static uint32_t extend_single_parent(uint32_t p_idx) {
     } else if (is_film_sim_group(ps->expected_dgrp)) {
         const uint32_t count = ps->expected_dgrp==FUJI_DGRP_MOV_FILM_SIM?38u:PRO_FSIM_VAL_COUNT;
         if (!stock_n || n + count >= ps->pool_cap) return 0u;
-        for (uint32_t k = 0; k < count; k++) {
+        static const uint8_t photo_order[61] = {
+#include "r33_order.inc"
+        };
+        for (uint32_t pos = 0; pos < count; pos++) {
+            const uint32_t k = (pos >= 6u && ps->expected_dgrp == FUJI_DGRP_FILM_SIM)
+                ? 5u + photo_order[pos-6u] : pos;
             if (unsupported_row(ps->expected_dgrp, PRO_FSIM_VAL_BASE + k)) continue;
             const ProFilmSimDesc *fs = &k_pro_fsim_opts[k];
             dst_ent[n].item_val = PRO_FSIM_VAL_BASE + k;

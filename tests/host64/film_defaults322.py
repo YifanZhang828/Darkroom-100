@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: GPL-2.0-only
-"""Export V3.23 single-shot film parameters after checking the embedded tables.
+"""Export V3.30 single-shot film parameters after checking the embedded tables.
 
 Only design parameters are shown. Actual ISO, sensor response and the
 perceptual colour of a particular photographic print cannot be inferred.

@@ -1,0 +1,16 @@
+/build/
+/experiments/
+/main/packer/assets/
+__pycache__/
+*.pyc
+*.DAT
+*.dat
+*.ram
+*.RAF
+*.raf
+*.zip
+*.bin
+*.GSC
+*.elf
+*.o
+.DS_Store

@@ -11,7 +11,7 @@ import shutil
 
 from check_meter_page322 import Inspector, MAIN, fixture, upload
 
-PAGE = MAIN.parent / 'release/GFX100S-V3.23-Spot.html'
+PAGE = MAIN.parent / 'release/GFX100S-V3.30-Spot.html'
 NORMAL = (200, 50, 50, 200, 50)
 
 

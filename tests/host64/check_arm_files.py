@@ -68,7 +68,7 @@ def run():
     seen = []
     for path in paths:
         row = check(path, True)
-        assert row['extension_version'] == '3.23' and row['film_name'], row
+        assert row['extension_version'] == '3.30' and row['film_name'], row
         if modern:
             profile = (row['film'], STOPS[row['development']], round(row.get('headroom_ev', 0)*100),
                        tuple(row['size']), row.get('map', [0])[0], row['bw_filter'], row['fine_grain'])

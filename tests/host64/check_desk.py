@@ -237,7 +237,7 @@ def test(page,w,save):
     assert not page.locator('#emulsion').is_disabled() and page.locator('#emulsion').input_value()=='0'
     geometry()
     print('PASS new retail rolls and single shots, filter / grain lock and review after changes')
-    print('PASS V3.23 dates, DST, per-roll imprint playback, prime thresholds, fallback, all four size choices, 6x17/6x12 and latched roll and normal looks')
+    print('PASS V3.30 dates, DST, per-roll imprint playback, prime thresholds, fallback, all four size choices, 6x17/6x12 and latched roll and normal looks')
     assert not requests and not errors,(errors,requests)
     print('PASS',w,'px, no network or page errors. London switch, proof, shoot, locks, failure, sleep, half, KEEP, early exit, 8/36 complete, normal, archive playback, aperture/ISO, front wheel, keyboard and aspect.')
 

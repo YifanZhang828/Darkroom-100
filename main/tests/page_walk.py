@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: GPL-2.0-only
-"""V3.23 additional regression. Walk native parent lists including all non-extension rows.
+"""V3.30 additional regression. Walk native parent lists including all non-extension rows.
 
 Run with Python 3.12 (assertions enabled). --source contains the main/ directory.
 The card argument is a retained build tree, not the SD root.
@@ -114,7 +114,7 @@ def main():
     with tempfile.TemporaryDirectory() as tmp:
         lib=library(args.lib,tmp)
         lib.uc_close.argtypes=[C.c_void_p]
-        print('V3.23: 27 IQ/screen settings, Q 53, F2 47, dial 33 alias and About. Simulated navigation only.')
+        print('V3.30: 27 IQ/screen settings, Q 53, F2 47, dial 33 alias and About. Simulated navigation only.')
         for slot in args.slot:
             print('slot',slot,flush=True)
             with camera(lib,ram,args.card,slot,data) as c:
