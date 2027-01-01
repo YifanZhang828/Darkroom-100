@@ -1,0 +1,521 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'unsafe-inline'; img-src data: blob:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<title>照片实验室 · GFX100S V3.23</title>
+<style>
+*{box-sizing:border-box}html{--ink:#202724;--quiet:#606863;--bg:#eeeee9;--fine:#d5d9d2;--dark:#162423;--mint:#c6e3cd;--clay:#aa462c;--mono:ui-monospace,"SFMono-Regular",Consolas,"Liberation Mono",monospace}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.52 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;-webkit-font-smoothing:antialiased}main{max-width:1212px;padding:0 32px 32px;margin:auto}header,.row,.strip,.brand,.pair,.keys,.top,.numbers,.frames{display:flex;align-items:center;gap:12px}.row,header,.top,.strip,.numbers{justify-content:space-between}.brand{font-size:16px;font-weight:740;letter-spacing:.45px}.brand svg{width:37px;flex:none}header{min-height:74px;border-bottom:1px solid #c9cec8}header small{border-left:1px solid #b8bdb6;padding-left:14px;color:var(--quiet);font-size:13px;font-weight:500}.mono,.ind,.caps{font-family:var(--mono);font-variant-numeric:tabular-nums}.caps{font-size:11px;letter-spacing:.15em;font-weight:600}.ind{display:flex;align-items:center;gap:8px;font-size:12px;color:#42504a}.dot{width:7px;height:7px;border-radius:50%;background:#548364;display:inline-block}.intro{margin:25px 0 20px}.intro h1{margin:0;font-weight:650;font-size:clamp(25px,3.3vw,38px);letter-spacing:.025em}.quiet{color:var(--quiet)}p{margin:0}.intro p{font-size:14px;margin-top:4px}.desk{display:grid;grid-template-columns:minmax(0,1.76fr) minmax(326px,1fr);gap:20px;align-items:start}
+.viewer{border-radius:19px;background:linear-gradient(145deg,#24302f,#192221 80%);padding:0 17px 17px;color:#f6f7f4;box-shadow:0 6px 14px #182b2012}.strip{font-size:13px;min-height:53px;padding:0 4px;color:#e1e7e2}.strip strong{font-size:14px;font-weight:550}.strip .caps{font-size:12px;color:#c7d0c8;letter-spacing:.065em}.finder{position:relative;overflow:hidden;aspect-ratio:1.58;background:#050908;border-radius:8px;border:1px solid #0b1412;display:grid;place-items:center}.finder canvas{display:block;width:100%;height:100%;object-fit:contain}.finder .overlay{position:absolute;display:flex;flex-direction:column;inset:0;align-items:center;justify-content:center;pointer-events:none}.finder #blind{background:#020303;color:#a8afab;font-size:13px;gap:9px}.finder #blind b{color:#e0e7df;font-size:17px}.camera{width:100%;max-width:100%}.info{display:flex;gap:13px;align-items:center;padding:11px 3px;color:#e1e7e5;font-size:12px;min-height:45px}.info>span:last-child{margin-left:auto;min-width:0;text-align:right}.tag{background:#dee9dd;color:#152520;border-radius:4px;padding:2px 7px;font-size:12px;font-weight:600}.numbers{padding:10px 0 15px;border-top:1px solid #3c4644;gap:9px}.numbers .wheel{display:flex;gap:5px;align-items:center}.wheel .knob{font:14px var(--mono);padding:0 8px;min-width:92px}.numbers .shutter{background:#e1f0df;color:#18231c;font-size:15px;letter-spacing:.02em;padding:0 24px}.shutter:before{display:inline-block;content:"";margin-right:9px;vertical-align:-1px;background:#bf5236;box-shadow:0 0 0 2px #e1f0df,0 0 0 3px #bf5236;width:10px;height:10px;border-radius:50%}
+button,select,input{font:inherit;color:inherit;max-width:100%}button,select,input{border:1px solid var(--fine);background:#fff;border-radius:9px;min-height:42px;padding:8px 12px}button,select{cursor:pointer}button{white-space:nowrap;transition:filter .16s,box-shadow .16s;font-size:14px;font-weight:590}button:hover:not(:disabled){filter:brightness(.94);box-shadow:inset 0 0 0 1px #687f7255}button:active:not(:disabled){transform:translateY(1px)}button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #ca7b40;outline-offset:3px}button:disabled,input:disabled,select:disabled{opacity:.62;cursor:default}.viewer button{background:#2d3b39;color:#eff4ed;border-color:#50615d;font-size:13px}.viewer button:hover:not(:disabled){background:#41534f}.viewer .shutter:hover:not(:disabled){background:#e8f7de}.wheel button:not(.knob){min-width:35px;font:20px/1 var(--mono);padding:6px}.keys{gap:6px}.hint{min-height:39px;display:flex;align-items:center;color:#bed8c7;font-size:13px;line-height:1.55;letter-spacing:.01em;padding:4px 6px}.hint.warn{color:#ffb091}.roll{background:#fcfcf9;border:1px solid #d9ddd7;border-radius:18px;padding:20px;box-shadow:0 2px 4px #102d2206}.roll h2{font-size:19px;margin:0;letter-spacing:.03em}.roll .caps{color:var(--quiet)}.fields{display:grid;gap:13px;margin-top:17px}label{display:block;font-size:13px;font-weight:520;color:#47534c;min-width:0}label select,label input{display:block;margin-top:5px;color:#182521;font-weight:500;font-size:14px;min-width:0;width:100%}input[type=datetime-local]{font-size:13px}.pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}.props{display:flex;gap:7px 16px;flex-wrap:wrap;color:#46594c;font-size:12px;padding:11px 0;border-top:1px solid #e2e4de;margin-top:15px}.props b{font:600 13px var(--mono);color:#22332b}.principal{width:100%;min-height:47px;background:#18483b;border:none;font-size:15px;color:#fff}.danger{background:#993e29;color:white;border-color:transparent}.subtle{color:var(--clay);background:#fffaf6;border-color:#d6b4a6;width:100%;min-height:45px}.exit{margin-top:10px;padding:13px;background:#faf0e9;border-radius:9px;font-size:13px}.exit p{margin:5px 0 12px}.note{font-size:12px;color:#606b61;line-height:1.65;margin-top:10px}.progress{margin:15px 0 10px}.progress strong{font-size:23px;font-family:var(--mono)}.cells{margin:7px 0;display:flex;gap:3px}.cells i{width:100%;height:12px;background:#e5e6e1;border-radius:2px}.cells i.on{background:#356a50}.progress .row{font-size:13px}
+summary{cursor:pointer;list-style:none;font-size:13px;display:flex;align-items:center;justify-content:space-between}summary::-webkit-details-marker{display:none}summary:after{content:'＋';font-size:16px}details[open]>summary:after{content:'−'}details{margin:12px 0 0}.test{border-top:1px solid #e0e2dc;padding-top:12px}.test section{display:grid;gap:8px;padding-top:10px}.test section button{font-size:13px;white-space:normal}.test label{font-size:12px}.below{margin-top:15px;display:flex;justify-content:space-between;gap:12px;align-items:center}.below>div{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.below label{display:flex;align-items:center;gap:6px}.below select{width:max-content;margin:0;min-height:34px;padding:4px 8px;background:#ffffff88}.quietbtn{border:none;background:transparent;padding:0;font-size:13px;color:#505e54;font-weight:500;min-height:33px}.help{padding:17px 0;border-top:1px solid #c9cec8;margin-top:22px}.help p{font-size:13px;color:#4c5b54;margin:9px 0 0}.help b{font-weight:640}.frames{gap:6px;flex-wrap:wrap}.frames button{min-width:28px;min-height:30px;padding:2px 6px;font:13px var(--mono)}.frames button.chosen{background:#e1f0df;color:#18231c}.frames:not(:empty){padding:0 3px 10px}.zoomLine{background:#102527;display:flex;align-items:center;justify-content:center;padding:12px;border-radius:8px}.zoomLine canvas{display:block;max-width:100%}.proofLabel{border:0;background:transparent;padding:0;color:#54695e;min-height:23px;font-size:12px;text-decoration:underline;text-underline-offset:3px}
+.clock{color:#a04d2b;font:12px/1.2 var(--mono);text-align:right}.error{padding:12px;border:1px solid #a14740;color:#702a21}.keys button{padding:7px 12px}[hidden]{display:none!important}
+@media(max-width:1030px){main{padding:0 22px 23px}.desk{gap:14px}.numbers{flex-wrap:wrap}.keys{gap:5px}.keys button{padding:6px 9px}.numbers .shutter{padding:0 18px}.viewer{padding:0 12px 10px}.roll{padding:16px}.info{gap:7px}.below{flex-wrap:wrap}.numbers .wheel{order:0}}@media(max-width:875px){main{max-width:760px;padding:0 16px 20px}.desk{grid-template-columns:1fr}.intro{margin:18px 0 15px}.intro p{font-size:13px}.roll{padding:18px}.info{font-size:12px}header{min-height:60px}.ind{font-size:11px}.help{margin-top:14px}.fields{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.fields .pair,.fields .zone{grid-column:1/3}.note{font-size:13px}.hint{min-height:38px}.below{margin-top:8px}}
+@media(max-width:580px){header small{display:none}.brand{font-size:14px}.brand svg{width:30px}.ind{font-size:10px}.strip{min-height:42px;font-size:12px}.strip strong{font-size:13px}.strip .caps{font-size:10px}.info{min-height:36px;flex-wrap:wrap;padding:7px 1px}.numbers{display:grid;grid-template-columns:auto 1fr;gap:9px;padding-bottom:9px}.keys{grid-column:1/3;grid-row:2}.keys button{flex:1}.viewer{padding:0 11px 9px}.hint{font-size:12px;padding:2px 4px}.wheel .knob{min-width:84px}.numbers .shutter{padding:0 12px}.below>label{max-width:100%}.below{gap:7px}.below select{font-size:12px}.fields{display:grid;grid-template-columns:100%}.fields .pair,.fields .zone{grid-column:auto}.roll{padding:14px}main{padding:0 11px 20px}.intro p{line-height:1.6}.quietbtn{font-size:12px}.info>span:last-child{font-size:11px}.pair{gap:8px}.clock{font-size:11px}.viewer button{min-height:40px}.info .tag{font-size:11px}.fields{gap:10px}.note{font-size:12px}.test section button{padding:6px 7px}}
+#texture{margin:4px 1px 12px;border-top:1px solid #44504d;padding:10px 0 0;color:#e3eae7}
+#texture summary{color:#e3eae7}#texture p{color:#bdccc6;margin:6px 0 2px;font-size:12px;line-height:1.6}
+#grain{display:block;width:100%;height:auto;image-rendering:pixelated;border-radius:6px;margin-top:9px}
+.ticks{display:grid;grid-template-columns:repeat(3,1fr);font-size:11px;color:#c1d1c9;margin:4px 0;text-align:center}
+#albumRow{display:flex;align-items:center;gap:12px;color:#cfdbd6;font-size:12px;margin:2px 0 9px}
+#album{flex:1;min-width:0;width:0;color:#f4f8f4;border:1px solid #51625e;background:#1b302d;border-radius:7px;padding:5px 9px;height:34px;font:inherit}
+#gear:focus-visible{outline:2px solid #eee;outline-offset:3px}
+#framePlan{margin-top:14px;background:#fffcf6;border:1px solid #d9dbd1;border-radius:16px;overflow:hidden}
+#framePlan summary{padding:15px 17px;color:#174033;display:flex;align-items:center;gap:12px;font-size:15px}
+#applied{font-size:12px;color:#695642;margin-left:auto}
+#framePlan section{display:grid;grid-template-columns:1fr 1fr;gap:15px;padding:0 17px 16px}
+#framePlan label{display:grid;gap:6px;font-size:13px;color:#455c53;min-width:0}
+#framePlan select{display:block;font-size:14px;width:100%;padding:9px 7px;min-width:0}
+#framePlan p{grid-column:1 / -1;margin:0;font-size:13px;color:#47645b;line-height:1.7}
+#framePlan .span{grid-column:1 / -1}
+#cameraChoice{display:flex;gap:9px;align-items:center;justify-content:space-between;flex-wrap:wrap;font-size:14px}
+#cameraChoice select{font-size:14px;max-width:min(260px,68vw)}
+#procInfo{font-size:12px;color:#695642;font-variant-numeric:tabular-nums;margin-top:-3px;line-height:1.6}
+#scopeText{border-top:1px solid #e2e3da;padding-top:9px}
+#primeText{color:#174334;font-weight:650}
+@media(max-width:550px){#framePlan section{gap:11px;padding:0 12px 14px}#framePlan .wideSelect{grid-column:1/-1}#framePlan summary{font-size:14px;padding:13px 12px;gap:5px}#applied{font-size:11px}#cameraChoice select{max-width:calc(100vw - 65px);width:auto}#cameraChoice{padding:5px 0}#procInfo{font-size:11.5px}}
+</style>
+</head>
+<body>
+<main>
+<header><div class="brand"><svg viewBox="0 0 42 30" fill="none" aria-hidden="true"><path d="M3 8V3h9m18 0h9v6m0 12v6h-9m-18 0H3v-6" stroke="#19382f" stroke-width="2.6"/><circle cx="21" cy="15" r="10" stroke="#19382f" stroke-width="2.5"/><circle cx="21" cy="15" r="5.5" fill="#aa462c"/></svg>GFX100S <small>照片功能实验室</small></div><div class="ind"><span class="dot"></span>V3.23 &nbsp; / &nbsp; 离线模拟</div></header>
+<div class="intro"><h1>取景，装卷，冲洗</h1><p class="quiet">可直接试拍普通照片，或装入一卷胶片。装卷后取景保持自然，整卷结束才开放回放。</p></div>
+<noscript>请在启用 JavaScript 的现代浏览器中打开本地 HTML。</noscript>
+<div id="error" role="alert" class="error" hidden></div>
+<div class="desk">
+<div class="camera">
+<section class="viewer" aria-label="模拟取景与回放">
+<div class="strip"><strong id="viewTitle">日期后背试印</strong><span id="counter" class="caps">PREVIEW</span></div>
+<div class="finder"><canvas width="1580" height="1000" id="scene" role="img" aria-label="用于检查构图、日期和时间位置的合成夜景"></canvas>
+<div class="overlay" id="blind" hidden><b>EVF 与 LCD 已关闭</b><span>半按快门唤醒</span></div></div>
+<div class="info"><span class="tag" id="modeBadge">A</span><span id="exposure" class="mono"></span><span id="info"></span></div>
+<label id="albumRow" hidden>本次回放<select id="album" aria-label="选择已结束的胶卷或普通照片"></select></label>
+<div class="frames" id="frames" aria-label="选择已完成的模拟照片"></div>
+<details id="texture" hidden><summary id="grainTitle">放大查看颗粒</summary>
+<canvas id="grain" width="240" height="44" role="img" aria-label="本张胶片颗粒在暗部、中间调和高光的对比"></canvas>
+<div class="ticks"><span>暗部</span><span>中间调</span><span>高光</span></div>
+<p>从左到右依次为暗部、中间调和高光。精细档采用相机扩展的颗粒核心，按虚拟感光单元放大显示。标准档为观感估计。</p></details>
+<div class="numbers">
+<div class="wheel"><button id="less" aria-label="前拨轮逆时针">−</button><button class="knob" id="gear" title="按下切换功能，滚动或用左右方向键调节">光圈</button><button id="more" aria-label="前拨轮顺时针">+</button></div>
+<div class="keys"><button id="sleep">Q 熄屏</button><button id="half">半按</button><button id="play">回放</button></div>
+<button id="shutter" class="shutter">拍一张</button>
+</div>
+<div class="hint" id="msg" role="status" aria-live="polite">右下角显示印字样式。装卷后取景保持自然，拍完才能回放。</div>
+</section>
+<div class="below" id="cameraChoice"><label>普通模拟 <select id="normal" aria-label="切换普通胶片模拟"></select></label>
+<button id="proof" class="quietbtn">切换普通取景</button></div>
+<p class="note" id="ordinaryFilm" role="status" hidden>普通实物胶片使用精细颗粒、标准冲洗、无滤镜和 Ultra HDR，可随时换片。</p>
+<details id="framePlan"><summary><strong>输出尺寸与前拨轮</strong><span id="applied"></span></summary>
+<section>
+<label class="span">输出尺寸与超采样<select id="output">
+<option value="0">沿用机身尺寸，可使用裁切</option>
+<option value="1">50MP 原生 M · 快速</option>
+<option value="2">25MP 超采样 · 2×2 平均</option>
+<option value="3">50MP 超采样 · 高质量</option>
+</select></label>
+<label class="span">图像尺寸 · JPG 演示<select id="size">
+<option value="0">L　4:3</option><option value="97">L　21:9　11648 × 4992</option>
+<option value="1">M　4:3</option><option value="98">M　21:9　8256 × 3528</option>
+<option value="2">S　4:3</option><option value="99">S　21:9　4000 × 1712</option>
+</select></label>
+<label class="wideSelect">前拨轮裁切<select id="dial">
+<option value="1">按倍率切换</option><option value="2">虚拟定焦 · 保留 25MP</option><option value="3">虚拟定焦 · 保留 36MP</option>
+<option value="4">虚拟定焦 · 保留 50MP</option><option value="5">虚拟定焦 · 保留 12MP</option><option value="0">关闭裁切</option>
+</select></label>
+<label class="wideSelect">模拟安装镜头<select id="lens"></select></label>
+<p id="primeText"></p><p id="scopeText"></p>
+<label class="wideSelect">原厂测光<select id="ownerMeter"><option value="0">多重</option><option value="1">中心加权</option><option value="2">点</option><option value="3">平均</option></select></label>
+<label class="wideSelect">脸部与眼睛识别<select id="faceAE"><option value="0">关</option><option value="1">开</option></select></label>
+<p id="meterLine" role="status" aria-live="polite"></p>
+</section></details>
+</div>
+<aside class="roll" aria-label="装卷和测试设置">
+<div class="top"><h2 id="rollTitle">准备装卷</h2><span class="caps" id="serial">ROLL &nbsp;—</span></div>
+<div id="progress" class="progress" hidden><div class="row"><strong id="used"></strong><span id="remaining"></span></div><div class="cells" id="cells"></div></div>
+<div class="fields">
+<label>整卷胶片<select id="film"></select></label>
+<label>画幅<select id="format"></select></label>
+<div class="pair"><label>每卷张数<select id="length"></select></label><label>拍摄模式<select id="mode"><option value="1">P · 程序</option><option value="2">S · 快门优先</option><option value="3" selected>A · 光圈优先</option><option value="4">M · 手动</option></select></label></div>
+<label>胶片冲洗<select id="process">
+<option value="0">标准冲洗</option><option value="1">减感 1 档 · 柔和</option>
+<option value="2">增感 1 档 · 对比增强</option><option value="3">增感 2 档 · 强反差</option>
+</select></label>
+<div id="procInfo"></div>
+<div class="pair"><label>黑白彩色滤镜<select id="filter" aria-describedby="detailText">
+<option value="0">无滤镜</option><option value="1">黄 · 轻压蓝天</option><option value="2">橙 · 拉开云天</option>
+<option value="3">红 · 深色天空</option><option value="4">绿 · 提亮叶片</option><option value="5">蓝 · 强调雾气</option>
+</select></label><label>颗粒模型<select id="emulsion" aria-describedby="detailText">
+<option value="0">标准</option><option value="1">精细乳剂</option></select></label></div>
+<p class="quiet" id="detailText" style="font-size:13px;margin:0 0 10px;line-height:1.6"></p>
+<label class="zone">日期后背<select id="zone"></select></label>
+<details class="test zone" id="dateControls"><summary>印字内容、格式与夏令时</summary>
+<section><label>印字内容<select id="imprint"></select></label>
+<div class="pair"><label>日期格式<select id="pattern"></select></label>
+<label>夏令时<select id="dst"><option value="0">按城市自动</option><option value="1">关闭</option><option value="2">强制开启</option></select></label></div>
+<p class="note">采用 24 小时制。即使隐藏时区，也会换算到所选城市。固定 GMT 和没有夏令时的城市全年使用标准时间。</p>
+</section></details>
+<div class="row zone" id="proofLine"><button id="magnify" class="proofLabel" aria-expanded="false" aria-controls="large">放大印字</button><span id="clock" class="clock"></span></div>
+<div id="large" class="zoomLine zone" hidden></div>
+</div>
+<div id="props" class="props"></div>
+<button id="load" class="principal">装入胶卷</button>
+<button id="exit" class="subtle" hidden>退出本卷…</button>
+<div id="confirm" class="exit" hidden><b>结束本卷并退出？</b><p id="exitText"></p><div class="pair"><button id="keep">继续拍摄</button><button id="end" class="danger">确认退出</button></div></div>
+<p class="note" id="rollNote"></p>
+<details class="test" id="test"><summary>测试时间与保存失败</summary><section>
+<label>拍摄时刻（基准为 GMT）<input id="utc" type="datetime-local" min="2010-01-01T00:00" max="2050-12-31T23:59"></label>
+<div class="pair"><button id="now">使用当前时刻</button><button id="summer">伦敦夏令时切换</button></div>
+<div class="pair"><button id="fail">模拟保存失败</button><button id="bulk">模拟拍满余下张数</button></div>
+<p class="note">可修改测试时刻，城市、印字和夏令时在装卷后锁定。批量测试仍逐张提交并核对 JPG 保存事件。</p>
+</section></details>
+</aside>
+</div>
+<details class="help"><summary><strong>怎么核对这一版的变化</strong></summary>
+<p><b>图像尺寸</b>　这里演示 4:3 和 21:9。机身的每档 21:9 都跟在同尺寸的 16:9 后面，选择其他比例即可退出。菜单署名见「设置 → 用户设置 → 关于固件 V3.23」。免费开源固件扩展，作者 Y.Zhang。</p>
+<p><b>输出尺寸与前拨轮</b>　机内两个入口均在图像质量设置下，位于图像尺寸之后。输出先选跟随图像尺寸。选择虚拟定焦和 GF 定焦镜头，把前拨轮切到裁切，再按加减键。画面中显示的是估算等效视角和取样区域。最终 JPG 仍由机身按所设尺寸输出。变焦或无法识别的镜头改用倍率。</p>
+<p><b>超采样</b>　试用页只演示构图与设置优先级。机身上的两档超采样用全尺寸 JPG 缩图再编码，处理可能较慢，超时或空间不足时应检查是否保存为 L。选择原生 M 可减少等待。</p>
+<p><b>测光</b>　打开「输出尺寸与前拨轮」，保留按倍率切换。按拨轮中键到裁切，再按加号到 2.0×，观察测光状态。点测光仍由机身决定测光位置，打开焦点互锁后跟随对焦框。这里演示选择与恢复，画面亮度不代表机身测光。</p>
+<p><b>冲洗</b>　普通实物胶片固定标准冲洗，数码风格不应用增减感。如需增减感，先选自然取景或数码风格，设置整卷参数，再装入胶卷。EI 是测光参考值，ISO 需自行设置。</p>
+<p><b>整卷模式</b>　用 6×17 快速试拍 4 张，末张成功后自动回到普通模式。变更普通模拟不会装卷。误开时选择退出，再于 30 秒内确认，已经保存的张数保持不变。</p>
+<p><b>时区</b>　固定 GMT 一年不变。伦敦冬天 GMT、夏天 BST。北京和芝加哥冬季都可能印 CST，选用前请看城市名。日期后背采用拍摄时间，依赖相机时间和原始时差正确。试用页可调整基准时刻。</p>
+<p><b>前拨轮</b>　普通模式下按中央键切换光圈、ISO 和数码裁切。鼠标放在拨轮上滚动，或按左右键更改值。L、M、S 档最多分别为 2.5×、3×、4×。整卷时可以调光圈和 ISO，画幅保持锁定。默认短按 Q 熄屏，半按快门唤醒。机身长按 Q 使用原来的快捷功能，F2 保留独立分配。此页只模拟短按熄屏和唤醒。</p>
+<p><b>回放</b>　包含 52 款胶片和保留的 9 个数码条目，采用 12 位色表。CineStill 50D、400D、800T 的红晕由亮部计算。可在回放中展开颗粒试片。已结束的胶卷和普通照片可按组回放，刷新页面会清空这些演示记录。合成场景用来比较风格，不预测实拍结果。</p>
+<p><b>范围</b>　本页仅在本地内存模拟。卷进度、命令、拨轮、时区与字形使用照片 C 代码。场景、胶片观感和显示硬件为示意，不读取相机，不写卡，也不生成真实 JPG。关闭或刷新会清空模拟记录。机身有简体中文和英文标签。页面以中文简化操作。</p>
+</details>
+</main>
+<script>
+'use strict';
+(()=>{try{
+const bytes=Uint8Array.from(atob(__WASM__),c=>c.charCodeAt(0));
+const instance=new WebAssembly.Instance(new WebAssembly.Module(bytes)), C=instance.exports, heap=new Uint8Array(C.memory.buffer);
+heap.set(Uint8Array.from(atob(__PAPER__),c=>c.charCodeAt(0)),C.sim_paper());
+const profiles=__PROFILES__,films=profiles.filter(p=>p.native),zones=__ZONES__;
+const $=id=>document.getElementById(id), num=id=>Number($(id).value);
+const sel=(id,items,v)=>{const e=$(id);e.replaceChildren(...items.map(([id,t])=>new Option(t,id))); if(v!=null&&items.some(a=>String(a[0])===String(v)))e.value=v};
+const vals=['135 · 35mm','120 · 6×4.5','120 · 6×6','120 · 6×7','120 · 6×8','120 · 6×9','120 · 6×12','120 · 6×17'];
+const caps=[24,36,16,12,10,9,8,6,4], ratios=[1.5,1.5,4/3,1,7/6,4/3,1.5,2,11648/3880], formats=['135','135','6×4.5','6×6','6×7','6×8','6×9','6×12','6×17'];
+const pad=n=>String(n).padStart(2,'0'), mem=id=>C.value(id), active=()=>Boolean(mem(0)), dark=()=>Boolean(mem(8));
+const msg=(s,w=false)=>{$('msg').textContent=s;$('msg').classList.toggle('warn',w)};
+const base=()=>new Date().toISOString().slice(0,16);
+const fromUTC=()=>($('utc').value||base()).slice(0,16);
+const dateId=()=>active()?(mem(6)|(mem(32)<<8)):num('zone')?
+ num('zone')|(num('pattern')<<8)|(num('imprint')<<13)|(num('dst')<<17):0;
+const label=(id,utc=fromUTC())=>{
+ const t=utc.replaceAll('-',':').replace('T',' ')+':00\0+00:00\0';
+ heap.set(new TextEncoder().encode(t),C.date_in());
+ const ptr=C.label(id),raw=heap.subarray(ptr,ptr+21);
+ return String.fromCharCode(...raw).replaceAll('\0','');
+};
+let proof=true,live=[],last=[],review=-1,reel=0,fIndex=4,isoIndex=3;
+const savedGroups=[];
+function retain(takes){
+ if(!takes.length)return;
+ last=takes;savedGroups.push(takes)
+}
+function groupName(takes,i){
+ const t=takes[0];
+ return (t.rolled?'第 '+t.serial+' 卷 · '+formats[t.format]:'普通 '+pad(i+1))+' · '+(t.film?.name||'自然取景')+(t.rolled?' · '+takes.length+' 张':'')
+}
+const fStops=['1.7','2','2.8','3.5','4','5.6','8','11','16','22'],isos=[50,100,200,400,800,1600,3200,6400,12800];
+const changeFilm=()=>{
+ let f=films[num('film')],items=vals.map((t,i)=>[i,t]).filter(([i])=>i===0?f.format135.length:f.format120);
+ sel('format',items,num('format'));changeFormat();
+};
+function changeFormat(){
+ let f=films[num('film')],fmt=num('format'),items=fmt?[[fmt+1,caps[fmt+1]+' 张']]:f.format135.map(k=>[k===24?0:1,k+' 张']);
+ sel('length',items,num('length'));
+}
+sel('lens',[[0,'变焦或未知'],...[20,23,30,45,50,55,63,80,110,120,250,500].map(n=>[n,'GF '+n+'mm'])],45);
+const processName=['标准','减感 −1','增感 +1','增感 +2'], outputs=['沿用设置','50MP · M','25MP · 2×2','50MP · HQ'];
+const effective=(f,p)=>f?.id && C.ei(f.id,0)?p:0;
+const evFor=(f,p)=>C.ev(f.id,p)/100;
+const isMono=f=>f && ((f.id>=25&&f.id<=32)||f.id>=49);
+const halation=f=>[12,46,47].includes(f?.id);
+const filterNames=['无滤镜','黄镜','橙镜','红镜','绿镜','蓝镜'];
+const grainName=(f,fmt,p,fine=false)=>{
+ if(fine)return '精细乳剂';
+ let hint=['WS','WL','SS','SL'].indexOf(f.native);
+ hint=[hint,0,Math.min(hint+1,3),3][p];
+ return (hint>1?'强':'弱')+' / '+((fmt<2?(hint&1):p===3)?'大':'小');
+};
+const setPlan=()=>C.plan(num('dial'),num('output'),num('lens'),num('process'));
+function choices(id,source,v){
+ const target=$(id);
+ if(id==='normal')target.add(new Option('自然取景',0));
+ const groups=['彩色负片','彩色反转片','电影负片','黑白胶片','数码风格 · 保留'];
+ const family=f=>!C.ei(f.id,0)?4:isMono(f)?3:(f.id===5||f.id>=17&&f.id<=24)?2:
+      ([4,6].includes(f.id)||f.id>=41&&f.id<=45)?1:0;
+ groups.forEach((label,g)=>{
+   const box=document.createElement('optgroup');box.label=label;
+   source.forEach((f,i)=>{if(family(f)===g)box.append(new Option(f.name,id==='normal'?f.id:i))});
+   if(box.children.length)target.append(box)
+ });
+ target.value=String(v)
+}
+C.reset();setPlan();choices('film',films,5);sel('zone',zones.map((z,i)=>[i,z]),1);
+sel('imprint',['日期、时分与时区','仅日期','日期与时分','月日与时分','仅月日','仅时分','月日、时分与时区','时分与时区','日期与时区','月日与时区'].map((s,i)=>[i,s]),0);
+for (const year of ['YYYY','YY']) {
+ for(const [caption,parts] of [['年月日',[year,'MM','DD']],['日月年',['DD','MM',year]],['月日年',['MM','DD',year]]]) {
+  const group=document.createElement('optgroup');
+  group.label=caption+(year==='YYYY'?' · 四位年':' · 两位年');
+  for(const sep of ['.','/','-',' ',''])group.append(new Option(parts.join(sep),$('pattern').length+group.childElementCount));
+  $('pattern').append(group);
+ }
+}
+choices('normal',profiles,0);
+$('utc').value=base();changeFilm();$('format').value='5';changeFormat();
+
+// A synthetic stepped coastline and separated point lights make the date legible.
+// The scene is a viewing aid. Only the glyph mask is from the photographic code.
+const canvas=$('scene'),g=canvas.getContext('2d',{willReadFrequently:true}),W=canvas.width,H=canvas.height;
+const bg=document.createElement('canvas');bg.width=2400;bg.height=1320;
+function renderSample(){
+ const c=bg.getContext('2d'),w=bg.width,h=bg.height;
+ let seed=6413;const rand=()=>((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296);
+ const gradient=(y,height,stops)=>{const b=c.createLinearGradient(0,y,0,y+height);for(const [at,col] of stops)b.addColorStop(at,col);c.fillStyle=b;c.fillRect(0,y,w,height)};
+ gradient(0,h,[[0,'#182631'],[.29,'#586f7e'],[.47,'#a7acaa'],[.59,'#e5b99a'],[.67,'#e5825b'],[1,'#000']]);
+ function spot(x,y,r,col,to){const l=c.createRadialGradient(x,y,0,x,y,r);l.addColorStop(0,col);l.addColorStop(1,to);c.fillStyle=l;c.fillRect(x-r,y-r,2*r,2*r)}
+ spot(1480,590,550,'#ffd7bb70','#fcb49300');
+ for(let i=0;i<950;i++){const x=rand()*w,y=rand()*600;c.fillStyle='rgba(255,241,216,'+rand()*.43*(1-y/630)+')';c.fillRect(x,y,1+rand()*2,1+rand()*2)}
+ c.fillStyle='#ffeed0';c.beginPath();c.arc(1470,403,38,0,Math.PI*2);c.fill();
+ spot(1470,403,118,'#ffedce47','#ffdaab00');
+ for(let i=0;i<97;i++){let x=rand()*w,y=390+rand()*332;const width=70+rand()*560;
+ c.fillStyle='rgba(246,220,188,'+rand()*.14+')';c.beginPath();c.ellipse(x,y,width,rand()*4+.3,-.035,0,2*Math.PI);c.fill()}
+ function ridge(points,col,jitter,trees){
+  c.beginPath();c.moveTo(0,h);let j=1,n=0;for(let x=0;x<=w;x++){
+   while(j<points.length-1&&x>points[j][0])j++;const a=points[j-1],b=points[j];
+   n=n*.93+(rand()-.5)*jitter;
+   let y=a[1]+(b[1]-a[1])*(x-a[0])/(b[0]-a[0])+n;
+   if(trees&&rand()>.45)y-=Math.pow(rand(),2)*trees;
+   c.lineTo(x,y)
+  }
+  c.lineTo(w,h);c.closePath();c.fillStyle=col;c.fill()
+ }
+ ridge([[0,400],[252,510],[465,442],[730,580],[923,475],[1045,600],[1208,546],[1430,687],[1720,570],[1811,613],[2040,412],[2283,531],[2400,416]],'#667580',4,0);
+ ridge([[0,430],[435,528],[605,641],[785,580],[970,636],[1250,765],[1423,721],[1638,694],[1812,614],[1921,644],[2400,501]],'#485b65',3,5);
+ ridge([[0,490],[385,651],[508,638],[744,707],[1010,738],[1207,797],[1514,772],[1874,665],[2083,693],[2400,470]],'#2b434c',2,10);
+ const shore=815;
+ gradient(shore,h-shore,[[0,'#ab9182'],[.08,'#677d85'],[.32,'#37525e'],[.93,'#0b252c'],[1,'#092128']]);
+ for(let j=0;j<4300;j++){
+  let y=shore+Math.pow(rand(),1.5)*(h-shore),x=rand()*w;
+  c.fillStyle=(Math.abs(x-1470)<rand()*140?'rgba(255,197,142,':'rgba(170,193,198,')+(.08+rand()*.18)+')';
+  c.fillRect(x,y,rand()*76+2,rand()*1.1+.25)
+ }
+ c.save();c.beginPath();c.moveTo(0,0);c.lineTo(1260,0);c.lineTo(1260,837);c.lineTo(0,945);c.closePath();c.clip();
+ ridge([[0,450],[312,590],[584,715],[910,802],[1080,829],[1230,839],[1261,915],[2400,1600]],'#122c30',2.4,17);
+ c.restore();
+ c.fillStyle='#0e242a';c.beginPath();c.moveTo(0,801);c.lineTo(1280,838);c.lineTo(0,971);c.closePath();c.fill();
+ for(let i=0;i<36;i++){
+   const x=350+rand()*760,y=772+rand()*43,r=1+rand()*3;
+   c.fillStyle='#ffd3a3';c.fillRect(x,y,r,r*.8);spot(x,y,r*4,'#ff7e4e61','#ff654100')
+ }
+ const x=972,y=719;
+ c.fillStyle='#102527';c.fillRect(x-4,y-5,8,118);c.fillRect(x-30,y+11,60,9);c.fillRect(x-18,y-26,36,36);
+ c.fillStyle='#f6cb88';c.fillRect(x-14,y-19,28,24);
+ c.fillStyle='#13272a';c.fillRect(x-24,y-29,48,5);c.fillRect(x-1,y-57,2,32);
+ c.beginPath();c.moveTo(x-26,y-28);c.lineTo(x,y-46);c.lineTo(x+26,y-28);c.fill();
+ c.fillStyle='#eee3c8';c.beginPath();c.moveTo(x-12,y+16);c.lineTo(x-21,835);c.lineTo(x+22,835);c.lineTo(x+12,y+16);c.fill();
+ c.fillStyle='#724d40';c.fillRect(x-16,y+51,32,17);c.fillStyle='#13292b';c.fillRect(x-5,y+84,10,24);
+ spot(x,y-8,89,'#ffbd6688','#e5754600');c.fillStyle='#fff5cf';c.fillRect(x-6,y-17,12,18);
+ for(let i=0;i<170;i++){let t=rand(),x1=x+(rand()-.5)*(56+82*t);c.fillStyle='rgba(246,175,106,'+(.5*(1-t))+')';c.fillRect(x1,875+t*285,rand()*22,1+rand()*2)}
+ // Use the same clean scene for all stocks. Grain belongs to the saved image.
+}
+renderSample();
+
+function filmNow(){return films[num('film')]}
+const heat=(zone,utc,mono)=>{
+ const text=label(zone,utc);if(!text)return null;
+ const w=C.mask_w(),ptr=C.mask(+mono),out=document.createElement('canvas');
+ out.width=w;out.height=96;const ctx=out.getContext('2d'),im=ctx.createImageData(w,96);
+ for(let a=0;a<w*96;a++){const l=heap[ptr+a],i=a*4;im.data[i]=255;im.data[i+1]=mono?255:Math.round(28+l*.36);im.data[i+2]=mono?255:27;im.data[i+3]=Math.min(255,l*1.12)}
+ ctx.putImageData(im,0,0);return out;
+};
+function develop(frame,x,y,w,h,grain){
+ const a=Math.ceil(x),b=Math.ceil(y),nx=Math.floor(x+w)-a,ny=Math.floor(y+h)-b;
+ const image=g.getImageData(a,b,nx,ny),ptr=C.sim_pixels();heap.set(image.data,ptr);
+ if(!C.sim_filter(frame.filter)||!C.sim_mode(frame.p))throw Error('冲洗设置无效');
+ const ok=grain?grainProof(frame,nx,ny,0):
+  C.sim_finish(frame.film.id,frame.rolled?frame.format:99,nx,ny);
+ if(!ok)throw Error('无法制作回放试片');
+ image.data.set(heap.subarray(ptr,ptr+image.data.length));g.putImageData(image,a,b);
+}
+function grainProof(frame,w,h,detail){
+ return frame.fine?C.sim_emulsion(frame.film.id,frame.rolled?frame.format:99,frame.seed,w,h,detail):
+ C.sim_grain(frame.film.id,frame.format,frame.seq,w,h,detail)
+}
+function texture(frame){
+ const show=!!(frame?.rolled||frame?.fine)&&!active()&&!dark();
+ $('texture').hidden=!show;
+ if(!show){$('texture').open=false;return}
+ const f=frame.film,gr=$('grain'),ctx=gr.getContext('2d'),w=gr.width,h=gr.height;
+ $('grainTitle').textContent='放大查看颗粒　·　'+(frame.rolled?formats[frame.format]:'普通拍摄')+'　'+grainName(f,frame.format,frame.p,frame.fine);
+ const ramp=ctx.createImageData(w,h),ptr=C.sim_pixels();
+ for(let i=0;i<w*h;i++){let v=[46,124,208][Math.floor((i%w)*3/w)];ramp.data.set([v,v,v,255],i*4)}
+ heap.set(ramp.data,ptr);
+ if(!grainProof(frame,w,h,1))throw Error('无法制作颗粒试片');
+ ramp.data.set(heap.subarray(ptr,ptr+ramp.data.length));ctx.putImageData(ramp,0,0);
+}
+function render(){
+ const frame=review>=0?last[review]:null,loaded=active(),sample=proof&&!frame&&!loaded;
+ const f=frame?frame.film:sample?filmNow():null;
+ const utc=frame?frame.utc:fromUTC(),z=frame?frame.zone:sample?dateId():0;
+ const idx=frame?frame.format:num('length');
+ const ratio=frame?frame.ratio:loaded||sample?ratios[idx]:mem(14)?7/3:4/3;
+ const scale=frame?frame.scale:(loaded||sample)?(idx<2?11648/9552:1):mem(11)/100;
+ const dw=Math.min(W,H*ratio),dh=dw/ratio,x=(W-dw)/2,y=(H-dh)/2;
+ g.fillStyle='#040707';g.fillRect(0,0,W,H);
+ const sw=Math.min(bg.width,bg.height*ratio)/scale,sh=sw/ratio;
+ const n=frame?frame.seq:live.length;
+ const left=(bg.width-sw)/2+Math.min((bg.width-sw)*.25,48)*Math.sin(n*.67);
+ g.save();g.beginPath();g.rect(x,y,dw,dh);g.clip();
+ const mono=!!isMono(f);
+ g.drawImage(bg,left,(bg.height-sh)*.5,sw,sh,x,y,dw,dh);
+ if(frame&&f?.id)develop(frame,x,y,dw,dh,false);
+ if(frame?.rolled||frame?.fine)develop(frame,x,y,dw,dh,true);
+ if(z){
+  const img=heat(z,utc,mono);
+  if(img){const mult=Math.min(dw,dh)/48/64;g.globalCompositeOperation='screen';g.imageSmoothingQuality='high';g.drawImage(img,x+dw*.92-(img.width-16)*mult,y+dh*.92-80*mult,img.width*mult,img.height*mult)}
+ }
+ texture(frame);
+ if(!frame&&!sample){g.strokeStyle='#f1f3ebc9';g.lineWidth=2;
+ for(let a of [-1,1])for(let b of [-1,1]){g.beginPath();g.moveTo(W/2+a*32,H/2+b*39);g.lineTo(W/2+a*55,H/2+b*39);g.lineTo(W/2+a*55,H/2+b*18);g.stroke()}
+ }
+ g.restore();
+ $('viewTitle').textContent=frame?(frame.film?.name||'自然取景')+(frame.p?' · '+processName[frame.p]:'')+(frame.filter?' · '+filterNames[frame.filter]:''):(loaded?'自然取景 · 整卷锁定':sample?'日期后背试印':'普通取景');
+ $('counter').textContent=frame?'PLAY '+pad(review+1)+' / '+pad(last.length):loaded?formats[idx]+'  ·  '+pad(mem(1))+' / '+pad(mem(2)):sample?formats[idx]+'  ·  PROOF':mem(24)?outputs[mem(24)]:mem(26)?((mem(25)?'≈'+mem(25)+'mm':(mem(11)/100).toFixed(2)+'×')+'  ·  '+mem(26)+'MP'):(mem(14)?'21:9':'4:3')+'  ·  '+(mem(11)/100).toFixed(2)+'×';
+ $('modeBadge').textContent=frame?'JPG':'PSAM'[num('mode')-1];
+ $('exposure').textContent=frame?(frame.zone?label(frame.zone,utc):'DATE OFF'):'F'+fStops[fIndex]+'  1/250  ISO '+isos[isoIndex];
+ $('info').textContent=frame?(frame.rolled?'第 '+frame.serial+' 卷 · '+formats[frame.format]:'普通拍摄'+(frame.size?' · '+outputs[frame.size]:frame.eq?' · 约 '+frame.eq+'mm':'')):loaded?'JPG ONLY · 无即时回放':sample?'模拟印字 · 不保存':(profiles[num('normal')-1]?.name||'自然取景');
+ if(frame&&!dark()){
+  msg(f?.id?f.note+(frame.hdr?'　·　Ultra HDR 上限 +':'　·　HDR 上限 +')+evFor(f,frame.p).toFixed(2)+' EV'+(halation(f)?'　·　亮部红晕':'')+(frame.fine?'　·　精细乳剂':''):'自然取景参考画面。');
+ }
+ $('albumRow').hidden=!frame||dark()||savedGroups.length<2;
+ if(!$('albumRow').hidden)sel('album',savedGroups.map((take,i)=>[i,groupName(take,i)]).reverse(),savedGroups.indexOf(last));
+ else $('album').replaceChildren();
+ $('frames').replaceChildren();
+ if(frame&&!dark()&&last.length>1)last.forEach((r,i)=>{const b=document.createElement('button');b.textContent=pad(i+1);b.className=i===review?'chosen':'';b.setAttribute('aria-label','第 '+(i+1)+' 张');b.onclick=()=>{review=i;sync()};$('frames').appendChild(b)});
+}
+function countdown(){
+ C.tick(Math.floor(performance.now()/10));
+ const show=!!mem(7);
+ $('exit').hidden=!active()||show;
+ $('confirm').hidden=!show;
+ $('exitText').textContent='已拍 '+mem(1)+' 张会保留。'+Math.ceil(mem(22)/100)+' 秒内确认，超时继续本卷。';
+}
+function sync(){
+ countdown();
+ const on=active(),sleep=dark(),f=filmNow(),fmt=num('length'),zone=dateId(),recorded=mem(1);
+ const mono=isMono(f);
+ $('rollTitle').textContent=on?'整卷拍摄中':'准备装卷';
+ $('serial').textContent='ROLL  '+(on?pad(mem(10)):'—');
+ $('progress').hidden=!on;$('used').textContent=pad(recorded)+' / '+pad(mem(2));$('remaining').textContent='剩 '+(mem(2)-recorded)+' 张';
+ $('cells').replaceChildren(...Array.from({length:mem(2)},(_,i)=>{const b=document.createElement('i');if(i<recorded)b.className='on';return b}));
+ const p=mem(27),out=mem(24),locked=on||sleep,fixed=!!mem(33);
+ $('ordinaryFilm').hidden=!fixed||sleep;
+ $('process').value=String(p);$('filter').value=String(mem(30));$('emulsion').value=String(mem(31));
+ for(const id of ['film','format','length','mode','zone','normal','proof','output','process','filter','emulsion'])$(id).disabled=locked;
+ for(const id of ['filter','emulsion','process'])$(id).disabled=locked||fixed;
+ for(const id of ['imprint','pattern','dst'])$(id).disabled=locked||!zone;
+ for(const id of ['size','dial'])$(id).disabled=locked||!!out;
+ $('lens').disabled=locked||!!out||num('dial')<2;
+ $('applied').textContent=on?'整卷锁定':out?outputs[out]:(num('dial')>=2?'虚拟定焦 · ':'')+(mem(14)?'21:9':'4:3');
+ const metering=['多重','点','平均','中心加权'],owner=mem(37),spot=mem(35)===1;
+ $('ownerMeter').value=String([0,2,3,1][owner]);$('faceAE').value=String(mem(38));
+ $('ownerMeter').disabled=sleep||!!mem(38)||!!mem(39);$('faceAE').disabled=!!sleep;
+ $('meterLine').textContent=mem(38)?'脸眼识别优先，保留原来的'+metering[owner]+'测光设置。':
+    spot?'SPOT　已临时锁定点测光。降到 2.0× 以下恢复'+metering[owner]+'测光。':
+    '当前为'+metering[mem(36)]+'测光。'+(on||out?'此时不启用数码裁切联动。':'转到 2.0× 时自动锁定点测光。');
+ const eq=mem(25),mp=mem(26);
+ $('primeText').textContent=on?'画幅固定，结束后恢复普通设置。':out?
+   (out===2?'5824 × 4368 · 25.44MP':'8256 × 6192 · 51.12MP')+'　全视角 4:3':
+   mp?(eq?'约 '+eq+'mm 等效':'按倍率切换')+' · '+(mem(11)/100).toFixed(2)+'× · 约 '+mp+'MP 取样':
+   num('dial')===1?'按拨轮中键切到裁切，再用加减键改变倍率。':'保留当前画幅。';
+ $('scopeText').textContent=on?'整卷只记录 JPG。':
+   out===1?'原生 M 适合快速拍摄。更改尺寸和裁切前，先选择沿用机身尺寸。':
+   out>=2?(out===2?'对每组 2×2 样本求平均，优先控制文件大小。':'用 Lanczos 低通滤波缩小全尺寸 JPG，优先保留细节。')+' 处理较慢，可能保留 L。试用页只演示设置。':
+   mp?'这里的 MP 指取样区域。转动前拨轮时，跳过低于下限的裁切档。镜头真实焦距不变。':'前拨轮和 21:9 在普通拍摄下使用。';
+ const analog=C.ei(f.id,p);
+ const bw=mem(30),fine=mem(31);
+ $('detailText').textContent=(on?'本卷':'待装胶卷')+' · '+pad(f.id)+' '+f.tag+'  '+(mono?filterNames[bw]:'彩色片不使用黑白滤镜')+(fine?'。精细颗粒仅限单张 JPEG。':'。整卷按胶片锁定颗粒。');
+ $('procInfo').textContent=(p?'本卷 EI '+analog+' · ISO 需自行设置':'本卷标称 ISO '+analog)+(on?' · 已锁定':fixed?' · 如需修改整卷冲洗、滤镜或颗粒，先把普通模拟切到自然取景或数码风格。':' · 正式装卷后锁定');
+ for(const id of ['less','more','gear'])$(id).disabled=sleep;
+ $('length').disabled=on||sleep||$('length').options.length===1;
+ $('load').hidden=on;$('load').disabled=sleep;
+ $('bulk').disabled=!on||sleep;$('fail').disabled=sleep;
+ for(const id of ['exit','keep','end','play','shutter'])$(id).disabled=sleep;
+ $('blind').hidden=!sleep;$('sleep').textContent=sleep?'Q 点亮':'Q 熄屏';
+ $('play').textContent=review>=0?'返回取景':'回放';
+ $('proof').textContent=proof&&review<0&&!on?'切换普通取景':'查看日期试印';
+ $('clock').textContent=zone?label(zone)||'时间无效':'关闭';
+ $('proofLine').hidden=on;
+ $('magnify').disabled=!zone||sleep;
+ $('large').hidden=on||sleep||!zone||$('magnify').getAttribute('aria-expanded')==='false';
+ if(!$('large').hidden){const stamp=heat(zone,fromUTC(),mono); if(stamp)$('large').replaceChildren(stamp)}
+ $('props').innerHTML='<span>颗粒 <b>'+grainName(f,fmt,p,fine)+'</b></span><span>HDR <b>+'+evFor(f,p).toFixed(2)+' EV</b></span><span>'+(mono?'黑白':halation(f)?(f.id===12?'800T 红晕':f.id===46?'50D 红晕':'400D 红晕'):'彩色')+'</span>';
+ $('gear').textContent=['','光圈','ISO',mem(26)?'定焦':'裁切'][mem(12)]+' ↻';
+ $('load').textContent='装入胶卷 · '+caps[fmt]+' 张';
+ $('rollNote').textContent=on?'仅 JPG。胶片、冲洗、颗粒、画幅和印字已锁定。退出需要再次确认。':'在这里换片只改变装卷选项。只有按下装入胶卷，才会开始新的一卷。';
+ render();
+}
+
+function ordinaryView(){proof=false;review=-1}
+function shoot(saved,refresh=true){
+ const on=active(),idx=num('length'),utc=fromUTC();
+ const frame={rolled:on,film:on?filmNow():profiles[num('normal')-1],seq:on?live.length:0,zone:on?dateId():0,utc,format:idx,serial:mem(10),p:on?mem(27):effective(profiles[num('normal')-1],mem(27)),size:mem(24),eq:mem(25),
+ ratio:on?ratios[idx]:mem(14)?7/3:4/3,scale:on?(idx<2?11648/9552:1):mem(11)/100};
+ frame.filter=isMono(frame.film)?mem(30):0;
+ frame.fine=Boolean(frame.film && C.ei(frame.film.id,0) && mem(31));
+ frame.hdr=mem(34)===3;
+ frame.seed=(mem(18)+mem(19)+1)*196613;
+ const ok=C.shutter(saved?1:0);ordinaryView();
+ if(!ok)msg('模拟写入失败，已拍张数不变。',true);
+ else if(on){
+  live.push(frame);
+  if(!active()){
+   retain(live);live=[];
+   msg('第 '+reel+' 卷拍满 '+last.length+' 张，已回到普通模式。按回放查看片名和印字。');
+  }else msg('已记录第 '+live.length+' 张，取景保持自然。整卷结束后可以回放。');
+ }else {retain([frame]);msg('普通拍摄已记录。没有启动新卷。')}
+ if(refresh)sync();return ok;
+}
+for(let id of ['film','format','length','zone','pattern','imprint','dst','mode'])$(id).onchange=()=>{
+ if(id==='film')changeFilm();if(id==='format')changeFormat();
+ review=-1;proof=true;msg('已更新装卷选项，尚未装卷。');sync();
+};
+$('magnify').onclick=()=>{const e=$('magnify');const up=e.getAttribute('aria-expanded')==='true';e.setAttribute('aria-expanded',String(!up));e.textContent=up?'放大印字':'收起印字';sync()};
+$('load').onclick=()=>{
+ const ok=C.style(num('pattern'),num('imprint'),num('dst'))&&C.begin(num('film'),num('length'),num('zone'),num('mode'));
+ if(ok){ordinaryView();live=[];reel=mem(10);msg('已装入 '+filmNow().name+'，取景不显示胶片或印字效果。')}
+ else msg('没有装入胶卷，请检查选项。',true);
+ sync();if(ok&&innerWidth<=875)document.querySelector('.viewer').scrollIntoView({block:'start'})
+};
+$('exit').onclick=()=>{C.leave(2);msg('请再次确认退出。取消或超时会继续拍摄本卷。',true);sync()};
+$('keep').onclick=()=>{C.leave(0);msg('已取消退出，继续本卷。');sync()};
+$('end').onclick=()=>{countdown();if(C.leave(3)&&!active()){
+ retain(live);msg('已结束本卷，保留 '+live.length+' 张模拟记录。普通模拟已恢复。');live=[];ordinaryView()
+ }else msg('确认已超时，继续本卷。');sync()};
+$('shutter').onclick=()=>shoot(true);
+$('fail').onclick=()=>shoot(false);
+$('bulk').onclick=()=>{
+ let guard=36;while(active()&&guard-->0){if(!shoot(true,false))break}
+ sync()
+};
+$('play').onclick=()=>{
+ if(!C.play())msg('本卷尚未结束，回放已锁定。',true);
+ else if(review>=0){ordinaryView();msg('已回到普通取景。')}
+ else if(savedGroups.length){last=savedGroups.at(-1);review=last.length-1;proof=false;msg('已结束的拍摄记录。画面模拟回放效果。')}
+ else msg('还没有可回放的记录。');
+ sync()
+};
+$('album').onchange=()=>{
+ if(review<0||dark()||active())return;
+ last=savedGroups[num('album')];review=last.length-1;sync()
+};
+$('half').onclick=()=>{const lit=C.half();if(review>=0)ordinaryView();msg(lit?'显示已点亮，半按没有增加张数。':'半按对焦，计数不变。');sync()};
+$('sleep').onclick=()=>{const off=C.sleep();msg(off?'按半快门点亮屏幕。':'显示已点亮。');sync()};
+$('proof').onclick=()=>{proof=review>=0||!proof;review=-1;msg(proof?'此处只试印时间，不模拟实际曝光。':'按下前拨轮中键可在光圈、ISO、裁切之间切换。');sync()};
+$('normal').onchange=()=>{if(!C.normal(num('normal')))return;ordinaryView();msg('普通模拟已更换。没有装入新卷。');sync()};
+for(const id of ['filter','emulsion'])$(id).onchange=()=>{
+ if(!C.detail(num('filter'),num('emulsion')))return;
+ ordinaryView();msg(id==='filter'?'滤镜仅作用于黑白模拟，影响不同颜色的明暗。':'精细档按胶片、亮度、画幅及显影调整颗粒。');sync()
+};
+for(const id of ['dial','output','lens','process'])$(id).onchange=()=>{
+ if(!setPlan())return;
+ if(id==='process'){proof=true;review=-1;msg('整卷冲洗档位已更新。装卷后锁定，取景保持自然。')}
+ else{ordinaryView();msg(mem(24)?'全视角单张输出已选定，暂时停用画幅和裁切。':'用前拨轮中键切换功能，再按加减键取景。')}
+ sync()
+};
+$('ownerMeter').onchange=()=>{C.meter(num('ownerMeter'));sync()};
+$('faceAE').onchange=()=>{C.face(num('faceAE'));sync()};
+$('size').onchange=()=>{const v=num('size');C.config(v>=97?v-97:v,Number(v>=97));ordinaryView();msg('普通照片构图已更新。');sync()};
+for(const [id,turn] of [['gear',0],['less',-1],['more',1]])$(id).onclick=()=>{
+ const prior=mem(12);C.dial(turn);ordinaryView();
+ if(turn&&prior===1)fIndex=Math.max(0,Math.min(fStops.length-1,fIndex+turn));
+ if(turn&&prior===2)isoIndex=Math.max(0,Math.min(isos.length-1,isoIndex+turn));
+ sync();msg('前拨轮 · '+(['','光圈 F'+fStops[fIndex],'ISO '+isos[isoIndex],mem(26)?$('primeText').textContent:'数码裁切 '+(mem(11)/100).toFixed(2)+'×'][mem(12)]))
+};
+$('gear').addEventListener('wheel',e=>{
+ if(dark()||!e.deltaY||e.ctrlKey||e.metaKey)return;
+ e.preventDefault();$(e.deltaY>0?'less':'more').click()
+},{passive:false});
+$('gear').onkeydown=e=>{
+ if(!['ArrowLeft','ArrowRight','ArrowDown','ArrowUp'].includes(e.key))return;
+ e.preventDefault();$(['ArrowLeft','ArrowDown'].includes(e.key)?'less':'more').click()
+};
+$('utc').onchange=()=>{
+ if(!$('utc').value||!$('utc').checkValidity()){$('utc').value=base();msg('测试时间范围为 2010 至 2050 年。',true)}
+ if(!active()){proof=true;review=-1}sync()
+};
+$('now').onclick=()=>{$('utc').value=base();$('utc').onchange()};
+$('summer').onclick=()=>{
+ if(!active()){$('zone').value='12';$('dst').value='0'}
+ const before=$('utc').value==='2026-03-29T00:59';
+ $('utc').value=before?'2026-03-29T01:00':'2026-03-29T00:59';
+ msg(active()?'仅更新基准时刻，本卷的城市没有改变。':'再次按测试键，可对照伦敦 00:59 GMT 与 02:00 BST。');$('utc').onchange()
+};
+sync();
+setInterval(()=>{if(!mem(7)&&!$('confirm').hidden){countdown();sync();return}if(!mem(7))return;
+ countdown();if(!mem(7)){msg('退出确认已超时，继续本卷。');sync()}},250)
+}catch(err){const b=document.getElementById('error');b.hidden=false;b.textContent='无法运行本地测试，请用支持 WebAssembly 的新版浏览器打开完整 HTML。'+err.message;throw err}
+})();
+</script></body></html>

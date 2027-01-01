@@ -1,0 +1,11 @@
+{
+  "pair": {
+    "ffboot.bin": "c623f695456849deae9854f5fe1bcd083a066d0f73c813b663755971bbad8944",
+    "ffinit.bin": "7a9406f4946340bb19152d0a173540339783577b211af1c9c3ba2a1136892a59"
+  },
+  "generated": {
+    "expected_luts.bin": "f7952f1c1c4c5e5286e3863fe05fb95bbbd0002e591e58a987e5d8845d9c9487",
+    "expected_knots.bin": "f7a14125fc76741521186da3481f08ffc9330636398b524b7400e785a892b085",
+    "styles.json": "289502af45afd9e933bada32ded7cb564e3dd33477314f6b500efa52c847b790"
+  }
+}

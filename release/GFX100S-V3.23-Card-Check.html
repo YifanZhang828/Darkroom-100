@@ -1,0 +1,410 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src data:; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>GFX100S V3.23 · 写卡检查</title><style>:root{--forest:#15483e;--quiet:#53645b;--mono:ui-monospace,"SFMono-Regular",Consolas,monospace;--line:#d1d9cd;--cream:#f5f4ee;--rust:#a64d2e}
+*{box-sizing:border-box}html{scroll-padding-top:14px}body{background:var(--cream);margin:0;color:#172d26;font:16px/1.78 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Noto Sans CJK SC","Microsoft YaHei",sans-serif;overflow-wrap:anywhere}
+main{width:min(1090px,92%);margin:auto}header,.heading,.controls,.bar,.links,.filter,nav,footer{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+header,footer,.bar{justify-content:space-between}
+header{padding:20px 0 17px;border-bottom:1px solid #bdcabc;letter-spacing:.04em;font-size:14px}header a{text-decoration:none;color:inherit}
+.logo{vertical-align:-5px;margin-right:8px}.brand{font-size:17px;letter-spacing:.02em}.brand small{font-size:13px;color:#476559;padding-left:12px;margin-left:8px;border-left:1px solid #aebdaf}
+nav{gap:6px 17px;line-height:2}nav a:hover{text-decoration:underline}
+h1,h2,h3{line-height:1.32;margin:0;font-weight:720}h1{font-size:clamp(32px,4.6vw,54px);letter-spacing:-.035em}h2{font-size:clamp(24px,3vw,32px);margin-bottom:10px;letter-spacing:-.02em}h3{font-size:19px;margin:4px 0 8px}b{font-weight:650}p{margin:.45em 0}p:last-child{margin-bottom:0}ul,ol{padding-left:1.45em;margin:8px 0}li+li{margin-top:6px}
+a{color:var(--forest);text-decoration-thickness:1px;text-underline-offset:4px}a:hover{color:#883f20}button,input,select{font:inherit;color:inherit;max-width:100%;min-width:0}
+button,.links a{cursor:pointer;font-size:14px;line-height:1.45;font-weight:600;background:#fffef9;padding:10px 15px;border-radius:8px;border:1px solid #c4cec3;text-decoration:none}
+button:disabled{cursor:wait;opacity:.6}button:hover,.links a:hover{background:#e0eadd}a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #c3774c;outline-offset:3px}
+button[aria-pressed=true],.links a.primary{background:var(--forest);color:white;border-color:var(--forest)}
+select,input{width:100%;font-size:15px;background:white;border:1px solid #c0caba;border-radius:7px;min-height:43px;padding:7px 11px}
+select:disabled{color:#7a8179}code{font-family:var(--mono);font-size:.91em}kbd{background:#fbfcf8;border:1px solid #c6d1c8;border-bottom-width:2px;padding:1px 6px;border-radius:5px;font:600 14px/1.45 var(--mono)}
+section.tab{padding:38px 0 40px;border-top:1px solid #c2ccbf}section.tab:first-of-type{border:0}
+.kicker{font-size:13px;color:var(--quiet);font-weight:650;letter-spacing:.12em;margin-bottom:7px}
+small,.muted{color:var(--quiet)}.muted{font-size:14px}.critical,.notice{font-size:15px;color:#753518;background:#faeadc;border-radius:8px;padding:13px 16px;margin:14px 0;line-height:1.75}.notice{background:#e4ebe1;color:#204e40}
+details{border-bottom:1px solid var(--line);padding:11px 0}summary{cursor:pointer;font-weight:620;color:#174f43}summary::marker{color:#658577}details p{font-size:15px}
+details>div{margin-top:10px}.steps,.duo,.library{display:grid;gap:14px;grid-template-columns:repeat(3,minmax(0,1fr));margin:17px 0}.duo{grid-template-columns:repeat(2,minmax(0,1fr))}
+.steps article,.duo article,.tile{border-radius:12px;background:#fffefa;border:1px solid #dbe1d5;padding:18px 20px;min-width:0}
+article strong{color:#845431;font-size:13px;font-weight:650}article p,article ul,article ol{font-size:15px}article h3{line-height:1.5}.steps article:first-child h3{color:var(--forest)}
+footer{font-size:13px;padding:18px 0 38px;color:#536259;border-top:1px solid var(--line)}
+[hidden]{display:none!important}
+@media(max-width:800px){.steps{grid-template-columns:1fr}.steps article,.duo article{padding:15px}section.tab{padding:26px 0}header{padding:14px 0}}
+@media(max-width:660px){.duo{grid-template-columns:1fr}body{font-size:15px}h3{font-size:18px}.steps,.duo{gap:11px}header{gap:7px}.brand{font-size:16px}nav{font-size:13px;gap:3px 12px}}
+@media print{body{background:white;font-size:11pt}main{width:100%}nav,button,.links,input{display:none!important}article,tr,figure{break-inside:avoid}*{print-color-adjust:exact}section.tab{padding:15px 0}a{color:inherit;text-decoration:none}h1{font-size:24pt}h2{font-size:19pt}}
+
+.checks,.rootList{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:18px 0}
+.checks article{padding:20px;background:#fcfcf8;border:1px solid #dae0d5;border-radius:12px}
+.checks p{font-size:14px}
+.checks button{background:var(--forest);color:white;padding:9px 18px;margin:5px 0 6px}
+.checks button:hover{background:#245149}
+.checks button:focus-visible{outline:3px solid #953e28;outline-offset:4px}
+.state{font-size:14px;color:var(--quiet);margin:8px 0}
+[data-status="pass"]{color:#126141;font-weight:650}
+[data-status="fail"]{color:#a02e18;font-weight:650}
+[data-status="wait"]{color:#84531b;font-weight:650}
+.rootList{grid-template-columns:repeat(4,minmax(0,1fr));background:#e0e7de;border-radius:10px;padding:13px 20px;gap:12px}
+.rootList b{display:block;font:600 15px var(--mono)}.rootList small{font-size:13px}
+#check details code{overflow-wrap:anywhere;word-break:break-all}
+#fileRows{background:#fafaf7;padding:5px 14px;margin:10px 0;border-radius:10px}
+#fileRows div{border-bottom:1px solid var(--line);display:grid;grid-template-columns:1.5fr .74fr 1.3fr;align-items:baseline;gap:2px 12px;padding:8px 0}
+#fileRows div:last-child{border:0}
+#fileRows code,#fileRows em{font-size:13px;overflow-wrap:anywhere;font-style:normal}
+#fileRows small{grid-column:1/-1;font:11px/1.35 var(--mono);overflow-wrap:anywhere}
+#notes small{overflow-wrap:anywhere}
+#notes p{font-size:13px;margin:3px 0 6px;color:#76391b}
+.start{margin-top:20px}
+@media(max-width:760px){.checks{grid-template-columns:1fr}.rootList{grid-template-columns:1fr 1fr;padding:14px}.checks article{padding:16px}}
+@media(max-width:540px){#fileRows div{grid-template-columns:minmax(0,1fr) auto}#fileRows em{grid-column:1/-1}.rootList b{font-size:13px}}
+@media print{.checks button{display:none}.checks article,.rootList,.start article{break-inside:avoid}}
+
+#progressCheck{margin-top:12px}
+#progressCheck p{font-size:14px;max-width:72em}
+#progressCheck .controls{gap:10px}
+#readProgress{background:var(--forest);border-color:var(--forest);color:#fff}
+#readProgress:hover{background:#255f51}
+#progressCheck .progressNote{font-size:13px;color:var(--quiet);margin-bottom:0}
+#progressFocus{background:var(--forest);color:#fdf8e9;padding:20px 22px;border-radius:12px;margin:15px 0;font-size:14px;overflow-wrap:anywhere}
+#progressFocus:empty{display:none}
+#progressFocus .bar{margin:5px 0;font-size:clamp(20px,2vw,27px);line-height:1.45}
+#progressFocus .bar strong:last-child{font-family:var(--mono);color:#f6d799;white-space:nowrap}
+#progressFocus small{letter-spacing:.04em;font-size:13px;color:#d7e8db}
+#progressCheck .progressPair{display:grid;gap:12px;grid-template-columns:1fr 1fr}
+#progressCheck .progressPair article{background:#fffef8;padding:13px 16px;font-size:14px;border:1px solid var(--line);border-radius:10px;overflow-wrap:anywhere;min-width:0}
+#progressCheck .progressPair b,#progressCheck .progressPair span{display:block}
+#progressCheck .progressPair b{font:600 14px/1.7 var(--mono);color:var(--quiet)}
+#progressCheck .progressPair small{display:block;font-size:12px}
+#progressAdvice{margin:10px 0;color:#78401a}
+@media(max-width:650px){#progressCheck .progressPair{grid-template-columns:1fr}#progressFocus{padding:14px 15px}}
+@media print{#progressCheck .controls{display:none}#progressFocus,#progressFocus small,#progressFocus .bar strong:last-child{color:#173e34;background:white}}
+#progressFocus .progressTags{display:flex;gap:4px 15px;flex-wrap:wrap;margin:6px 0}
+#progressFocus .progressTags span{white-space:nowrap;padding:0 1px;border-bottom:1px solid #83a097}
+</style>
+</head><body><main id="start"><header><b class="brand"><svg class="logo" width="28" height="23" viewBox="0 0 28 23" aria-hidden="true"><rect x="1" y="4" width="26" height="18" rx="4" fill="#184c40"/><path d="M6 4L8 1H18L20 4" fill="#184c40"/><circle cx="14" cy="13" r="6" fill="none" stroke="#e9e2cb" stroke-width="2"/><circle cx="23" cy="8" r="1.3" fill="#eca866"/></svg>GFX100S<small>写卡检查</small></b>
+<nav aria-label="页面目录"><a href="#perFile">文件清单</a><a href="#progressCheck">整卷进度</a><a href="GFX100S-V3.23-Guide.html">菜单指南 ↗</a></nav></header>
+<noscript>请在支持 JavaScript 的浏览器打开本页。完整说明请见电脑工具包内的「先读我.txt」。</noscript>
+<section class="tab" id="check">
+<div class="kicker">GFX100S　/　机身 2.13　/　照片扩展 V3.23</div>
+<h1>写卡前后，各核对一次</h1>
+<p>只适用初代 GFX100S。先用普通卡按住 DISP/BACK 开机确认版本，备份照片与机身设置。请保留原来的卡，另备一张机身能识别的空卡。</p>
+<p class="critical"><b>真机尚未验证。</b> 第三方扩展可能导致无法开机、照片丢失、机身损坏或保修失效。请勿用于重要拍摄。GFX100S II、GFX100 和其他机身版本均不适用。</p>
+<div class="checks">
+<article>
+<div class="kicker">01　/　下载后</div>
+<h3>核对原始压缩包</h3>
+<p>选择收到的写卡 ZIP，可检查下载是否完整。说明包和源码包不用于这一步。</p>
+<button type="button" id="zipBtn">选择写卡 ZIP</button>
+<input type="file" accept=".zip,application/zip" hidden id="zipFile">
+<div id="zipState" class="state" role="status" aria-live="polite">尚未检查 ZIP</div>
+<details><summary>本版 ZIP 的 SHA-256</summary><p><code>GFX100S-2.13-V3.23-Card.zip</code><br><code>bca6fe4c148b91c8784ba861d118175de55ab9c5793b45bcf1c5f7d7f347ff5d</code></p></details>
+</article>
+<article>
+<div class="kicker">02　/　复制后</div>
+<h3>核对卡根目录的 11 个文件</h3>
+<p>解压后直接复制下方四项到卡的最外层。选择整张卡的根目录，避开多套一层文件夹的情况。</p>
+<button type="button" id="dirBtn">选择卡根目录</button>
+<input type="file" hidden webkitdirectory multiple id="dirFiles">
+<div id="dirState" class="state" role="status" aria-live="polite">尚未检查文件</div>
+<div class="warnings" id="notes"></div>
+</article>
+</div>
+<div class="rootList" aria-label="存储卡最外层的内容">
+<div><b>ffinit.bin</b><small>41,568 字节</small></div>
+<div><b>ffboot.bin</b><small>1,058,860 字节</small></div>
+<div><b>LENSES/</b><small>4 个镜头模板，保留 .TXT</small></div>
+<div><b>MODELS/</b><small>5 个识别模型</small></div>
+</div>
+<details id="perFile"><summary>逐项查看文件、字节数和校验结果</summary>
+<div id="fileRows"></div></details>
+<p><small>所有检查在本机完成，无需联网，也不会写入卡中。浏览器可能将选择目录称为“上传”。写卡检查只读取所选 ZIP 或 11 个指定文件的内容，其他项目只核对路径。另行选择整卷进度文件时，只读取手动选中的进度记录。工具无法判断你选择的是否为物理卡的最外层，也无法检测卡速、机型或电池。建议使用电脑上的 Chrome 或 Edge。</small></p>
+<div class="steps start">
+<article><strong>03　启动</strong><h3>正常开机</h3><p>卡上不要放官方 DAT，也不要复制 ZIP、旧版文件或说明。安全弹出，断开 USB，电池充满。关机时插入卡槽 1，正常开机。不要进入固件更新界面。</p></article>
+<article><strong>04　识别</strong><h3>检查版本</h3><p>打开「设置 → 用户设置 → 关于固件 V3.23」，核对“免费开源固件”和“作者 Y.Zhang”。若未出现，正常关机后检查版本和文件。查看「设置 → 按钮/拨盘设置 → Q 键短按」和「图像质量设置 → 日期后背夏令时」。新卡第一次开机，夏令时应为「按城市自动」。</p></article>
+<article><strong>05　回退</strong><h3>换回普通卡</h3><p>短按 Q 后双屏熄灭，先半按快门唤醒。如遇异常黑屏、过热或写卡异常，请停止试拍。等写卡结束、指示灯熄灭，正常关机后换回没有两个 BIN 的普通卡，复核机身设置。不要在写入时拔卡或断电。</p></article>
+</div>
+<details id="progressCheck">
+<summary>试拍后 · 只读核对整卷进度</summary>
+<p>新版可读取旧版进度。启用新格式、内容或夏令时选项后，旧版无法识别新记录。请先在同一版本完成整卷或确认退卷，避免用旧版继续拍摄。</p>
+<p>正常关机后先备份卡。选择同一次备份里的 <b>ROLLA.R64</b> 和 <b>ROLLB.R64</b>，两份一起选。若只找到一份，也能单独查看。这里仅核对进度，不会打开照片、写回文件或修复计数。</p>
+<div class="controls"><button type="button" id="readProgress">选择进度文件</button>
+<input type="file" accept=".r64,.R64" hidden multiple id="progressFiles">
+<button type="button" id="forgetProgress" hidden>清除本页结果</button></div>
+<p id="progressState" class="state" role="status" aria-live="polite">尚未选择进度文件</p>
+<div id="progressResult" hidden>
+<div id="progressFocus"></div>
+<div class="progressPair" id="progressPair"></div>
+<p id="progressAdvice"></p>
+</div>
+<p class="progressNote">相机会交替写入两份记录。按记录修订号判断新旧，计数不同可以是正常现象。意外断电后，最后一张可能已经保存但没有计入进度。这里无法确认实际照片数量。请保留两份原文件，勿删除、改名或替换。</p>
+</details>
+
+</section>
+
+<footer><b>GFX100S　·　V3.23</b><span>作者 Y.Zhang　/　非官方照片扩展　/　仅供初代机身 2.13　/　尚待真机验证</span></footer>
+</main><script>(()=>{
+'use strict'
+const expected={"ffinit.bin":{"size":41568,"hash":"7a9406f4946340bb19152d0a173540339783577b211af1c9c3ba2a1136892a59"},"ffboot.bin":{"size":1058860,"hash":"c623f695456849deae9854f5fe1bcd083a066d0f73c813b663755971bbad8944"},"LENSES/LENS1.TXT":{"size":166,"hash":"6306921019b9ab92efbc1ec479771ba92e92e00bb1af2ffe74de348e85582cad"},"LENSES/LENS2.TXT":{"size":166,"hash":"fb5c22f111ceb2f82e02254b0b9bc88626d6e852988f4f5d8f4f046cd01d81c1"},"LENSES/LENS3.TXT":{"size":159,"hash":"31bc28eec46577aa08223d0639812f3cc34eed52515bddd0495628d1681c12d0"},"LENSES/LENS4.TXT":{"size":169,"hash":"220f58508f809a9ada2e07fb80b4f692788d1677ade567a286ffaa204fe2daad"},"MODELS/ANIMAL.GSC":{"size":100920,"hash":"56bba44127a90ef958d00dc7a3494d965ea9d8b280d3685f8d2b2b1d6a2bce3f"},"MODELS/BIRD.GSC":{"size":100520,"hash":"04a7439e2b93fc0de2532ac0b754fe0b5cc44b32cef7dfdac919bbc78de194f7"},"MODELS/EYE.GSC":{"size":16824,"hash":"8abddd292de42d5991017153dc95b1245b47fd32f3cd8388f71261b1b8eff25a"},"MODELS/PEOPLE.GSC":{"size":101120,"hash":"612e7f583abd6f96bb851d51369d327644802ecd9ecff7941ce56777d7cf63a9"},"MODELS/VEHICLE.GSC":{"size":100920,"hash":"73f3ed1034bc07dab750c767a4a26a07b57e8a18119599ce7f50563f76d3c68a"}},zip={"size":797757,"hash":"bca6fe4c148b91c8784ba861d118175de55ab9c5793b45bcf1c5f7d7f347ff5d"},ids=id=>document.getElementById(id)
+const refs=Object.entries(expected), upper=new Map(refs.map(([n])=>[n.toUpperCase(),n]))
+const num=n=>n.toLocaleString('en-US')
+function add(parent,kind,value){
+ const el=document.createElement(kind)
+ parent.append(el)
+ if(value!=null) el.textContent=value
+ return el
+}
+function tell(el,status,value){el.dataset.status=status;el.textContent=value}
+function report(index=new Map()){
+ const list=ids('fileRows')
+ list.replaceChildren()
+ for(const [name,item] of refs){
+  const row=add(list,'div')
+  add(row,'code',name)
+  add(row,'code',num(item.size)+' B')
+  const label=add(row,'em','尚未检查')
+  if(index.has(name)) tell(label,...index.get(name))
+  add(row,'small','SHA-256 · '+item.hash)
+ }
+}
+report()
+async function validate(file,item){
+ if(!file)return ['fail','缺少文件']
+ if(file.size!==item.size)return ['fail','大小不符，实有 '+num(file.size)+' 字节']
+ if(!window.isSecureContext||!globalThis.crypto||!crypto.subtle)return ['fail','浏览器不支持本地 SHA-256']
+ try{
+  const bin=await file.arrayBuffer()
+  const sha=await crypto.subtle.digest('SHA-256',bin)
+  const value=Array.from(new Uint8Array(sha),x=>x.toString(16).padStart(2,'0')).join('')
+  return value===item.hash?['pass','内容一致']:['fail','SHA-256 不一致']
+ }catch(err){return ['fail','无法读取，请重新选择']}
+}
+function connect(key,check){
+ const btn=ids(key+'Btn'),field=ids(key==='zip'?'zipFile':'dirFiles'),state=ids(key+'State')
+ function reset(){
+  if(key==='dir'){
+   report()
+   ids('notes').replaceChildren()
+   ids('perFile').open=false
+  }
+  tell(state,'wait',key==='dir'?'请选择包含四项的卡根目录':'请选择写卡 ZIP')
+ }
+ btn.onclick=()=>{field.value='';reset();field.click()}
+ field.oncancel=()=>{tell(state,'wait','选择已取消，本次尚未核对')}
+ field.onchange=async()=>{
+  const files=Array.from(field.files)
+  if(!files.length){
+   tell(state,'wait','未选择文件')
+   if(key==='dir'){report();ids('notes').replaceChildren()}
+   return
+  }
+  btn.disabled=true
+  tell(state,'wait','正在本机核对…')
+  try{await check(files,state)}catch(err){tell(state,'fail','检查未完成，请在电脑浏览器中重新选择')}
+  finally{btn.disabled=false}
+ }
+}
+connect('zip',async(files,state)=>{
+ const [status,info]=await validate(files[0],zip)
+ tell(state,status,status==='pass'?'ZIP 与 V3.23 写卡包一致，可解压。':'ZIP 未通过 · '+info+'。请核对下载文件。')
+})
+connect('dir',async(files,state)=>{
+ const notes=ids('notes'),seen=new Map(),results=new Map()
+ notes.replaceChildren()
+ report()
+ if(files.some(f=>!f.webkitRelativePath)){
+  tell(state,'fail','浏览器没有提供相对路径。请换用电脑上的 Chrome 或 Edge。')
+  return
+ }
+ const rel=files.map(f=>f.webkitRelativePath.replaceAll('\\','/').replace(/^\/+/,''))
+ const first=rel[0].split('/')[0]
+ const drop=first&&!['MODELS','LENSES'].includes(first.toUpperCase())&&rel.every(p=>p.startsWith(first+'/'))
+ const paths=rel.map(p=>drop?p.slice(first.length+1):p)
+ let roll=0,extra=0,old=0,nested=0,dcim=0
+ files.forEach((f,i)=>{
+  const path=paths[i],key=path.toUpperCase()
+  if(upper.has(key)){
+   if(!seen.has(key))seen.set(key,[])
+   seen.get(key).push(f)
+   return
+  }
+  if(/(^|\/)ROLL[AB]\.R64$/.test(key)){roll++;return}
+  if(key.startsWith('DCIM/')||key.startsWith('MISC/')){dcim++;return}
+  if(/(^|\/)\.[^/]+/.test(key)||key.startsWith('SYSTEM VOLUME INFORMATION/'))return
+  if([...upper.keys()].some(k=>key.endsWith('/'+k))){nested++;return}
+  if(/\.(BIN|DAT|ZIP|GSC|CUBE|R64)$/.test(key)||key.startsWith('LENSES/')||key.startsWith('MODELS/')){old++;return}
+  extra++
+ })
+ for(const [name,item] of refs){
+  const matches=seen.get(name.toUpperCase())||[]
+  results.set(name,matches.length>1?['fail','有重名文件']:await validate(matches[0],item))
+ }
+ report(results)
+ const ok=[...results.values()].filter(([s])=>s==='pass').length
+ if(drop)add(notes,'small','所选位置　'+first+'　·　仅检查此层及其子目录')
+ if(nested)add(notes,'p','发现写卡文件放在额外的子目录中。请把四项直接放到卡的最外层。')
+ if(old)add(notes,'p','发现额外的程序、压缩包或配置。首次验证请换一张独立空卡，只放本版四项。')
+ if(roll)add(notes,'p','已有胶卷进度记录，可能自动续卷。请保留原卡和记录，首次验证换空卡。')
+ if(dcim)add(notes,'p','卡内已有相机文件，未读取内容。请先备份，首次验证建议换空卡。')
+ if(extra)add(notes,'p','另有 '+num(extra)+' 项未核对。请确认没有混入其他版本的文件。')
+ const prefix=ok+' / 11 个文件一致'
+ if(ok!==11||nested||old){
+  tell(state,'fail',prefix+' · 请先排除问题，暂勿上机。')
+ }else if(roll||dcim||extra){
+  tell(state,'wait',prefix+' · 另有内容需要确认。')
+ }else{
+  tell(state,'pass',prefix+' · 路径、大小和 SHA-256 均通过。')
+ }
+ ids('perFile').open=ok!==11
+})
+})()
+
+;(()=>{
+'use strict'
+const stocks={"2":{"name":"Kodak Portra 400","medium":true,"counts":[36],"bw":false},"3":{"name":"Fujifilm PRO 400H","medium":true,"counts":[36],"bw":false},"4":{"name":"Kodak Kodachrome 64","medium":false,"counts":[24,36],"bw":false},"6":{"name":"Kodak Ektachrome E100","medium":true,"counts":[36],"bw":false},"7":{"name":"Fujifilm NATURA 1600","medium":false,"counts":[24,36],"bw":false},"12":{"name":"CineStill 800T","medium":true,"counts":[36],"bw":false},"13":{"name":"Kodak Gold 200","medium":true,"counts":[24,36],"bw":false},"14":{"name":"Kodak Ektar 100","medium":true,"counts":[36],"bw":false},"25":{"name":"Kodak Tri-X 400","medium":true,"counts":[24,36],"bw":true},"27":{"name":"Ilford HP5 Plus","medium":true,"counts":[24,36],"bw":true},"28":{"name":"Ilford Delta 100","medium":true,"counts":[24,36],"bw":true},"29":{"name":"Ilford XP2 Super","medium":true,"counts":[24,36],"bw":true},"31":{"name":"Ilford Ortho Plus 80","medium":true,"counts":[36],"bw":true},"32":{"name":"Ilford SFX 200","medium":true,"counts":[36],"bw":true},"33":{"name":"Kodak Portra 160","medium":true,"counts":[36],"bw":false},"34":{"name":"Kodak Portra 800","medium":true,"counts":[36],"bw":false},"35":{"name":"Kodak UltraMax 400","medium":false,"counts":[24,36],"bw":false},"36":{"name":"Kodak ColorPlus 200","medium":false,"counts":[24,36],"bw":false},"37":{"name":"Kodak Pro Image 100","medium":false,"counts":[36],"bw":false},"38":{"name":"Fujifilm Superia X-TRA 400","medium":false,"counts":[24,36],"bw":false},"39":{"name":"Fujifilm Fujicolor C200","medium":false,"counts":[24,36],"bw":false},"40":{"name":"Fujifilm PRO 160S","medium":true,"counts":[36],"bw":false},"41":{"name":"Fujichrome Velvia 50","medium":true,"counts":[36],"bw":false},"42":{"name":"Fujichrome Velvia 100","medium":true,"counts":[36],"bw":false},"43":{"name":"Fujichrome Provia 100F","medium":true,"counts":[36],"bw":false},"44":{"name":"Fujichrome Provia 400X","medium":true,"counts":[36],"bw":false},"45":{"name":"Fujichrome Astia 100F","medium":true,"counts":[36],"bw":false},"46":{"name":"CineStill 50D","medium":true,"counts":[36],"bw":false},"47":{"name":"CineStill 400D","medium":true,"counts":[36],"bw":false},"48":{"name":"Lomography Color 800","medium":true,"counts":[36],"bw":false},"49":{"name":"Kodak T-MAX 100","medium":true,"counts":[24,36],"bw":true},"50":{"name":"Kodak T-MAX 400","medium":true,"counts":[24,36],"bw":true},"51":{"name":"Kodak T-MAX P3200","medium":false,"counts":[36],"bw":true},"52":{"name":"Fujifilm Neopan Acros II","medium":true,"counts":[36],"bw":true},"53":{"name":"Ilford FP4 Plus","medium":true,"counts":[24,36],"bw":true},"54":{"name":"Ilford PAN F Plus","medium":true,"counts":[24,36],"bw":true},"55":{"name":"Ilford Delta 400","medium":true,"counts":[24,36],"bw":true},"56":{"name":"Ilford Delta 3200","medium":true,"counts":[36],"bw":true},"57":{"name":"Kentmere PAN 100","medium":true,"counts":[24,36],"bw":true},"58":{"name":"Kentmere PAN 400","medium":true,"counts":[24,36],"bw":true},"59":{"name":"Fomapan 100 Classic","medium":true,"counts":[24,36],"bw":true},"60":{"name":"Fomapan 400 Action","medium":true,"counts":[24,36],"bw":true},"61":{"name":"Rollei RPX 25","medium":true,"counts":[36],"bw":true}}
+const zones=["关闭","固定 GMT","北京","香港","台北","新加坡","东京","首尔","曼谷","新德里","加德满都","迪拜","伦敦","巴黎","柏林","罗马","马德里","雅典","纽约","多伦多","芝加哥","丹佛","洛杉矶","菲尼克斯","安克雷奇","檀香山","悉尼","奥克兰"]
+const formats=['','135','120 · 645','120 · 6×6','120 · 6×7','120 · 6×8','120 · 6×9','120 · 6×12','120 · 6×17']
+const capacity=[0,0,16,12,10,9,8,6,4]
+const filterName=['无滤镜','黄镜','橙镜','红镜','绿镜','蓝镜']
+const patterns=["YYYY.MM.DD","YYYY/MM/DD","YYYY-MM-DD","YYYY MM DD","YYYYMMDD","DD.MM.YYYY","DD/MM/YYYY","DD-MM-YYYY","DD MM YYYY","DDMMYYYY","MM.DD.YYYY","MM/DD/YYYY","MM-DD-YYYY","MM DD YYYY","MMDDYYYY","YY.MM.DD","YY/MM/DD","YY-MM-DD","YY MM DD","YYMMDD","DD.MM.YY","DD/MM/YY","DD-MM-YY","DD MM YY","DDMMYY","MM.DD.YY","MM/DD/YY","MM-DD-YY","MM DD YY","MMDDYY"]
+const imprint=["日期时间和时区","仅日期","日期和时间","月日和时间","仅月日","仅时间","月日时间和时区","时间和时区","日期和时区","月日和时区"]
+const summer=["按城市自动","关闭","开启"]
+const fixedZones=new Set([1,2,3,4,5,6,7,8,9,10,11,23,25])
+const development=['标准冲洗','减感 1 档','增感 1 档','增感 2 档']
+const el=id=>document.getElementById(id)
+const fileNames=['ROLLA.R64','ROLLB.R64']
+const input=el('progressFiles'),show=el('progressResult'),notice=el('progressState')
+const detail=el('progressFocus'),pair=el('progressPair'),advice=el('progressAdvice')
+const forget=el('forgetProgress')
+let epoch=0
+function item(parent,kind,text){
+ const node=document.createElement(kind)
+ parent.append(node)
+ if(text!=null)node.textContent=text
+ return node
+}
+function inform(key,text){
+ notice.dataset.status=key
+ notice.textContent=text
+}
+function clear(){
+ epoch++
+ input.value=''
+ detail.replaceChildren()
+ pair.replaceChildren()
+ advice.textContent=''
+ show.hidden=forget.hidden=true
+ inform('','尚未选择进度文件')
+}
+function inspect(bytes){
+ const bad=why=>({ok:false,why})
+ if(bytes.length<80)return bad('长度不足，前 80 字节不完整')
+ const d=new DataView(bytes.buffer,bytes.byteOffset,80)
+ const w=Array.from({length:20},(_,i)=>d.getUint32(4*i,true))
+ const [magic,schema,rev,serial,film,fmt,cap,used,mode,token,pending]=w
+ if(magic!==0x34364c52)return bad('格式标识不符')
+ if(schema<4||schema>10)return bad('本页不支持这种记录版本')
+ if(!rev)return bad('修订号无效')
+ let crc=0xffffffff
+ for(let j=0;j<76;j++){
+  crc^=bytes[j]
+  for(let k=0;k<8;k++)crc=(crc>>>1)^((crc&1)?0xedb88320:0)
+ }
+ if(((~crc)>>>0)!==w[19])return bad('记录校验不通过')
+ const record={ok:true,w,schema,rev,serial,film,fmt,cap,used,mode,pending,odd:bytes.length!==512||bytes.subarray(80).some(n=>n!==0)}
+ if(!serial){
+  if(schema!==4||rev!==1||film||used||cap)return bad('空卷字段冲突')
+  return {...record,empty:true,state:'空记录',remaining:0}
+ }
+ const stock=stocks[film],ended=schema===5||schema===8||schema===10
+ if(!stock||fmt<1||fmt>8||(fmt===1?!stock.counts.includes(cap):!stock.medium||cap!==capacity[fmt]))
+  return bad('片种、画幅或张数不匹配')
+ if(mode<1||mode>4||used>cap||pending>1||pending>cap-used||token<used+pending||serial>=rev||token>=rev)
+  return bad('计数或拍摄模式不符')
+ if(ended&&(pending||used>=cap))return bad('退卷状态不符')
+ const packed=w[18],zone=packed&63,process=(packed>>>6)&3,filter=(packed>>>8)&7,fine=(packed>>>11)&1
+ const style=packed>>>12,pattern=style&31,content=(style>>>5)&15,dst=style>>>9
+ if((schema>=9)!==Boolean(style)||style&&(!zone||pattern>=patterns.length||content>=imprint.length||dst>=summer.length))return bad('日期格式、内容或夏令时不符')
+ const extended=Boolean(process||filter||fine||style||fmt>=7||film>32)
+ if(extended!==(schema>=7)||filter>5||(filter&&!stock.bw))return bad('冲洗、滤镜或颗粒信息不符')
+ if(zone>=zones.length||w[17]!==Number(zone!==0)||(schema===4&&packed>1)||(schema===6&&packed<2))return bad('日期后背信息不符')
+ const done=used===cap,active=!ended&&!done
+ return {...record,active,zone,process,filter,fine,pattern,content,dst,remaining:active?cap-used:0,
+  state:ended?'已提前退卷':done?'已拍满':'尚未拍满'}
+}
+function verdict(a,b){
+ const selected=a.ok&&(!b.ok||a.rev>=b.rev)?0:b.ok?1:-1
+ const conflicts=a.ok&&b.ok&&a.rev===b.rev&&a.w.some((x,i)=>x!==b.w[i])
+ return {selected,conflicts}
+}
+function display(entries){
+ const {selected,conflicts}=verdict(...entries)
+ const rec=entries[selected]
+ const warnings=[]
+ if(entries.some(r=>r.missing))warnings.push('只检查了一份，无法判断未选文件是否更新。')
+ if(entries.some(r=>!r.ok&&!r.missing))warnings.push('有文件未通过核对。可读的记录也可能落后于真实进度。')
+ if(entries.some(r=>r.ok&&r.odd))warnings.push('记录区通过检查，但文件长度或填充与本版常规写法不同。')
+ if(conflicts)warnings.push('两个修订号相同，内容却不同。相机按读取顺序优先使用 A，请先核对是否来自同一次备份。')
+ if(rec&&rec.pending)warnings.push('有一次保存未确认，显示的已记张数未包含这一张。')
+ show.hidden=false
+ if(!rec){
+  inform('fail','没有可识别的有效记录')
+  warnings.push('请确认选择了卡槽 1 的原始进度备份。不能据此判断是否已结束。')
+ }else{
+  const src=entries.every(r=>r.ok)&&entries[0].rev===entries[1].rev&&!conflicts?'两份内容相同':fileNames[selected]
+  inform(warnings.length?'wait':'pass',(warnings.length?'需要留意 · ':'进度核对完成 · ')+src)
+  if(!rec.empty){
+   const stock=stocks[rec.film]
+   item(detail,'small','卷号 '+rec.serial+'　/　'+formats[rec.fmt]+'　/　'+(' PSAM'[rec.mode])+'　/　'+rec.state)
+   const bar=item(detail,'div');bar.className='bar'
+   item(bar,'strong',stock.name)
+   item(bar,'strong',rec.used+' / '+rec.cap)
+   const features=[development[rec.process],rec.fine?'精细乳剂':'标准颗粒']
+   if(stock.bw)features.push(filterName[rec.filter])
+   features.push(rec.zone?'日期后背 · '+zones[rec.zone]:'不印日期')
+   if(rec.zone){
+    const zoned=fixedZones.has(rec.zone)
+    features.push(patterns[rec.pattern],imprint[rec.content],'夏令时 · '+summer[rec.dst]+(zoned?'（固定时区不调钟）':''))
+   }
+   const props=item(detail,'div');props.className='progressTags'
+   for(const f of features)item(props,'span',f)
+   item(detail,'div',rec.active?'按本条记录还可拍 '+rec.remaining+' 张。':'本条记录已结束，不会续拍此卷。')
+  }else item(detail,'div','此条记录没有已装入的胶卷。')
+ }
+ entries.forEach((r,i)=>{
+  const card=item(pair,'article')
+  item(card,'b',fileNames[i])
+  if(!r.ok){
+   const p=item(card,'span',r.why)
+   p.dataset.status=r.missing?'wait':'fail'
+   return
+  }
+  item(card,'span',r.empty?r.state:stocks[r.film].name+' · '+r.used+' / '+r.cap+' · '+r.state)
+  item(card,'small','修订号 '+r.rev+'　/　记录格式 '+r.schema+'　/　前 80 字节校验通过')
+ })
+ advice.textContent=warnings.join(' ')
+}
+async function load(files){
+ clear()
+ const now=epoch
+ if(!files.length)return
+ forget.hidden=false
+ const names=files.map(f=>f.name.toUpperCase())
+ if(files.length>2||names.some(n=>!fileNames.includes(n))||new Set(names).size!==files.length){
+  inform('fail','请选择同一份备份中的 ROLLA.R64 和 ROLLB.R64，每种文件最多一份。')
+  return
+ }
+ inform('wait','正在只读核对进度…')
+ const entries=await Promise.all(fileNames.map(async name=>{
+  const file=files[names.indexOf(name)]
+  if(!file)return {ok:false,missing:true,why:'没有选中'}
+  if(file.size>512)return {ok:false,why:'超出 512 字节，未读取'}
+  try{return inspect(new Uint8Array(await file.arrayBuffer()))}
+  catch(err){return {ok:false,why:'无法读取，请重选备份文件'}}
+ }))
+ if(now===epoch)display(entries)
+}
+el('readProgress').onclick=()=>{clear();input.click()}
+input.onchange=()=>load(Array.from(input.files))
+forget.onclick=clear
+for(const a of document.querySelectorAll('a[href="#progressCheck"]')){
+ a.addEventListener('click',()=>{el('progressCheck').open=true})
+}
+if(location.hash==='#progressCheck')el('progressCheck').open=true
+})()
+</script></body></html>

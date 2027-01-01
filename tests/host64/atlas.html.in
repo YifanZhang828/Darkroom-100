@@ -1,0 +1,238 @@
+<!doctype html>
+<!-- SPDX-License-Identifier: GPL-2.0-only -->
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline' 'wasm-unsafe-eval'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>GFX100S V3.23 · 52 款胶片对照</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#172925;background:#f4f3ed;font:15px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Noto Sans CJK SC",sans-serif;overflow-wrap:anywhere}
+main{width:min(1120px,94%);margin:auto;padding-bottom:32px}header,.tools,.heading,.current,.label,.legend,.fields,.ops,nav,.row,.actions,footer{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+header,footer,.heading,.current,.label,.legend,.row{justify-content:space-between}header{padding:23px 0 18px;border-bottom:1px solid #b9c3bb;letter-spacing:.1em;font-size:12px}
+header b{font-size:17px;letter-spacing:.02em}header small{margin-left:10px;border-left:1px solid #bec9ba;padding-left:12px;font-size:12px}
+.logo{vertical-align:-5px;margin-right:7px}h1{font-size:clamp(28px,4.1vw,45px);line-height:1.22;letter-spacing:-.03em;margin:0 0 9px;font-weight:740}h2{font-size:24px;margin:0 0 6px}
+p{margin:0}.heading{margin:28px 0 17px}.heading p,footer,.muted{color:#4e6057}b{font-weight:650}.series,.note{letter-spacing:.1em;font-size:13px}.actions{gap:7px}
+button,select,input{font:inherit;color:inherit;background:#fffefa;max-width:100%;min-width:0;padding:9px 13px;border-radius:7px;border:1px solid #c4c9bf}
+button{cursor:pointer;font-size:14px;line-height:1.45;font-weight:570;transition:background .12s}select,input{width:100%;padding:8px 9px;height:43px;font-size:15px}
+button:hover{background:#e0e7dc}button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #ad5b39;outline-offset:2px}
+button[aria-pressed=true],.go{color:#fff;background:#124c41;border-color:#124c41}.go:hover{background:#1d6355}
+button:disabled,select:disabled{opacity:1;background:#edece6;color:#6e776e;cursor:default}
+.compare{display:grid;gap:16px;grid-template-columns:repeat(2,minmax(0,1fr))}.panel{background:#fffef9;border:1px solid #d8dbd0;border-radius:16px;overflow:hidden;min-width:0}
+.current{background:var(--paper);color:var(--ink);padding:12px 18px;position:relative;border-bottom:4px solid var(--stripe)}
+.current strong,.step{font-family:ui-monospace,Menlo,monospace;font-size:20px;font-weight:700}
+.current .type{font-size:14px;font-weight:600}.body{padding:15px 18px 18px}.stock{font-weight:680;font-size:17px}
+label{display:block;font-size:13px;color:#52615b}label select{margin-top:4px;color:#1d302b}
+.fields{display:grid;gap:10px;grid-template-columns:repeat(3,minmax(0,1fr));margin:10px 0 13px}
+.figure{padding:0;background:#111b19;border-radius:7px;overflow:hidden}
+canvas{display:block;width:100%;height:auto;aspect-ratio:768/264}
+.legend{color:#55665f;gap:5px;font-size:12px;padding:6px 0 0}
+.texture{aspect-ratio:432/42;image-rendering:pixelated;border-radius:4px}
+.numbers{margin:14px 0 11px;display:grid;grid-template-columns:1fr 1.28fr 1fr;gap:7px;font-size:13px}
+.numbers b{display:block;color:#1a453a;font:650 clamp(14px,1.5vw,18px)/1.55 ui-monospace,Menlo,monospace}
+.phrase{font-weight:650;margin-top:4px}.desc{font-size:14px}.feedback{color:#6e4c32;font-size:13px;min-height:22px}
+.details{padding:14px 0 5px;font-size:14px}.details p{margin-top:6px;color:#4e6057}summary{cursor:pointer;color:#30574b;font-weight:600}
+.quick{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin:3px 0 17px;font-size:13px;color:#476558}.quick button{font-size:13px;background:transparent;border-radius:20px;padding:6px 11px}.quick button:hover,.quick button[aria-pressed=true]{background:#19443c;color:#fff}.quick span{margin-right:4px}#zoom{margin-left:auto;border-color:#608173}
+main>section+section{margin-top:33px}nav,.tools{gap:6px;margin-top:9px}
+.tools input{flex:1 1 240px}.tools select{flex:0 1 165px}
+nav button{border-radius:21px;padding:8px 14px}.count{font-size:14px;color:#546459}
+.cards{display:grid;gap:10px;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:18px}
+.film{background:#fffefa;border-radius:10px;border:1px solid #dadcd3;padding:16px;min-width:0}.badge{padding:6px 10px;background:var(--paper);color:var(--ink);border-left:5px solid var(--stripe);font:bold 15px/1.4 ui-monospace,monospace;white-space:nowrap;border-radius:4px}
+.row{font-size:13px}.film h3{font-size:17px;line-height:1.45;margin:10px 0 6px}.film p{font-size:14px}
+.film .ops{gap:6px;margin-top:13px}.ops button{flex:1;padding:6px 9px}.blank{padding:24px;text-align:center;background:#fffefa}
+footer{border-top:1px solid #c2cbbf;margin-top:27px;padding:15px 0;font-size:13px}.error{color:#921e0d}[hidden]{display:none!important}
+@media(max-width:910px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.fields{grid-template-columns:repeat(2,minmax(0,1fr))}.fields label:last-child{grid-column:1/-1}.numbers{font-size:12px}.current{padding:10px 15px}.body{padding:13px}}
+@media(max-width:700px){main{width:92%}.compare{grid-template-columns:minmax(0,1fr)}header{gap:4px;padding:15px 0}.heading{margin:21px 0 15px}.tools input{flex-basis:100%}.tools select{flex:1}.fields label:last-child{grid-column:auto}.fields{grid-template-columns:repeat(3,minmax(0,1fr))}.desc{font-size:13px}}
+@media(max-width:540px){.quick span{display:none} #zoom{margin-left:0}.quick button{font-size:13px;min-height:36px;padding:6px 10px}.quick{gap:5px}.cards{grid-template-columns:minmax(0,1fr)}.ops button{padding:9px 6px}}@media(max-width:419px){.fields{grid-template-columns:repeat(2,minmax(0,1fr))}.fields label:last-child{grid-column:1/-1}.actions{display:grid;width:100%;grid-template-columns:1fr 1fr}.numbers b{font-size:14px}.numbers{gap:4px}}
+@media print{.panel,.film{break-inside:avoid}body{background:white}nav,.actions,.tools,.ops{display:none}*{print-color-adjust:exact}.cards{grid-template-columns:1fr 1fr}.fields{display:none}}
+</style></head>
+<body><main>
+<header><b><svg class="logo" width="25" height="25" viewBox="0 0 25 25" aria-hidden="true"><rect x="1" y="3" width="23" height="19" rx="5" fill="#144638"/><circle cx="13" cy="12.5" r="6.4" fill="none" stroke="#f4f3ed" stroke-width="1.8"/><circle cx="13" cy="12.5" r="2.1" fill="#ef983e"/></svg>GFX100S <small>V3.23</small></b><span>胶片手册　/　01—61</span></header>
+<section id="top">
+<div class="heading"><div><h1>两款胶片，同一束光</h1>
+<p>对照 52 款胶片的色彩、灰阶与颗粒。</p></div>
+<div class="actions"><button id="swap">左右互换</button><button id="same">A 复制到 B</button><button class="go" id="browse">查找胶片 ↓</button><button id="reset">复位</button></div></div>
+<div class="quick" aria-label="对照示例"><span>试一组</span><button id="pair1">人像与反转片</button><button id="pair2">黑白 · 无滤镜与红镜</button><button id="pair3">增感前后</button><button id="pair4">135 与 6×17</button><button id="pair5">日光与钨丝灯</button><button aria-pressed="false" id="zoom">颗粒放大 3×</button></div>
+<div class="compare" id="compare"></div>
+<template id="panel"><section class="panel">
+<div class="current"><strong></strong><span class="type"></span></div>
+<div class="body">
+<label>胶片模拟<select class="stock"></select></label>
+<div class="fields"><label>冲洗<select class="process"><option value="0">标准</option><option value="1">减感 −1</option><option value="2">增感 +1</option><option value="3">增感 +2</option></select></label>
+<label>黑白滤镜<select class="filter"><option value="0">无</option><option value="1">黄镜</option><option value="2">橙镜</option><option value="3">红镜</option><option value="4">绿镜</option><option value="5">蓝镜</option></select></label>
+<label>画幅与张数<select class="format"></select></label></div>
+<div class="figure"><canvas width="768" height="264" role="img" aria-label="合成色卡对照片"></canvas></div>
+<div class="legend"><span>肤色与织物</span><span>蓝天与绿叶</span><span>黑白阶与灯光</span></div>
+<div class="numbers"><span>测光参考<b class="ei"></b></span><span>HDR 上限<b class="ev"></b></span><span>整卷标准颗粒<b class="native"></b></span></div>
+<div class="texture-view">
+<canvas class="texture" width="432" height="42" role="img" aria-label="精细颗粒的暗部、中间调和高光局部"></canvas>
+<div class="legend"><span>精细乳剂 · 暗部</span><span>中调</span><span>高光</span></div></div>
+<div class="phrase"></div><p class="desc"></p><p class="feedback"></p>
+</div></section></template>
+<div class="details"><details><summary>如何对照这两张试片</summary>
+<p>「颗粒放大 3×」只放大下方三个亮度区的样本，强度不变。点「A 复制到 B」，再只改 B 的冲洗或黑白滤镜。观察红、绿、蓝色块变成黑白后的明暗关系。下方小条单独放大同种子、同亮度的精细颗粒，便于比较胶片和画幅。普通拍摄以全画幅单张 JPG 为例。</p>
+<p>大图上方是暖色、肤色、蓝天和绿植参考色块。下方有彩色光谱、灰阶、高光渐变和点光源。色卡采用扩展的色表与曲线在浏览器中演算，显示器、白平衡、相机降噪和 JPEG 处理都会影响实拍。HDR 数字为增益上限，页面按 SDR 显示。</p>
+<p>EI 用于选取曝光参考，扩展不会替你改 ISO。仅单张纯 JPEG 可用精细乳剂。卷内锁定冲洗、滤镜和颗粒。拍摄前请核对机身设置。模拟为独立调校，未经过胶片厂家标定。规格是本版支持范围，未涵盖所有地区和分装版本。</p>
+</details></div><p role="alert" id="error" class="error" hidden></p>
+</section>
+<section id="finder">
+<div class="label"><h2>按胶片选画幅</h2><span id="count" class="count" role="status"></span></div>
+<p class="muted">编号和相机 Q 信息页一致。43 款可装卷，9 款电影负片仅供普通拍摄。另列 9 个旧版数字风格。</p>
+<div class="tools"><input type="search" id="search" aria-label="搜索胶片" placeholder="胶片名、编号或题材，例如 800T、25、街头"><select id="size" aria-label="限制画幅"><option value="all">不限画幅</option><option value="135">135 · 任意</option><option value="24">135 · 24 张</option><option value="36">135 · 36 张</option><option value="120">120 · 7 种画幅</option><option value="single">仅普通拍摄</option></select><button id="clear">清除筛选</button></div>
+<nav aria-label="按类型筛选"><button data-kind="all" aria-pressed="true">52 款胶片</button><button data-kind="negative">彩色负片</button><button data-kind="slide">反转片</button><button data-kind="bw">黑白片</button><button data-kind="cine">电影负片</button><button data-kind="digital">旧版数字风格</button></nav>
+<div class="cards" id="cards"></div>
+<p class="blank" hidden id="empty">没有符合条件的胶片。可清除筛选或更换画幅。</p>
+</section>
+<footer><span>GFX100S V3.23　·　电脑对照工具</span><span>单文件离线运行　/　不读取照片或存储卡</span><button id="back">回到对照区 ↑</button></footer>
+</main>
+<script>
+'use strict';
+(()=>{try{
+const $=id=>document.getElementById(id), pad=n=>String(n).padStart(2,'0');
+const profiles=__PROFILES__,kinds={negative:'彩色负片',slide:'反转片',bw:'黑白片',cine:'电影负片',digital:'数字风格'};
+const bytes=data=>Uint8Array.from(atob(data),ch=>ch.charCodeAt(0));
+const C=new WebAssembly.Instance(new WebAssembly.Module(bytes(__WASM__))).exports;
+const heap=new Uint8Array(C.memory.buffer);heap.set(bytes(__PAPER__),C.sim_paper());
+const num=sel=>Number(sel.value),all=[1,2,3,4,5,6,7,8];
+const fmt=['135 · 24 张','135 · 36 张','645 · 16 张','6×6 · 12 张','6×7 · 10 张','6×8 · 9 张','6×9 · 8 张','6×12 · 6 张','6×17 · 4 张'];
+const available=f=>[99,...f.format135.map(n=>n===24?0:1),...(f.format120?all.slice(1):[])];
+const themes=(el,p)=>{for(const k of ['paper','ink'])el.style.setProperty('--'+k,p[k]);el.style.setProperty('--stripe',p.accent)};
+function optionGroup(sel){
+ for(const k in kinds){
+  const o=document.createElement('optgroup');o.label=kinds[k];
+  for(const f of profiles)if(f.kind===k)o.append(new Option(pad(f.id)+'  '+f.name,f.id));
+  sel.append(o)
+ }
+}
+
+function chart(){
+ const c=document.createElement('canvas');c.width=768;c.height=264;
+ const t=c.getContext('2d'),rect=(col,x,y,w,h)=>{t.fillStyle=col;t.fillRect(x,y,w,h)};
+ const grad=(x,y,w,h,start,end,vert=false)=>{
+  const v=t.createLinearGradient(x,y,x+(vert?0:w),y+(vert?h:0));v.addColorStop(0,start);v.addColorStop(1,end);rect(v,x,y,w,h)
+ };
+ rect('#222829',0,0,768,264);
+ const light=['#663e32','#96614a','#be8265','#e3ab87','#efc5a3','#f4d9c2','#83aec9','#37689e','#517a58','#aabb62','#b4b4a8','#e4e1da'];
+ light.forEach((color,k)=>rect(color,k*64,0,64,66));
+ const tones=['#a83326','#e86932','#f8c84d','#5f953a','#2c8885','#39a6d3','#284a9e','#59388c','#b34c92','#b9484b','#e7ddc4','#f7f6f2'];
+ tones.forEach((color,k)=>rect(color,k*64,66,64,54));
+ grad(0,120,768,46,'#000','#fff');
+ for(let i=0;i<24;++i){const v=Math.round(255*i/23);rect('rgb('+v+','+v+','+v+')',32*i,166,32,36)}
+ grad(0,202,344,62,'#999','#fff');rect('#14171c',344,202,424,62);
+ for(let i=0;i<6;++i){
+   const x=384+65*i,rad=3+1.95*i,halo=t.createRadialGradient(x,233,rad,x,233,rad*1.75);
+   halo.addColorStop(0,'#ffffff');halo.addColorStop(1,'#14171c');rect(halo,x-25,208,50,50)
+ }
+ return t.getImageData(0,0,c.width,c.height)
+}
+const card=chart();
+function chip(w,h){
+ const d=new ImageData(w,h);
+ for(let i=0;i<w*h;i++){const v=[46,124,208][Math.floor(i%w/(w/3))];d.data.set([v,v,v,255],i*4)}
+ return d
+}
+let enlarged=false;
+const strips=[chip(432,42),chip(144,14)];
+function develop(canvas,stock,p,filter,gate,detail){
+ const basis=detail?strips[+enlarged]:card,{width:w,height:h}=basis,ptr=C.sim_pixels();
+ heap.set(basis.data,ptr);
+ if(!C.sim_mode(p)||!C.sim_filter(filter))throw Error('无效的冲洗档位');
+ const ok=detail?C.sim_emulsion(stock.id,gate,213310,w,h,1):C.sim_finish(stock.id,gate,w,h);
+ if(!ok)throw Error('试片生成失败 '+stock.id);
+ const result=new ImageData(w,h);result.data.set(heap.subarray(ptr,ptr+w*h*4));
+ canvas.width=w;canvas.height=h;
+ canvas.getContext('2d').putImageData(result,0,0)
+}
+function std(f,p,gate){
+ if(gate===99||!f.native)return '—';
+ const n=['WS','WL','SS','SL'].indexOf(f.native),s=[n,0,Math.min(n+1,3),3][p];
+ return (s>1?'强':'弱')+' · '+((gate<2?(s&1):p===3)?'大':'小')
+}
+function panel(id){
+ const el=$('panel').content.cloneNode(true).querySelector('section');$('compare').append(el);
+ const q=cls=>el.querySelector('.'+cls),write=(cls,txt)=>q(cls).textContent=txt;
+ const stock=q('stock'),process=q('process'),filter=q('filter'),format=q('format');
+ optionGroup(stock);el.id=id;
+ const fields=[stock,process,filter,format];
+ for(const k of fields)k.setAttribute('aria-label',id+' '+k.parentNode.firstChild.textContent);
+ function apply(choice,slot=99,step=0,glass=0){
+  const f=profiles[choice-1],real=f.kind!=='digital';
+  stock.value=choice;
+  const gates=available(f);
+  format.replaceChildren(...gates.map(g=>new Option(g===99?'普通单张':fmt[g],g)));
+  const gate=gates.includes(slot)?slot:99;
+  format.value=gate;format.disabled=gates.length===1;
+  const shade=f.mono?glass:0,p=real?step:0;
+  filter.value=shade;filter.disabled=!f.mono;process.value=p;process.disabled=!real;
+  themes(el,f);
+  el.querySelector('strong').textContent=id+'   /   '+pad(choice)+'   '+f.tag;
+  write('type',kinds[f.kind]);write('ei',real?'EI '+C.ei(choice,p):'—');
+  write('ev','+'+(C.ev(choice,p)/100).toFixed(2)+' EV');
+  write('native',std(f,p,gate));write('phrase',f.note);
+  write('desc',f.hint+'。'+(f.kind==='digital'?'此项仅供普通拍摄，沿用原色调。':f.kind==='cine'?'只提供普通模拟。':spec(f)+'。'));
+  write('feedback',({12:'800T · 钨丝灯平衡，强光红晕最明显。',46:'50D · 日光取向，强光红晕较轻。',47:'400D · 日光取向，暖色红晕居中。'})[f.id]||
+    (f.mono?['无滤镜，保持胶片原有分色。','黄镜 · 蓝天稍暗，云层更清楚。','橙镜 · 拉开天空与白云的明暗。','红镜 · 压深蓝天，红色物体变亮。','绿镜 · 树叶更亮，红色趋暗。','蓝镜 · 蓝色更亮，强调雾感。'][shade]:p?'ISO 请自行设置，留意高光和阴影。':''));
+  develop(el.querySelector('canvas'),f,p,shade,gate,false);
+  q('texture-view').hidden=!real;
+  if(real)develop(q('texture'),f,p,shade,gate,true)
+ }
+ function state(){return [num(stock),num(format),num(process),num(filter)]}
+ for(let n of fields)n.onchange=()=>apply(...state());
+ return {apply,state}
+}
+function spec(f){return f.format135.length?'135 · '+f.format135.join(' 或 ')+' 张'+(f.format120?'　/　120 全部画幅':''):'仅普通拍摄'}
+const A=panel('A'),B=panel('B');
+function reset(){A.apply(2,2);B.apply(41,2)}
+reset();
+$('zoom').onclick=()=>{
+ enlarged=!enlarged;
+ $('zoom').setAttribute('aria-pressed',enlarged?'true':'false');
+ for(const side of [A,B])side.apply(...side.state())
+};
+$('reset').onclick=()=>{enlarged=false;$('zoom').setAttribute('aria-pressed','false');reset()};
+$('pair1').onclick=reset;
+$('pair2').onclick=()=>{A.apply(25,0);B.apply(25,0,0,3)};
+$('pair3').onclick=()=>{A.apply(27,1);B.apply(27,1,3)};
+$('pair4').onclick=()=>{A.apply(34,1);B.apply(34,8)};
+$('pair5').onclick=()=>{A.apply(46,1);B.apply(12,1)};
+$('swap').onclick=()=>{const a=A.state();A.apply(...B.state());B.apply(...a)};
+$('same').onclick=()=>B.apply(...A.state());
+function jump(el){el.scrollIntoView({block:'start'});el.setAttribute('tabindex','-1');el.focus({preventScroll:true})}
+$('browse').onclick=()=>jump($('finder'));$('back').onclick=()=>jump($('top'));
+let group='all';
+const list=document.querySelectorAll('[data-kind]');
+function matching(f){
+ const mode=$('size').value,s=$('search').value.trim().toLowerCase();
+ if(group==='all'?f.kind==='digital':group!==f.kind)return false;
+ if(mode==='135'&&!f.format135.length||mode==='120'&&!f.format120||mode==='single'&&f.native)return false;
+ if((mode==='24'||mode==='36')&&!f.format135.includes(+mode))return false;
+ return [f.name,pad(f.id),f.tag,f.note,f.hint,kinds[f.kind]].join(' ').toLowerCase().includes(s)
+}
+
+function refresh(){
+ const results=profiles.filter(matching);
+ $('cards').replaceChildren();
+ const add=(host,tag,txt='',cls='')=>{const n=document.createElement(tag);n.className=cls;n.textContent=txt;host.append(n);return n};
+ for(const f of results){
+  const node=add($('cards'),'article','','film');themes(node,f);
+  const row=add(node,'div','','row');
+  add(row,'span',pad(f.id)+'  '+f.tag,'badge');add(row,'span',kinds[f.kind]+'　+'+(C.ev(f.id,0)/100).toFixed(2)+' EV');
+  add(node,'h3',f.name);add(node,'p',f.note);add(node,'p',spec(f),'muted');
+  const ops=add(node,'div','','ops');
+  for(const [letter,side] of [['A',A],['B',B]]){
+   const btn=add(ops,'button','放到 '+letter);
+   btn.setAttribute('aria-label',f.name+' 放到 '+letter);
+   btn.onclick=()=>{
+    const s=$('size').value,g=s==='120'?2:s==='24'?0:s==='36'?1:s==='135'?(f.format135.includes(36)?1:0):side.state()[1];
+    side.apply(f.id,g);jump(innerWidth<=700?$(letter):$('top'))
+   }
+  }
+ }
+ $('empty').hidden=results.length!==0;$('count').textContent=results.length+' 款';
+ list.forEach(b=>b.setAttribute('aria-pressed',b.dataset.kind===group?'true':'false'))
+}
+$('search').oninput=$('size').onchange=refresh;
+$('clear').onclick=()=>{group='all';$('size').value='all';$('search').value='';refresh()};
+list.forEach(b=>b.onclick=()=>{group=b.dataset.kind;refresh()});refresh()
+}catch(e){const x=document.getElementById('error');x.textContent='请用支持 WebAssembly 的浏览器打开完整文件。'+e.message;x.hidden=false;throw e}
+})();
+</script></body></html>

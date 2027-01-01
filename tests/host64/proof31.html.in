@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; form-action 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>GFX100S V3.1 · 胶片校准对照</title>
+<style>
+:root{--forest:#16483d;--deep:#122d25;--rust:#a94b2d;--muted:#52645a;--edge:#d3d9ce;--paper:#f6f5ef;--mono:ui-monospace,'SFMono-Regular',Consolas,monospace}
+*{box-sizing:border-box}
+body{margin:0;color:var(--deep);background:var(--paper);font:16px/1.75 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Noto Sans CJK SC","Microsoft YaHei",sans-serif;overflow-wrap:anywhere}
+main{width:min(1112px,92%);margin:auto}
+header,footer,.bar,.tools,nav,.readout{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
+header,footer{padding:17px 0;border-bottom:1px solid #becabd;font-size:14px}
+footer{border-top:1px solid var(--edge);border-bottom:0;padding:24px 0 40px;color:var(--muted)}
+.brand{font-size:17px;font-weight:720}.brand svg{vertical-align:-4px;margin-right:7px}
+.brand small{border-left:1px solid #a9b2a2;margin-left:12px;padding-left:12px;color:var(--muted);font-size:13px}
+nav{gap:18px}a{color:var(--forest);text-decoration-thickness:1px;text-underline-offset:4px}header a{text-decoration:none}a:hover{text-decoration:underline;color:var(--rust)}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(31px,4vw,46px);letter-spacing:-.04em;line-height:1.32}
+h2{font-size:clamp(20px,3.2vw,30px);line-height:1.35}h3{font-size:19px}
+.kicker{font:650 12px/1.45 var(--mono);letter-spacing:.1em;color:var(--rust);margin-bottom:7px}
+.lead{padding:30px 0 22px;display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:end}
+.small,.lead p,figcaption{font-size:14px;color:var(--muted);line-height:1.78}
+.field{display:grid;grid-template-columns:176px minmax(160px,1fr) 48px 48px;gap:9px;margin:0 0 15px}
+select,button{font:inherit;height:44px;padding:0 13px;width:100%;min-width:0;max-width:100%;color:var(--deep);border:1px solid #aab9ab;border-radius:7px;background:#fff;cursor:pointer}
+button{font:23px var(--mono);color:var(--forest)}
+button:hover{background:#e2e9df;border-color:var(--forest)}
+select:focus-visible,button:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid #cd6339;outline-offset:2px}
+.feature{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(300px,1fr);align-items:stretch;border:1px solid #cbd5c8;border-radius:13px;background:#fff;overflow:hidden}
+#identity{padding:23px 25px 25px;background:var(--forest);color:white;position:relative;border-left:11px solid transparent}
+#identity p{margin:7px 0 0;line-height:1.65;font-size:15px}
+#identity b{font:600 12px/1.5 var(--mono);letter-spacing:.07em;display:block;margin:0 0 8px}
+#identity h2{font-family:Georgia,'Noto Serif CJK SC',serif;font-size:clamp(24px,3.25vw,36px);letter-spacing:-.024em}
+#scores{align-self:center;display:grid;grid-template-columns:1fr 1fr;gap:18px 10px;padding:20px 24px}
+#scores span{font-size:13px;color:var(--muted);display:block}#scores strong{font:600 clamp(21px,2.15vw,27px)/1.34 var(--mono);letter-spacing:-.05em;color:var(--forest)}
+#scores div:first-child strong{color:var(--rust)}
+.sheet{margin:18px 0 0;padding:24px 26px;background:#fff;border:1px solid var(--edge);border-radius:13px}
+.sheet h2{font-size:23px}
+.tools{gap:8px;justify-content:flex-start;font-size:14px;color:var(--muted)}
+.tools select{width:auto;font-size:15px;height:39px}
+#tiles{display:grid;grid-template-columns:56px repeat(13,minmax(0,1fr));gap:4px;margin:15px 0 12px;align-items:stretch}
+#tiles span{font-size:13px;color:var(--muted);display:flex;align-items:center;justify-content:center}
+#tiles .group{justify-content:start;color:var(--deep);font-size:14px;font-weight:600}
+#tiles button{padding:0;height:clamp(36px,4.5vw,57px);border:1px solid #112b2315;border-radius:3px}
+#tiles button[aria-pressed=true]{outline:2px solid #192d23;outline-offset:1px;position:relative}
+#tiles button:hover{outline:2px solid var(--rust);outline-offset:1px}
+#tiles .number{font:13px/1.75 var(--mono);color:var(--forest)}
+.readout{font:14px/1.6 var(--mono);padding:10px 13px;background:#f1f4ec;border-radius:6px;justify-content:flex-start;gap:5px 15px;margin-bottom:10px}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:17px}
+.duo>*{min-width:0}
+.label{font:14px var(--mono);color:var(--muted)}
+figure{margin:13px 0 0}
+.grain{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.grain img{width:100%;height:auto;display:block;image-rendering:pixelated;border-radius:4px;margin:5px 0}
+#plot{display:block;width:100%;margin:8px 0 6px;font-family:var(--mono);overflow:visible;aspect-ratio:450/180}
+table{width:100%;border-collapse:collapse;font-size:14px;line-height:1.5;margin-top:9px;font-variant-numeric:tabular-nums}
+th,td{padding:8px 5px;border-bottom:1px solid #dbe1da;text-align:right}
+th:first-child,td:first-child{text-align:left;padding-left:0}
+thead{color:var(--muted)}
+td:last-child{font-weight:620;color:var(--forest)}
+.sheet p{margin-top:9px}
+#other,#grainNote{font-size:14px;color:var(--muted)}
+summary{cursor:pointer;font-size:18px;color:var(--forest);font-weight:650}
+details{margin-bottom:24px}
+details p{max-width:65em}details strong{color:var(--forest)}
+details .bar{justify-content:flex-start;gap:20px;font-size:15px;margin:18px 0 0}
+[hidden]{display:none!important}
+@media(max-width:830px){
+ .lead{grid-template-columns:1fr;gap:10px;padding:23px 0 17px}.duo{grid-template-columns:1fr;gap:0}
+ .sheet{padding:19px}#tiles{gap:3px;grid-template-columns:52px repeat(13,minmax(0,1fr))}
+ .feature{grid-template-columns:1fr}#scores{grid-template-columns:repeat(4,1fr);gap:12px;padding:15px 19px}
+ #identity{padding:17px 18px;border-left-width:8px}
+}
+@media(max-width:660px){
+ header{font-size:13px;gap:8px;padding:13px 0}nav{gap:12px}
+ .field{grid-template-columns:minmax(106px,1fr) 48px 48px;gap:8px}
+ #group{grid-column:1}#stock{grid-column:1/-1;grid-row:2}
+ .sheet{padding:16px 13px;margin-top:13px}.sheet h2{font-size:20px}
+ #tiles{grid-template-columns:43px repeat(7,minmax(0,1fr));gap:4px 3px;margin-top:10px}
+ #tiles .group{font-size:12px}#tiles .number{font-size:11px}#tiles span{font-size:12px}
+ .readout{font-size:13px;gap:6px 10px}
+ #scores{grid-template-columns:1fr 1fr;padding:14px 18px}#scores div strong{font-size:21px}
+ table{font-size:13px}td,th{padding:8px 3px}.tools{font-size:13px;gap:4px}
+ .label{font-size:12px}figcaption,.small,#other,#grainNote{font-size:13px}
+}
+@media(max-width:380px){#tiles{grid-template-columns:37px repeat(5,minmax(0,1fr))}.readout{font-size:12px}main{width:94%}}
+@media print{body{background:white;font-size:12px}.tools,.field,nav,details{display:none}.sheet,.feature{break-inside:avoid}*{print-color-adjust:exact}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div class="brand"><svg width="28" height="23" viewBox="0 0 28 23" aria-hidden="true"><rect x="1" y="4" width="26" height="18" rx="4" fill="#184c40"/><path d="M6 4L8 1H18L20 4" fill="#184c40"/><circle cx="14" cy="13" r="6" fill="none" stroke="#f6f5ef" stroke-width="2"/><circle cx="23" cy="8" r="1.3" fill="#efbb8b"/></svg>GFX100S<small>V3.1　照片</small></div>
+<nav><a href="#method">测量方法</a><a href="GFX100S-V3.1-Atlas.html">选两款对比 ↗</a><a href="GFX100S-V3.1-Guide.html">拍摄指南 ↗</a></nav>
+</header>
+<noscript>请启用 JavaScript 查看逐片对照，或直接打开工具包中的「胶片校准明细.csv」。</noscript>
+<section class="lead"><div><div class="kicker">52 款胶片　/　9 个数字参照</div><h1>胶片校准对照</h1></div>
+<p>对照同一款胶片在这轮微调前后的表现。色块、灰阶与颗粒来自电脑合成测试。下方百分比以调整前的同款模型为基准，未用真机或胶片扫描标定。</p></section>
+<div class="field">
+<select aria-label="类别" id="group"><option value="real">所有胶片 · 52</option><option value="color">彩色 · 33</option><option value="bw">黑白 · 19</option><option value="legacy">原有胶片 · 23</option><option value="added">新增胶片 · 29</option><option value="digital">旧数字风格 · 9</option></select>
+<select aria-label="片名" id="stock"></select>
+<button id="prev" aria-label="上一款" title="上一款" type="button">←</button>
+<button id="next" aria-label="下一款" title="下一款" type="button">→</button>
+</div>
+<section class="feature" aria-live="polite">
+<div id="identity"><b id="meta"></b><h2 id="name"></h2><p id="aim"></p></div>
+<div id="scores"></div>
+</section>
+<section class="sheet">
+<div class="bar"><h2>颜色与灰阶</h2><label class="tools">输入色偏<select id="cast"><option>中性</option><option>偏暖</option><option>偏冷</option><option>偏绿</option><option>偏品红</option></select></label></div>
+<div id="tiles" aria-label="可点选的色卡"></div>
+<div class="readout" id="reading" role="status"></div>
+<p class="small">点选色块查看 8 位 sRGB 近似值。ΔE 为调整前后未取整的 CIE76 色差。相差不到一级时，屏幕上的两块颜色可能相同。输入色偏只影响这一组色块。</p>
+</section>
+<div class="duo">
+<section class="sheet">
+<div class="bar"><h2>阶调与白平衡</h2><span class="label">亮度变化 × 1</span></div>
+<figure>
+<svg id="plot" viewBox="0 0 450 180" role="img" aria-label="现值减去原值，纵轴为 8 位亮度差，横轴由黑到白"></svg>
+<figcaption>上方显示调亮的部分，下方显示调暗的部分。横轴从纯黑到纯白，纵轴为 8 位亮度的变化值。</figcaption>
+</figure>
+<table><thead><tr><th>灰阶</th><th>调整前</th><th>调整后</th></tr></thead><tbody id="tone"></tbody></table>
+<p id="other"></p>
+</section>
+<section class="sheet">
+<div class="bar"><h2>精细颗粒</h2><span class="label" id="textures">单张　/　标准冲洗</span></div>
+<div id="grainArea">
+<figure><div class="grain"><div><span class="label">调整前</span><img id="leftGrain" width="192" height="96" alt="调整前的中灰颗粒局部"></div><div><span class="label">调整后</span><img id="rightGrain" width="192" height="96" alt="调整后的中灰颗粒局部"></div></div>
+<figcaption>截取同一块合成中灰，固定放大颗粒起伏以便观察。每格代表一组 2×2 采样，裁片落在同一位置。</figcaption></figure>
+<table><thead><tr><th>颗粒</th><th>调整前</th><th>调整后</th></tr></thead><tbody id="emulsion"></tbody></table>
+</div><p id="grainNote"></p>
+</section>
+</div>
+<section class="sheet">
+<div class="bar"><h2>这款片子变化了多少</h2><span id="hdr" class="label"></span></div>
+<table><thead><tr><th>检验项</th><th>测量值</th><th>观察范围</th></tr></thead><tbody id="checks"></tbody></table>
+<p id="extra" class="small"></p>
+</section>
+<details class="sheet" id="method">
+<summary>测量方法和 10% 上限</summary>
+<p><strong>比较起点</strong>　颜色与阶调使用两组参照。23 款旧片对比已发布的 V3.0，29 款新片对比各自的 V3.1 初始设计。精细颗粒与红晕对比微调前的 V3.1 模型，避免更换算法造成混淆。01 至 32 保留原菜单编号，其中 9 个是数字参照。所有比较均使用标准冲洗和无滤镜，颗粒明细另列增减感、不同画幅和明暗档位。</p>
+<p><strong>风格强度</strong>　计算阶调偏离直线的程度、颜色相对公共基准的偏离和灰轴偏色。分别求调整后与调整前的幅度比，再取均方根。黑白片使用阶调和红绿蓝感色权重两项，保持灰阶中性。该指数反映本轮模拟强度的相对变化，无法衡量胶片还原度。</p>
+<p><strong>检查范围</strong>　52 款的综合强度增加 1.58% 到 4.22%。另外限制主要特征、分区偏色、对比度、颗粒尺度、颗粒波动、可见点数量和红晕系数的变化幅度。10% 用于这些模型指标，单个像素或每种拍摄环境没有相同保证。推拉、滤镜、自动白平衡、曝光或扫描差异会影响最终观感。</p>
+<p><strong>颜色</strong>　每款用 4,096 个三维表节点、4,097 级灰阶和 7,990 个合成色样复核，包含 5 组偏色下的 50 个肤色块。色差以 sRGB 和 D65 计算。中灰红蓝差为红减蓝，中灰绿差为绿减去红蓝均值，单位均为 8 位码值。设计光源说明胶片类型，操作时不会替你改相机的白平衡。</p>
+<p><strong>阶调</strong>　中间调对比度取 25% 至 75% 输入范围的平均斜率。亮部检查还用了 16,385 级灰阶。表中近白差取中性输入接近白点的最后 32 级中最大通道差，触边率指任一通道碰到黑白端点的色样比例。</p>
+<p><strong>颗粒</strong>　固定随机种子，每组在 98,304 个位置计算亮度偏差，用原标准差一半向下取整作为共同阈值，统计绝对偏差超过阈值的位置。该计数是可见纹理的代理指标，不能换算为物理银盐颗数。尺度是模拟参数，标准差采用处理前的线性数值。上方灰片将偏差除以 10 加到灰度 128 后显示。</p>
+<div class="bar"><a href="胶片校准明细.csv">胶片校准明细 ↗</a><a href="颗粒校准明细.csv">2,088 组颗粒对照 ↗</a><a href="胶片与规格.csv">装卷规格与冲洗 ↗</a></div>
+</details>
+<footer><b>GFX100S　·　V3.1</b><span>独立模拟　/　电脑测试　/　真机成片待验证</span></footer>
+</main>
+<script>
+'use strict'
+const lib=__DATA__
+const $=id=>document.getElementById(id),select=$('stock'),group=$('group'),narrow=matchMedia('(max-width:660px)'),tiny=matchMedia('(max-width:380px)')
+const num=(n,d=2)=>n.toFixed(d),sign=(n,d=2)=>(n>0?'+':'')+num(n,d),ratio=n=>sign((n-1)*100)+'%',pad=n=>String(n).padStart(2,'0')
+const put=(k,s)=>$(k).textContent=s
+let pick=5,chosen=null
+function element(tag,text,cls=''){
+ const a=document.createElement(tag);a.textContent=text;a.className=cls;return a
+}
+function row(parent,vals){
+ parent.replaceChildren()
+ for(const line of vals){
+  const tr=document.createElement('tr')
+  for(const value of line)tr.append(element('td',value))
+  parent.append(tr)
+ }
+}
+function inspect(){
+ const c=$('cast').selectedIndex,p=chosen,base=lib.reference[c][pick],a=p.patches[0][c][pick],b=p.patches[1][c][pick]
+ $('reading').replaceChildren(...[lib.names[pick],'输入 '+base,'原 '+a,'现 '+b,'ΔE '+num(p.delta[c][pick],3)].map(t=>element('span',t)))
+ for(const el of $('tiles').querySelectorAll('button'))el.setAttribute('aria-pressed',String(+el.dataset.id===pick))
+}
+function tiles(){
+ const c=$('cast').selectedIndex,box=$('tiles'),step=tiny.matches?5:narrow.matches?7:13
+ const names=lib.names,values=[names,lib.reference[c],chosen.patches[0][c],chosen.patches[1][c],chosen.delta[c]]
+ box.replaceChildren()
+ for(let f=0;f<names.length;f+=step){
+  for(let k=0;k<5;k++){
+   box.append(element('span',['','输入','原','现','ΔE'][k],'group'))
+   for(let offset=0;offset<step;offset++){
+    const i=f+offset
+    if(i>=names.length){box.append(element('span',''));continue}
+    if(k===0||k===4){box.append(element('span',k?num(values[k][i]):names[i],k?'number':''));continue}
+    const b=element('button','')
+    b.type='button';b.dataset.id=i;b.style.backgroundColor=values[k][i]
+    b.setAttribute('aria-label',[names[i],['','输入','调整前','调整后'][k],values[k][i]].join(' '))
+    b.title=b.getAttribute('aria-label');b.onclick=()=>{pick=i;inspect()}
+    box.append(b)
+   }
+  }
+ }
+ inspect()
+}
+function curve(p){
+ const svg=$('plot')
+ svg.replaceChildren()
+ function putShape(tag,attr,text=''){
+  const t=document.createElementNS(svg.namespaceURI,tag)
+  for(const [k,v] of Object.entries(attr))t.setAttribute(k,v)
+  t.textContent=text;svg.append(t)
+ }
+ for(const v of [-1,-.5,0,.5,1]){
+  const y=81-v*68
+  putShape('line',{x1:47,x2:427,y1:y,y2:y,stroke:v?'#d6ddd5':'#647f71'})
+  putShape('text',{x:40,y:y+5,fill:'#50665b','font-size':14,'text-anchor':'end'},v>0?'+'+v:String(v))
+ }
+ for(const v of [0,25,50,75,100]){
+  const x=47+v*3.8
+  putShape('line',{x1:x,x2:x,y1:13,y2:149,stroke:'#d6ddd5','stroke-dasharray':'3 4'})
+  putShape('text',{x:x,y:170,fill:'#50665b','font-size':14,'text-anchor':'middle'},v+'%')
+ }
+ const path=p.curves[1].map((v,i)=>[47+i*380/128,(81-68*(v-p.curves[0][i])).toFixed(3)].join(',')).join(' ')
+ putShape('polyline',{points:path,fill:'none',stroke:'#a74c2d','stroke-width':2.75,'stroke-linejoin':'round','stroke-linecap':'round'})
+}
+function render(){
+ const p=chosen=lib.stocks[+select.value-1],d=p.data,t=$('identity')
+ t.style.backgroundColor=p.paper;t.style.borderColor=p.accent;t.style.color=p.ink
+ put('meta',pad(p.id)+'　/　'+p.tag+'　/　'+p.kind+(p.real?'　/　'+(p.id<33?'颜色对照 V3.0':'颜色对照 V3.1 初稿'):''))
+ put('name',p.name);put('aim',p.text)
+ const meters=[['综合强度',ratio(d.strength)],['中间调反差',ratio(d.contrast_ratio)],['颗粒尺度',p.real?ratio(d.radius):'—'],['可见点数',p.real?ratio(p.count[1]/p.count[0]):'—']]
+ $('scores').replaceChildren(...meters.map(([label,val])=>{const div=element('div','');div.append(element('span',label),element('strong',val));return div}))
+ tiles();curve(p)
+ const toneRows=[['中间调斜率',num(d.contrast_before,4),num(d.contrast_after,4)],
+ ['中灰红蓝差',sign(d.wb_rb_before,3),sign(d.wb_rb_after,3)],['中灰绿差',sign(d.wb_g_before,3),sign(d.wb_g_after,3)]]
+ for(const [i,title] of [[32,'25% 亮度'],[96,'75% 亮度'],[124,'近白亮度']])toneRows.push([title,...p.curves.map(q=>num(q[i]))])
+ row($('tone'),toneRows)
+ put('other',(p.mono?'黑白片的感色权重决定彩色物体的明暗，灰阶保持中性。':p.kelvin?'设计光源约 '+p.kelvin+' K。色调由胶片模型调整，相机白平衡保持原设置。':'保留原有模拟的灰阶与色调。')+(p.real?'高光末段斜率约为未加过渡时的 '+num(p.shoulder*100,1)+'%。':''))
+ $('grainArea').hidden=$('textures').hidden=!p.real
+ if(p.real){
+  $('leftGrain').src=p.texture[0];$('rightGrain').src=p.texture[1]
+  row($('emulsion'),[['尺度参数',...p.radius.map(x=>num(x)+' μm')],['亮度标准差',...p.sd.map(x=>num(x))],
+   ['可见采样点',...p.count.map(x=>x.toLocaleString('en-US'))],['可见比例',...p.count.map(x=>num(x/98304*100)+'%')]])
+  put('grainNote','共同阈值为 '+p.threshold+'，每组 98,304 个位置。'+(p.chroma?'彩色颗粒系数 '+p.chroma+'%。':'颗粒保持中性。')+(p.halo?' 此片有红色光晕，系数从 '+p.halo[0]+' 调至 '+p.halo[1]+'。':''))
+ }else{
+  put('grainNote','此项为原有数字风格，不应用本轮精细颗粒模型，也不计入 52 款胶片。')
+ }
+ put('hdr','标准 HDR 上限　+'+num(p.ev)+' EV')
+ row($('checks'),[
+  ['阶调特征',ratio(d.paper),'灰阶曲线'],[p.mono?'感色特征':'色彩特征',ratio(d.dye),p.mono?'感色权重':'三维表'],
+  ['灰轴偏色',p.mono?'保持中性':ratio(d.balance),'4,097 级'],
+  ['亮度最大变化',num(d.max_tone_code,3),'8 位码值'],
+  ['肤色最大 ΔE',num(d.skin_max,3),'50 块'],
+  ['95% 色样 ΔE 上限',num(d.delta76_p95,3),'7,990 块'],
+  ['色样最大 ΔE',num(d.delta76_max,3),'7,990 块'],
+  ['触边率变化',sign(d.clip_delta,4),'百分点'],
+  ['近白最大通道差',num(d.white_spread,3),'8 位码值']
+ ])
+ put('extra',p.real?'实拍建议　'+p.hint.replace(/[。！？]+$/,'')+'。精细颗粒和模拟红晕请用单张、纯 JPG 检验。':'沿用原有输出。对照项目用于确认数字风格不受这次校准影响。')
+}
+function refresh(id){
+ const filters={real:p=>p.real,bw:p=>p.real&&p.mono,color:p=>p.real&&!p.mono,legacy:p=>p.real&&p.id<33,added:p=>p.id>=33,digital:p=>!p.real}
+ const visible=lib.stocks.filter(filters[group.value])
+ select.replaceChildren(...visible.map(p=>new Option(pad(p.id)+'　'+p.name,p.id)))
+ if(visible.some(p=>p.id===id))select.value=id
+ render()
+}
+$('prev').onclick=()=>{select.selectedIndex=(select.selectedIndex+select.length-1)%select.length;render()}
+$('next').onclick=()=>{select.selectedIndex=(select.selectedIndex+1)%select.length;render()}
+group.onchange=()=>refresh(+select.value);select.onchange=render;$('cast').onchange=tiles
+for(const q of [tiny,narrow])q.addEventListener('change',tiles)
+const initial=Number(location.hash.slice(1))
+if(lib.stocks[initial-1]&&!lib.stocks[initial-1].real)group.value='digital'
+refresh(initial)
+</script>
+</body>
+</html>

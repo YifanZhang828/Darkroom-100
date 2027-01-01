@@ -1,0 +1,639 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; img-src data:; base-uri 'none'; form-action 'none'; object-src 'none'">
+<link rel="icon" href="data:,">
+<title>裁内测光验收 · GFX100S V3.22</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#172824;--soft:#54645f;--border:#dbe2dc;--white:#fff;--green:#165b4c;--dark:#0f473b;--tint:#eaf4ef;--warm:#af5529;--cream:#f4f5f1;--sans:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;--mono:ui-monospace,"SFMono-Regular",Consolas,monospace}
+body{margin:0;background:var(--cream);color:var(--ink);font:15px/1.6 var(--sans);font-variant-numeric:tabular-nums}
+main{max-width:1140px;margin:auto;padding:22px 32px 24px}
+h1,h2,p,figure,dl,dd{margin:0}
+button,input,select{font:inherit;color:inherit;letter-spacing:inherit;min-width:0}
+button,select,.file,summary{cursor:pointer;touch-action:manipulation}
+button,select,input,.file{border:1px solid #cbd6cf;background:white;border-radius:9px;min-height:42px;padding:8px 13px}
+button,.file{font-weight:600;line-height:1.35}
+button:hover,.file:hover,select:hover{border-color:var(--green);background:#f3f9f6}
+:focus-visible,.file:focus-within{outline:3px solid #ba813e;outline-offset:3px}
+button:disabled{color:#89918c;cursor:default;border-color:var(--border);background:#f7f8f6}
+select{width:100%;padding-right:4px;font-size:15px;font-weight:650}
+small,.muted,dt{font-size:13px;color:var(--soft)}
+strong{font-weight:690}
+svg{display:block;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.7;flex:none}
+.inline,.brand,.tools,.row,.primary,.file{display:flex;align-items:center;gap:8px}
+.row{justify-content:space-between}
+header{padding-bottom:15px;border-bottom:1px solid #cfd8d1}
+.brand{gap:10px;font-size:17px;font-weight:760;letter-spacing:.045em}
+.brand span{font:13px var(--mono);color:#5c6d66;border-left:1px solid #bdc9c1;padding-left:10px}
+.brand svg,.private{color:var(--green)}
+.private{font-size:13px;font-weight:600}
+.intro{margin:23px 0 20px;align-items:flex-end}
+h1{font-size:clamp(29px,4vw,36px);line-height:1.22;letter-spacing:-.025em}
+.intro p{font-size:15px;margin-top:8px;color:#4d5c55}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.04fr);gap:18px;align-items:start}
+.panel,details{background:var(--white);border:1px solid var(--border);border-radius:17px}
+.panel{padding:21px;min-width:0}
+h2{font-size:18px;letter-spacing:-.015em;line-height:1.4;display:flex;gap:9px;align-items:center}
+h2 span{font:600 12px var(--mono);color:#297561;letter-spacing:.025em}
+.textbtn{min-height:32px;padding:3px 2px;border:0;color:var(--green);font-size:14px;font-weight:650}
+.textbtn:hover{text-decoration:underline;background:transparent}
+.options,.inputs{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:15px}
+.options label,.field label{display:flex;flex-direction:column;gap:5px;font-size:13px;color:var(--soft);font-weight:600}
+.options select,.field input{color:var(--ink)}
+#geometry{font:13px/1.5 var(--mono);color:#52655e}
+#sizes{font-size:13px;color:var(--green)}
+.spec{margin:10px 0 12px;gap:4px;flex-wrap:wrap}
+#projector{forced-color-adjust:none;color-scheme:only light;-webkit-tap-highlight-color:transparent;position:relative;display:grid;place-items:center;background:#161616;width:100%;aspect-ratio:4/3;overflow:hidden;border-radius:7px;outline:none}
+#chart{position:relative;width:100%;height:100%;display:grid;place-items:center;isolation:isolate;background:#808080;overflow:hidden}
+#patch{width:var(--area);height:var(--area);background:#808080}
+#chart[data-view="1"]{background:#303030}
+#chart[data-view="2"]{background:#d0d0d0}
+#chart[data-view="3"] #patch{background:#303030}
+#chart[data-view="4"] #patch{background:#d0d0d0}
+#chart[data-view="0"]{background:#676767;box-shadow:inset 0 0 0 3px white}
+#chart[data-view="0"] #patch{background:transparent;box-shadow:inset 0 0 0 2px #fff}
+#chart[data-view="0"]:before,#chart[data-view="0"]:after{position:absolute;content:"";background:white;inset:auto}
+#chart[data-view="0"]:before{width:8%;height:2px}
+#chart[data-view="0"]:after{width:2px;height:10.66667%}
+body.projecting{overflow:hidden;overscroll-behavior:none}
+body.projecting #projector{position:fixed;inset:0;z-index:99;aspect-ratio:auto;width:100vw;height:100vh;height:100dvh;border-radius:0;cursor:none;touch-action:manipulation;user-select:none;-webkit-user-select:none;overflow:hidden}
+body.projecting #chart{width:min(100vw,133.333333vh);width:min(100vw,133.333333dvh);height:auto;aspect-ratio:4/3}
+.controls{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin:12px 0}
+.controls button{font-size:14px;font-weight:580;padding:9px 2px;display:flex;align-items:center;justify-content:center;gap:6px}
+.controls button[aria-pressed=true]{background:var(--tint);color:var(--green);border-color:#4d8c7b;font-weight:730}
+.tile{display:grid;place-items:center;background:#303030;border-radius:2px;width:19px;aspect-ratio:4/3;box-shadow:0 0 0 1px #0001}
+.tile:after{display:block;content:"";background:#808080;width:55%;height:55%}
+.tile[data-t="2"]{background:#d0d0d0}
+.tile[data-t="3"],.tile[data-t="4"]{background:#808080}
+.tile[data-t="3"]:after{background:#303030}
+.tile[data-t="4"]:after{background:#d0d0d0}
+.primary{justify-content:center;min-height:46px;background:var(--green);color:#fff;border:0}
+.primary:hover{background:var(--dark)}
+#show{flex:1}
+#calibrate{min-height:46px;display:flex;gap:7px;align-items:center}
+.hint{font-size:13px;line-height:1.62;color:var(--soft);margin-top:11px}
+#modeHint{border-top:1px solid var(--border);margin-top:13px;padding-top:12px;color:#364e45;font-size:14px}
+#recordHeader{margin-bottom:13px}
+#count,#shootNow{color:var(--green);font-weight:700;font-size:13px}#shootNow{background:var(--tint);padding:3px 10px;border-radius:20px}
+#rail{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;margin:9px 0 15px}
+#rail button{padding:8px 0 9px;min-height:70px;font-size:13px;font-weight:580;display:flex;flex-direction:column;align-items:center;gap:4px;border:1px solid transparent;background:#f3f5f2;color:#485c52}
+#rail button[aria-pressed=true]{background:#e6f1eb;border-color:#659784;color:#0d503f}
+#rail button:hover{border-color:#73a796}
+#rail b{font:600 11px var(--mono);display:block;color:#576962}
+#rail i{font:600 12px var(--mono);color:#647c72;font-style:normal}
+#rail button[data-done=true] i{color:#0b6752}
+#runText{border-left:3px solid #81a99b;padding-left:11px;min-height:47px;line-height:1.55}
+#runTitle{font-size:16px}
+#runNote{font-size:13px;color:var(--soft)}
+.field{min-width:0}
+.field input{width:100%;font:600 21px/1.3 var(--mono);padding:10px 12px;border-radius:8px;min-height:48px}
+input::placeholder{font-weight:400;color:#89938e;font-size:17px}
+input[aria-invalid=true]{border-color:#b64322;background:#fff9f4}
+.fileName{font-size:12px;color:#4d655a;overflow-wrap:anywhere;display:block;line-height:1.45}
+.fileName:not(:empty){margin-top:6px}
+#shutterHint{margin-top:6px;font-size:12px;color:#66716b}
+#drop{margin-top:10px;min-height:47px;border-radius:9px;padding:8px;border:1px dashed #a3baaf;color:var(--green);background:#f9fbf9;display:flex;justify-content:center;text-align:center;position:relative;font-size:14px}
+#drop.active,#drop:hover{background:var(--tint);border-color:var(--green)}
+#jpg{position:absolute;opacity:0;width:1px;height:1px;inset:0;padding:0;min-height:1px}
+#alert{font-size:13px;overflow-wrap:anywhere}
+#alert:not(:empty){margin-top:8px}
+.issue{color:#a34921}
+.diff{margin-top:13px;padding:13px 15px;border-radius:12px;background:#eff4f0;display:flex;justify-content:space-between;align-items:center;gap:6px}
+.diff p{font-size:12px;color:var(--soft)}
+.diff b{font-size:14px}
+output{font:600 clamp(20px,3.1vw,26px) var(--mono);color:var(--green);white-space:nowrap}
+.actions{display:flex;justify-content:space-between;align-items:center;gap:5px;margin-top:8px}
+.actions .textbtn{font-size:13px}
+#next{font-size:14px;min-height:38px;padding:7px 14px}
+#outcome{margin-top:15px;border-top:1px solid var(--border);padding-top:15px}
+.confirm{display:flex;align-items:flex-start;gap:8px;font-size:13px;color:#354d43;cursor:pointer;margin:0 0 11px}
+.confirm input{min-height:0;flex:none;width:16px;height:16px;margin:3px 0;accent-color:var(--green)}
+#verdict{font-size:16px}
+#interpret{font-size:13px;margin-top:5px;color:var(--soft)}
+#verdict[data-kind=warning]{color:var(--warm)}
+#verdict[data-kind=observation]{color:var(--green)}
+#fullOnly{padding:20px 0;line-height:1.8}
+#fullOnly p{margin-top:8px}
+details{margin-top:15px;overflow:hidden}
+summary{font-weight:690;font-size:15px;list-style:none;padding:16px 21px;display:flex;gap:10px;align-items:center}
+summary::-webkit-details-marker{display:none}
+summary:after{margin-left:auto;content:"＋";font-size:17px;line-height:1;color:#507367}
+details[open] summary:after{content:"−"}
+.details{padding:0 21px 18px;font-size:14px;color:#40554d;line-height:1.75}
+.details strong{color:#18382f}
+.details p+p{margin-top:9px}
+.guide{display:grid;grid-template-columns:1fr 1fr;gap:13px 26px}
+.guide p+p{margin:0}
+.guide strong{display:block;margin-bottom:3px}
+.footer{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:21px 1px;color:var(--soft);font-size:13px}
+.footer button{font-size:13px;white-space:nowrap}
+#guideToggle{font-weight:650;font-size:14px;white-space:nowrap;min-height:40px}
+[hidden]{display:none!important}
+@media(max-width:855px){
+main{max-width:620px;padding:17px 16px 20px}.layout{grid-template-columns:1fr;gap:14px}
+.panel{padding:17px}.intro{margin-top:18px;align-items:start;flex-wrap:wrap;gap:12px;margin-bottom:15px}
+.intro p{font-size:14px}.guide{grid-template-columns:1fr}.footer{flex-wrap:wrap}.intro div{max-width:100%}
+}
+@media(max-width:480px){
+main{padding-inline:12px}.panel{padding:15px;border-radius:14px}
+header{padding-bottom:12px}.brand{font-size:15px;gap:7px}.private{font-size:12px;gap:4px}.brand span{font-size:12px;padding-left:7px}
+.options{gap:8px}.options select{padding-left:7px;font-size:15px}
+#rail{gap:3px}#rail button{font-size:12px;gap:5px}#rail i{font-size:11px}#geometry,#sizes{font-size:12px}
+.controls button{font-size:13px;gap:4px}.tile{width:16px}
+#calibrate{padding:8px 10px}#show{font-size:14px}.hint{font-size:12px}
+#next{padding:6px 10px}.actions .textbtn{font-size:13px}.actions{gap:4px}
+summary,.details{padding-inline:16px}.field input{font-size:19px}
+.intro{display:grid;grid-template-columns:1fr auto;gap:6px 4px;align-items:center}.intro div{display:contents}.intro h1{font-size:28px}.intro p{grid-area:2 / 1 / auto / -1;margin:0}
+#guideToggle{grid-area:1/2;font-size:12px;min-height:32px;padding:5px 8px}#shootNow{font-size:12px}
+}
+</style>
+</head>
+<body>
+<main>
+<header class="row">
+<div class="brand"><svg width="25" height="25" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H4a1 1 0 0 0-1 1v4m13-5h4a1 1 0 0 1 1 1v4M3 16v4a1 1 0 0 0 1 1h4m12 0h4a1 1 0 0 0 1-1v-4"/><circle cx="12" cy="12" r="5.6"/><circle cx="12" cy="12" r="1.7" fill="currentColor"/></svg>GFX100S<span>V3.22</span></div>
+<div class="inline private"><svg width="16" height="16" viewBox="0 0 20 20" aria-hidden="true"><rect x="4" y="8" width="12" height="10" rx="2"/><path d="M6 8V6a4 4 0 0 1 8 0v2m-4 4v2"/></svg>仅在本机处理</div>
+</header>
+<div class="intro row">
+<div><h1>裁内测光验收</h1><p>只改框外亮度，观察相机选出的快门是否变化。</p></div>
+<button id="guideToggle" type="button">拍摄前先看设置 ↓</button>
+</div>
+<div class="layout">
+<section class="panel" aria-labelledby="displayTitle">
+<div class="row"><h2 id="displayTitle"><span>01</span>选择测试画面</h2><strong id="shootNow"></strong></div>
+<div class="options">
+<label for="meter">测光方式<select id="meter"><option value="1">平均测光</option><option value="2">中央重点</option><option value="5">多重测光</option><option value="3">点测光</option></select></label>
+<label for="zoom">待测裁切模板<select id="zoom"></select></label>
+</div>
+<div class="row spec"><span id="geometry"></span><span id="sizes"></span></div>
+<figure id="projector" tabindex="-1" role="img" aria-label="测光测试图">
+<div id="chart" data-view="1"><div id="patch"></div></div>
+</figure>
+<div class="controls" id="views" aria-label="测试图选择">
+<button data-v="1"><span class="tile" data-t="1"></span>外暗</button>
+<button data-v="2"><span class="tile" data-t="2"></span>外亮</button>
+<button data-v="3"><span class="tile" data-t="3"></span>内暗</button>
+<button data-v="4"><span class="tile" data-t="4"></span>内亮</button>
+</div>
+<div class="tools">
+<button id="calibrate"><svg width="17" height="17" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="6"/><path d="M10 1v6m0 6v6M1 10h6m6 0h6"/></svg>对准画框</button>
+<button id="show" class="primary"><svg width="17" height="17" viewBox="0 0 20 20" aria-hidden="true"><path d="M7 2H2v5M13 2h5v5M2 13v5h5m6 0h5v-5"/></svg><span id="showLabel">全屏显示外暗</span></button>
+</div>
+<p class="hint">全屏时空格切换明暗，← → 翻页，0 对准，1–4 选图，Esc 退出。触屏点两侧翻页，点中间退出。等画面稳定、提示消失再拍。</p>
+</section>
+<section class="panel" id="recordPanel" aria-labelledby="recordTitle">
+<div id="recordHeader" class="row"><h2 id="recordTitle"><span>02</span>对照拍摄</h2><span id="count"></span></div>
+<div id="fullOnly" hidden>
+<strong>1× 覆盖整张画面，没有框外区域。</strong>
+<p>可以在这里对准全幅外边。开始对照时，将本页模板选到要检查的倍率，例如 2×。前后两次全幅对照只把相机切到 1×，屏幕模板保持不动。</p>
+<button class="textbtn" id="useTwo">选用 2× 模板 →</button>
+</div>
+<div id="measure">
+<p class="muted">A 档固定光圈、ISO 和补偿，快门自动。只调机身倍率，整组保持同一张模板。</p>
+<nav id="rail" aria-label="五组拍摄记录"></nav>
+<div id="runText"><strong id="runTitle"></strong><p id="runNote"></p></div>
+<div class="inputs">
+<div class="field"><label id="labA" for="timeA"></label><input type="text" id="timeA" inputmode="text" placeholder="1/60" maxlength="24" autocomplete="off" spellcheck="false" aria-describedby="shutterHint"><small class="fileName" id="nameA"></small></div>
+<div class="field"><label id="labB" for="timeB"></label><input type="text" id="timeB" inputmode="text" placeholder="1/250" maxlength="24" autocomplete="off" spellcheck="false" aria-describedby="shutterHint"><small class="fileName" id="nameB"></small></div>
+</div>
+<p id="shutterHint">按拍摄顺序填秒数或分数，例如 0.008 或 1/125。</p>
+<label class="file" id="drop">
+<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="15" rx="2"/><circle cx="9" cy="10" r="1.5"/><path d="m4 18 5-4 3 2 4-5 5 6"/></svg>
+<span>或拖入两张 JPG，点此选择</span>
+<input type="file" id="jpg" multiple accept="image/jpeg,.jpg,.jpeg" aria-label="按拍摄顺序选择两张 JPG">
+</label>
+<div id="alert" role="status"></div>
+<div class="diff"><div><b>曝光时间差</b><p>负值表示亮图的快门更快</p></div><output id="delta" for="timeA timeB">— EV</output></div>
+<div class="actions"><button class="textbtn" id="swap">交换两张</button><button class="textbtn" id="clearPair">清空本对</button><button id="next">下一对 →</button></div>
+<div id="outcome">
+<label class="confirm" hidden id="confirmRow"><input type="checkbox" id="confirm"><span>已核对顺序与实际裁切倍率，10 张各自曝光，固定光圈、ISO、补偿和焦距，未锁曝光，快门未到极限。</span></label>
+<div aria-live="polite"><strong id="verdict"></strong><p id="interpret"></p></div>
+</div>
+</div>
+<p id="modeHint"></p>
+</section>
+</div>
+<details id="setup"><summary>机身与屏幕怎么设置</summary>
+<div class="details guide">
+<p><strong>先固定几何位置</strong>用三脚架正对屏幕。选普通数码裁切、4:3 单张 JPG，机身调 1×。打开“对准画框”，让最外白线贴合取景四边，避开屏幕黑边。对准后固定焦距与手动对焦，勿再移动。仅拍没有白线的测试图。</p>
+<p><strong>只让快门变化</strong>光圈优先 A 档，选固定光圈、固定 ISO 和 0 EV 补偿。关闭自动 ISO、闪光、AE 锁与曝光包围，每张松开半按后重新测光。用固定白平衡与 DR100，关闭 DR 优先和附加 HDR 处理。M 档或固定快门无法用本页判读。</p>
+<p><strong>保持同一裁切模板</strong>关闭整卷、虚拟定焦、35mm 模式、宽幅、额外画框和特殊输出。L 最大 2.50×，M 最大 3.00×，S 最大 4.00×。全组保持同一尺寸，确认机身实际显示的倍率及成片边界。JPEG 的输出尺寸不能证明实裁范围。</p>
+<p><strong>排除干扰</strong>关闭人脸与眼部侦测，先关闭点测与对焦区域联动，保持中心对焦框。固定屏幕亮度，关闭自动亮度、夜间模式、HDR 和局部调光。防止反光、眩光和频闪，确认快门没有触及上下限。屏太小时建议改用大屏。浏览器若不支持全屏，请将工具栏与黑边排除在取景范围外。</p>
+</div></details>
+<details><summary>如何区分四种测光</summary>
+<div class="details guide">
+<p><strong>平均测光 · AVERAGE</strong>适合先测。比较 1× 与裁切倍率在同一对外圈变化下的快门反应。靠近 1× 时外圈较窄，差异可能不足。</p>
+<p><strong>中央重点 · CENTER WEIGHTED</strong>中心本来就占较大权重。即使外圈变化很强，1× 的快门也可能只变化一点。</p>
+<p><strong>多重测光 · MULTI</strong>受明暗分布、色彩、构图影响。多重与点测在打开联动时都可能跟随对焦区域。先关闭联动，再单独开启联动复核。</p>
+<p><strong>点测光 · SPOT</strong>原厂说明以约 2% 的画面为基准。若中心未变，1× 也可能不响应。此时无法排除原来就只测中心。另测离轴小目标、焦框靠边和超出裁框，不能从本图推出点测面积。</p>
+</div></details>
+<details><summary>怎么看快门差与误差</summary>
+<div class="details">
+<p>全幅有效源为 11648 × 8736。画框跟随 15 档实际源宽，屏幕按 4:3 缩放。外圈测试时中间保持灰色，灰块在框外每边多留全幅边长的 1.5%。内圈测试时框外保持灰色，变化区在框内每边缩进同样距离。屏幕灰阶为 48、128、208，未标定其发光亮度。</p>
+<p>每对均计算 <strong>ΔEV = log₂（亮图曝光秒数 ÷ 暗图曝光秒数）</strong>。例如从 1/60 秒变为 1/240 秒，结果为 −2 EV。反向拍摄也按同一明暗顺序计算。这里只比较实际快门，不从取景亮度或屏幕灰度值推算相机应有的响应。</p>
+<p>下列数值只作排查提示。两个 1× 对照和内圈测试在变亮后各需缩短至少 0.60 EV。前后对照及裁切复测在相同明暗下的快门差、成对 ΔEV 差都不宜超过 0.40 EV。两次裁切外圈差值均在 ±0.40 EV 内时，才提示外圈影响较小。建议再测相邻裁切倍率，观察切换和恢复是否一致。</p>
+<p>读取 JPG 时只在本机解析文件头的拍摄参数。无法确认自动 ISO 开关、AE 锁、实际倍率、联动或对焦状态。检查照片顺序及原始设置。任何提示都不能证明机身已实现裁内测光，也不能替代完整真机回归。</p>
+</div></details>
+<div class="footer"><span>这里只记录快门变化，不能证明机内测光范围。按倍率和测光方式分开记录，刷新后清空。</span><button id="save" disabled>导出记录 CSV</button></div>
+</main>
+<script>
+"use strict";
+const STEPS=[[100,11648],[110,10592],[120,9712],[125,9312],[130,8960],[140,8320],[150,7760],[160,7296],[180,6464],[200,5824],[206,5664],[225,5184],[250,4656],[300,3888],[400,2912]];
+const FULL=11648, GAP=.015, TOL=.40, RESPONSE=.60;
+const names=["对准画框","外暗","外亮","内暗","内亮"];
+const modes={1:"平均测光",2:"中央重点",3:"点测光",5:"多重测光"};
+const tips={
+ 1:"平均测光适合先测。1× 对照也看不出外圈变化时，请检查画框位置与明暗反差。",
+ 2:"中央重点本来就偏重画面中心。先确认 1× 对照能测到外圈变化。",
+ 3:"点测约占画面 2%。若 1× 也只测到中心，外圈无反应无法区分测光范围。先关闭焦框联动。",
+ 5:"多重测光会考虑构图。关闭人脸和眼部侦测、对焦区域联动，单独记录这一模式。"
+};
+const groups=[
+ {title:"全幅",base:true,a:1,b:2,note:"先拍外暗，再拍外亮。中间灰块保持不变。"},
+ {title:"裁切",a:1,b:2,note:"只改变相机的数码裁切倍率，再拍同一对画面。"},
+ {title:"复测",a:2,b:1,note:"倍率不变，倒序拍摄。先亮后暗，检查读数能否重现。"},
+ {title:"内圈",a:3,b:4,note:"保持外侧灰色不变，只让框内由暗变亮。"},
+ {title:"恢复",base:true,a:2,b:1,note:"机身回到 1×，模板不变。先拍外亮，再拍外暗。"}
+];
+const $=id=>document.getElementById(id);
+const records=new Map();
+const zoomText=i=>(i===0?"1":(STEPS[i][0]/100).toFixed(2))+"×";
+const empty=()=>({v:["",""],photo:[null,null]});
+let index=9, meter=1, scene=1, request=0, presenting=false, previous=1, opener;
+function current(){
+ const key=meter+"/"+index;
+ if(!records.has(key))records.set(key,{index,meter,n:0,checked:false,pairs:groups.map(empty)});
+ return records.get(key);
+}
+function times(pair){
+ const v=pair.v.map(seconds);
+ return v.every(x=>x!==null)?v:null;
+}
+function seconds(text){
+ text=String(text).trim().replace(/(?:秒|s)$/i,"").trim().replace(/／/g,"/").replace(/\s*\/\s*/g,"/");
+ if(!/^(?:\d+(?:\.\d+)?|\.\d+)(?:\/(?:\d+(?:\.\d+)?|\.\d+))?$/.test(text))return null;
+ const [a,b="1"]=text.split("/"), t=Number(a)/Number(b);
+ return Number.isFinite(t)&&t>=1/64000&&t<=60?t:null;
+}
+function normalized(pair,n){
+ const t=times(pair);
+ return t && groups[n].a%2===0?t.reverse():t;
+}
+function difference(pair,n){
+ const v=normalized(pair,n);
+ return v?Math.log2(v[1]/v[0]):null;
+}
+function ev(value,suffix=true){
+ if(value===null)return "—"+(suffix?" EV":"");
+ return (Math.abs(value)<.005?"":value<0?"−":"+")+Math.abs(value).toFixed(2)+(suffix?" EV":"");
+}
+function drift(pairs,i,j){
+ const a=normalized(pairs[i],i), b=normalized(pairs[j],j);
+ return Math.max(...a.map((t,k)=>Math.abs(Math.log2(t/b[k]))),Math.abs(difference(pairs[i],i)-difference(pairs[j],j)));
+}
+function assess(state){
+ const vals=state.pairs.map(difference), count=vals.filter(x=>x!==null).length;
+ const issue=compareMeta(state);
+ if(issue)return ["先核对拍摄条件",issue,"warning"];
+ if(count!==5)return [count?"还需 "+(5-count)+" 对照片":"先拍 1× 对照","对照前后、裁切复测和内圈响应齐全后，再看外圈是否影响快门。",""];
+ if(!state.checked)return ["请先核对拍摄条件","EXIF 不能确认实际倍率、曝光锁和自动 ISO 开关。核对后勾选上方选项。",""];
+ const native=drift(state.pairs,0,4), two=drift(state.pairs,1,2);
+ const [start,a,b,inside,end]=vals;
+ if(Math.max(native,two)>TOL)return ["复测读数不稳定","全幅前后最大差 "+native.toFixed(2)+" EV，裁切复测最大差 "+two.toFixed(2)+" EV。检查曝光锁、屏幕频闪、光线变化和拍摄顺序。","warning"];
+ if(inside>-RESPONSE)return ["内圈响应不足","内圈由暗到亮得到 "+ev(inside)+"。先检查曝光锁、快门极限、拍摄顺序和中心位置。","warning"];
+ if(Math.max(start,end)>-RESPONSE)return ["1× 对照缺乏区分力","两次全幅对照分别为 "+ev(start)+"、"+ev(end)+"。"+(state.meter===3?"点测可能本来就只看中心。":"可改用外圈更宽的模板复查。")+"不能据此判断测光范围。","warning"];
+ const pair="两次外圈差分别为 "+ev(a)+"、"+ev(b)+"。";
+ if(Math.max(Math.abs(a),Math.abs(b))<=TOL)return ["本组外圈影响较小",pair+"建议再测相邻倍率。本结果只描述快门，不能证明测光区域已重映射。","observation"];
+ if(Math.max(a,b)<=-RESPONSE)return ["外圈变亮时快门缩短",pair+"外圈仍可能影响测光。先排除屏幕调光、边界错位、环境反射和镜头眩光。","warning"];
+ return ["外圈响应尚不明确",pair+"核对拍摄顺序与模板位置，换相邻倍率再测。","warning"];
+}
+
+function selectScene(v){
+ if(index===0 && (v===1||v===2))v=0;
+ scene=v;
+ const ratio=STEPS[index][1]/FULL;
+ const area=v===0?ratio:v<=2?Math.min(1,ratio+2*GAP):ratio-2*GAP;
+ $("chart").dataset.view=v;
+ $("chart").style.setProperty("--area",100*area+"%");
+ $("projector").setAttribute("aria-label",names[v]+"，无文字 4:3 测光图");
+ for(const btn of $("views").children){
+  btn.disabled=index===0&&Number(btn.dataset.v)<3;
+  btn.setAttribute("aria-pressed",String(Number(btn.dataset.v)===v));
+ }
+ $("showLabel").textContent=v?"全屏显示"+names[v]:"全屏对准";
+}
+function choose(n){
+ request++;
+ const state=current();
+ state.n=n;
+ $("alert").textContent="";
+ $("fullOnly").hidden=index!==0;
+ $("measure").hidden=index===0;
+ $("count").hidden=index===0;
+ const w=STEPS[index][1];
+ $("geometry").textContent=w+" × "+w*3/4+" px";
+ $("sizes").textContent=(index===14?"仅 S":index===13?"M / S":"L / M / S")+" · 4:3";
+ $("modeHint").textContent=tips[meter];
+ $("shootNow").textContent="机身 "+(index&&!groups[n].base?zoomText(index):"1×");
+ selectScene(index===0?0:groups[n].a);
+ if(index===0)return;
+ const g=groups[n];
+ $("runTitle").textContent="机身 "+(g.base?"1×":zoomText(index))+"　·　模板 "+zoomText(index);
+ $("runNote").textContent=g.note;
+ $("labA").textContent="先拍 · "+names[g.a];
+ $("labB").textContent="后拍 · "+names[g.b];
+ $("timeA").value=state.pairs[n].v[0];
+ $("timeB").value=state.pairs[n].v[1];
+ $("next").textContent=n===4?"返回首对":"下一对 →";
+ refresh();
+}
+function refresh(){
+ const state=current(), n=state.n, p=state.pairs[n], vals=state.pairs.map(difference);
+ const count=vals.filter(z=>z!==null).length;
+ for(let i=0;i<5;i++){
+  const item=$("rail").children[i];
+  item.setAttribute("aria-pressed",String(i===n));
+  item.dataset.done=String(vals[i]!==null);
+  item.lastChild.textContent=ev(vals[i],false);
+  item.setAttribute("aria-label","第 "+(i+1)+" 对 "+groups[i].title+"，"+ev(vals[i]));
+ }
+ $("count").textContent=count+" / 5 对";
+ $("delta").textContent=ev(vals[n]);
+ for(const [i,key] of ["A","B"].entries()){
+  const bad=!!p.v[i].trim()&&seconds(p.v[i])===null;
+  $("time"+key).setAttribute("aria-invalid",String(bad));
+  $("name"+key).textContent=bad?"请输入有效分数或秒数，范围 1/64000 到 60 秒":p.photo[i]?summary(p.photo[i]):"";
+ }
+ $("swap").disabled=$("clearPair").disabled=!p.v.some(x=>x);
+ $("confirmRow").hidden=count!==5||!!compareMeta(state);
+ $("confirm").checked=state.checked;
+ const [label,info,kind]=assess(state);
+ $("verdict").textContent=label;$("verdict").dataset.kind=kind;
+ $("interpret").textContent=info;
+ $("save").disabled=![...records.values()].some(s=>s.pairs.some(p=>times(p)));
+}
+function report(msg,bad=false){
+ $("alert").className=bad?"issue":"";
+ $("alert").textContent=msg;
+}
+for(let i=0;i<STEPS.length;i++){
+ $("zoom").add(new Option(zoomText(i)+(i?"":" 对准用"),String(i)));
+}
+$("zoom").value=String(index);
+for(const [i,g] of groups.entries()){
+ const btn=document.createElement("button"), digit=document.createElement("b"), value=document.createElement("i");
+ digit.textContent="0"+(i+1);btn.append(digit,document.createTextNode(g.title),value);
+ btn.onclick=()=>choose(i);$("rail").append(btn);
+}
+for(const btn of $("views").children)btn.onclick=()=>selectScene(Number(btn.dataset.v));
+$("zoom").onchange=()=>{index=Number($("zoom").value);choose(current().n);};
+$("meter").onchange=()=>{meter=Number($("meter").value);choose(current().n);};
+$("useTwo").onclick=()=>{$("zoom").value="9";$("zoom").onchange();};
+$("guideToggle").onclick=()=>{$("setup").open=true;$("setup").scrollIntoView({block:"start"});};
+for(const [i,id] of ["timeA","timeB"].entries()){
+ $(id).oninput=()=>{
+  request++;
+  const state=current(), p=state.pairs[state.n];
+  state.checked=false;
+  p.v[i]=$(id).value;
+  p.photo[i]=null;
+  report("");refresh();
+ };
+}
+$("next").onclick=()=>choose((current().n+1)%5);
+$("clearPair").onclick=()=>{
+ const st=current();st.pairs[st.n]=empty();st.checked=false;choose(st.n);
+};
+$("swap").onclick=()=>{
+ const st=current(), p=st.pairs[st.n];p.v.reverse();p.photo.reverse();st.checked=false;choose(st.n);
+};
+$("confirm").onchange=()=>{current().checked=$("confirm").checked;refresh();};
+
+function flip(dir){
+ const list=index?[1,2,3,4]:[3,4];
+ const i=list.indexOf(scene);
+ selectScene(list[i<0?(dir===1?0:list.length-1):(i+dir+list.length)%list.length]);
+}
+function closeProjection(){
+ if(!presenting)return;
+ presenting=false;document.body.classList.remove("projecting");
+ if(document.fullscreenElement===$("projector")&&document.exitFullscreen)document.exitFullscreen().catch(()=>{});
+ if(!scene)selectScene(previous);
+ if(opener)opener.focus({preventScroll:true});
+}
+function project(align){
+ if(presenting)return;
+ previous=scene;opener=document.activeElement;
+ if(align)selectScene(0);
+ presenting=true;
+ document.body.classList.add("projecting");
+ const frame=$("projector");
+ frame.focus({preventScroll:true});
+ if(frame.requestFullscreen){
+  try { frame.requestFullscreen({navigationUI:"hide"}).catch(()=>{}); } catch(e){}
+ }
+}
+$("calibrate").onclick=()=>project(true);
+$("show").onclick=()=>project(false);
+$("projector").onclick=e=>{
+ if(!presenting)return;
+ const k=e.clientX/window.innerWidth;
+ if(k<.35)flip(-1);else if(k>.65)flip(1);else closeProjection();
+};
+document.addEventListener("fullscreenchange",()=>{
+ if(!document.fullscreenElement)closeProjection();
+ if(!presenting&&document.fullscreenElement===$("projector"))document.exitFullscreen().catch(()=>{});
+});
+document.addEventListener("keydown",e=>{
+ if(e.metaKey||e.ctrlKey||e.altKey||e.repeat)return;
+ if(!presenting&&/^(INPUT|SELECT|BUTTON|SUMMARY)$/.test(e.target.tagName))return;
+ const key=e.key;
+ if(key==="ArrowRight"||key==="PageDown")flip(1);
+ else if(key==="ArrowLeft"||key==="PageUp")flip(-1);
+ else if(key===" "&&presenting)selectScene(!scene?(index?groups[current().n].a:3):scene%2?scene+1:scene-1);
+ else if(/^[0-4]$/.test(key))selectScene(Number(key));
+ else if(key==="Escape"&&presenting)closeProjection();
+ else if((key==="f"||key==="F")&&!presenting)project(false);
+ else if(key!=="Tab"||!presenting)return;
+ e.preventDefault();
+});
+
+// Read bounded TIFF fields from the primary JPEG header only. No thumbnail,
+// MakerNote, image decode, GPS, metadata writes or network requests.
+function need(pass,message="照片头不完整或 EXIF 格式异常。"){
+ if(!pass)throw new Error(message);
+}
+function exif(view){
+ const len=view.byteLength;
+ const room=(p,k)=>need(Number.isInteger(p)&&p>=0&&k>=0&&p<=len-k);
+ room(0,8);
+ const order=view.getUint16(0), little=order===0x4949;
+ need(little||order===0x4d4d);
+ const u16=p=>{room(p,2);return view.getUint16(p,little);};
+ const u32=p=>{room(p,4);return view.getUint32(p,little);};
+ need(u16(2)===42);
+ function dir(p,tags){
+  need(p>=8);const n=u16(p);
+  need(n>0&&n<=1024);room(p+2,12*n+4);
+  const obj=new Map();
+  for(let i=0;i<n;i++){
+   const q=p+2+12*i, tag=u16(q);
+   if(!tags.includes(tag))continue;
+   need(!obj.has(tag),"EXIF 有重复参数。");
+   const type=u16(q+2), count=u32(q+4), addr=q+8;
+   obj.set(tag,{type,count,addr});
+  }
+  return obj;
+ }
+ function integer(map,tag,types=[3,4]){
+  if(!map.has(tag))return null;
+  const {type,count,addr}=map.get(tag);
+  need(types.includes(type)&&count===1);
+  return type===3?u16(addr):u32(addr);
+ }
+ function rational(map,tag,signed=false){
+  if(!map.has(tag))return null;
+  const {type,count,addr}=map.get(tag);
+  need(count===1&&(type===5||signed&&type===10));
+  const p=u32(addr);need(p>=8);room(p,8);
+  const n=type===10?view.getInt32(p,little):u32(p);
+  const d=type===10?view.getInt32(p+4,little):u32(p+4);
+  need(d>0,"EXIF 分母无效。");return {n,d,x:n/d};
+ }
+ const root=dir(u32(4),[0x0110,0x0112,0x8769]);
+ const ptr=integer(root,0x8769,[4]);
+ need(ptr&&ptr!==u32(4),"缺少独立的 EXIF 拍摄参数。");
+ if(root.has(0x0110)){
+  const {type,count,addr}=root.get(0x0110);
+  need(type===2&&count>0&&count<=96);
+  const p=count<=4?addr:u32(addr);room(p,count);
+  let model="";
+  for(let i=0;i<count;i++){const c=view.getUint8(p+i);if(!c)break;model+=String.fromCharCode(c);}
+  need(/^(?:FUJIFILM)?GFX100S$/i.test(model.replace(/\s+/g,"")),"照片型号与初代 GFX100S 不符。");
+ }
+ const orientation=integer(root,0x0112);
+ need(orientation===null||orientation===1||orientation===3,"请使用横向 4:3 照片。");
+ const fields=dir(ptr,[0x829a,0x829d,0x8827,0x8833,0x8822,0x9204,0x9207,0x9209,0x920a,0xa402]);
+ const t=rational(fields,0x829a), f=rational(fields,0x829d);
+ need(t&&t.n>0&&t.x>=1/64000&&t.x<=60,"曝光时间缺失或超出范围。");
+ let iso=integer(fields,0x8827);
+ if(iso===null||iso===65535)iso=integer(fields,0x8833);
+ need(iso&&iso>0&&iso<=102400&&f&&f.x>0&&f.x<=128,"缺少有效的 ISO 或光圈，请手填并核对。");
+ const program=integer(fields,0x8822), mode=integer(fields,0xa402), flash=integer(fields,0x9209);
+ need(program===null||program===0||program===3,"EXIF 显示不是光圈优先 A 档。");
+ need(mode===null||mode===0,"EXIF 显示为手动曝光或包围。");
+ need(flash===null||(flash&1)===0,"检测到闪光灯闪光。");
+ const metering=integer(fields,0x9207), bias=rational(fields,0x9204,true), focal=rational(fields,0x920a);
+ const known=metering!==null&&metering!==0&&metering!==255;
+ need(!known||Object.prototype.hasOwnProperty.call(modes,metering),"测光模式不在四种照片模式内。");
+ let a=t.n,b=t.d;while(b){const m=a%b;a=b;b=m;}
+ return {v:t.d===a?String(t.n/a):String(t.n/a)+"/"+String(t.d/a), iso, f:f.x,
+         meter:known?metering:null,bias:bias?bias.x:null,focal:focal&&focal.x?focal.x:null,
+         partial:!known||!program||!bias||!focal||!focal.x||mode===null||flash===null||!root.has(0x0110)};
+}
+async function photo(file){
+ const buf=await file.slice(0,2*1024*1024).arrayBuffer();
+ const data=new Uint8Array(buf), length=data.length;
+ need(length>=4&&data[0]===255&&data[1]===216,"请选择相机直出的 JPG。");
+ const at=p=>(data[p]<<8)|data[p+1];
+ let i=2, info=null, wh=null, scan=false;
+ while(i<length){
+  need(data[i++]===255);
+  while(i<length&&data[i]===255)i++;
+  need(i<length);
+  const marker=data[i++];
+  if(marker===217)break;
+  need(marker!==0&&marker!==216&&i+2<=length);
+  const n=at(i), p=i+2;
+  need(n>=2&&i+n<=length,"前 2 MiB 内未读到完整照片头。");
+  if(marker===218){need(n>=6&&i+n<length);scan=true;break;}
+  if(marker===225&&n>=8&&[69,120,105,102,0,0].every((b,k)=>data[p+k]===b)){
+   need(!info,"检测到多个 EXIF 区段。");
+   info=exif(new DataView(buf,p+6,n-8));
+  }
+  if([192,193,194,195,197,198,199,201,202,203,205,206,207].includes(marker)){
+   need(n>=11&&!wh);
+   wh=[at(p+3),at(p+1)];
+   need(wh[0]>0&&wh[0]*3===wh[1]*4,"照片不是横向 4:3。");
+  }
+  i+=n;
+ }
+ need(info&&wh&&scan,"缺少有效 JPG 帧或 EXIF 拍摄参数。");
+ const size=({11648:"L",8256:"M",4000:"S"})[wh[0]];
+ need(size,"请使用原厂尺寸 L、M 或 S 的 4:3 直出 JPG。");
+ return {...info,name:file.name,size};
+}
+function summary(m){
+ return m.name+" · f/"+Number(m.f.toFixed(2))+" · ISO "+m.iso+" · "+m.size+
+        (m.bias===null?"":" · 补偿 "+ev(m.bias))+(m.focal?" · "+Number(m.focal.toFixed(1))+" mm":"");
+}
+function conflict(metas,st){
+ if(!metas.length)return "";
+ const start=metas[0];
+ for(const m of metas){
+  if(m.meter!==null&&m.meter!==st.meter)return "照片测光方式与本页选择不同。";
+  if(st.index>({L:12,M:13,S:14})[m.size])return "此 JPG 尺寸不支持待测倍率。";
+  if(m.size!==start.size)return "照片尺寸不同。";
+  if(m.iso!==start.iso)return "照片的 ISO 不同。";
+  if(Math.abs(m.f-start.f)>.001)return "照片的光圈不同。";
+ }
+ for(const [k,name,tol] of [["bias","补偿",.01],["focal","焦距",.1]]){
+  const vals=metas.map(m=>m[k]).filter(v=>v!==null);
+  if(vals.length&&Math.max(...vals)-Math.min(...vals)>tol)return "照片的曝光条件不一致，请核对"+name+"。";
+ }
+ return "";
+}
+function compareMeta(state){
+ return conflict(state.pairs.flatMap(p=>p.photo.filter(Boolean)),state);
+}
+async function receive(files){
+ if(!index)return;
+ const token=++request,st=current(),n=st.n;
+ st.checked=false;refresh();
+ try {
+  need(files.length===2,"请同时选择两张 JPG。");
+  report("只在本机读取拍摄参数…");
+  const items=await Promise.all(Array.from(files,photo));
+  if(token!==request)return;
+  const warning=conflict(items,st);
+  need(!warning,warning);
+  st.pairs[n]={photo:items,v:items.map(x=>x.v)};
+  choose(n);
+  report("已按文件列表顺序填入，请核对先后。"+(items.some(m=>m.partial)?"部分参数未记录，需手工核对。":""));
+ } catch(e){
+  if(token!==request)return;
+  report("未替换本对。"+(e instanceof Error&&/[\u4e00-\u9fff]/.test(e.message)?e.message:"读取失败，可手填快门。"),true);
+ }
+}
+$("jpg").onchange=e=>{
+ const files=Array.from(e.currentTarget.files);e.currentTarget.value="";
+ if(files.length)receive(files);
+};
+for(const type of ["dragover","drop"])window.addEventListener(type,e=>e.preventDefault());
+$("drop").ondragover=e=>{e.preventDefault();$("drop").classList.add("active");};
+$("drop").ondragleave=()=>$("drop").classList.remove("active");
+$("drop").ondrop=e=>{
+ e.preventDefault();$("drop").classList.remove("active");receive(Array.from(e.dataTransfer.files));
+};
+$("save").onclick=()=>{
+ const lines=[["GFX100S","测光","模板倍率","源宽","组次","机身倍率","先拍","先拍秒","后拍","后拍秒","亮比暗EV","核对状态","观察提示"]];
+ for(const st of records.values()){
+  if(!st.index)continue;
+  for(const [n,pair] of st.pairs.entries()){
+   const t=times(pair);if(!t)continue;
+   const g=groups[n];
+   lines.push(["V3.22",modes[st.meter],zoomText(st.index),STEPS[st.index][1],g.title,g.base?"1×":zoomText(st.index),
+    names[g.a],t[0],names[g.b],t[1],difference(pair,n).toFixed(4),st.checked?"手工已核对":"待核对",assess(st)[0]]);
+  }
+ }
+ const url=URL.createObjectURL(new Blob(["\ufeff"+lines.map(line=>line.join(",")).join("\r\n")+"\r\n"],{type:"text/csv;charset=utf-8"}));
+ const link=document.createElement("a");link.href=url;link.download="GFX100S-V3.22-Meter.csv";
+ document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),2000);
+};
+choose(0);
+</script>
+</body>
+</html>

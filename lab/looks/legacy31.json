@@ -1,0 +1,431 @@
+[
+ {
+  "id": 1,
+  "tag": "HN",
+  "name": "Hasselblad Natural Colour",
+  "format135": [],
+  "format120": false,
+  "ev100": 199,
+  "contrast_ppm": 981125
+ },
+ {
+  "id": 2,
+  "tag": "P4",
+  "name": "Kodak Portra 400",
+  "format135": [
+   36
+  ],
+  "format120": true,
+  "ev100": 204,
+  "contrast_ppm": 973253,
+  "model": 65793,
+  "code_x100": 128,
+  "radius_um_x100": 295,
+  "chroma_pct": 13,
+  "native": "WS"
+ },
+ {
+  "id": 3,
+  "tag": "4H",
+  "name": "Fujifilm PRO 400H",
+  "format135": [
+   36
+  ],
+  "format120": true,
+  "ev100": 192,
+  "contrast_ppm": 994975,
+  "model": 65793,
+  "code_x100": 86,
+  "radius_um_x100": 251,
+  "chroma_pct": 11,
+  "native": "WS"
+ },
+ {
+  "id": 4,
+  "tag": "K6",
+  "name": "Kodak Kodachrome 64",
+  "format135": [
+   24,
+   36
+  ],
+  "format120": false,
+  "ev100": 100,
+  "contrast_ppm": 1167119,
+  "model": 66049,
+  "code_x100": 135,
+  "radius_um_x100": 329,
+  "chroma_pct": 7,
+  "native": "WS"
+ },
+ {
+  "id": 5,
+  "tag": "V3",
+  "name": "Kodak VISION3 250D",
+  "format135": [],
+  "format120": false,
+  "ev100": 138,
+  "contrast_ppm": 1096114,
+  "model": 65793,
+  "code_x100": 116,
+  "radius_um_x100": 270,
+  "chroma_pct": 13
+ },
+ {
+  "id": 6,
+  "tag": "E0",
+  "name": "Kodak Ektachrome E100",
+  "format135": [
+   36
+  ],
+  "format120": true,
+  "ev100": 116,
+  "contrast_ppm": 1136447,
+  "model": 66049,
+  "code_x100": 107,
+  "radius_um_x100": 220,
+  "chroma_pct": 6,
+  "native": "WS"
+ },
+ {
+  "id": 7,
+  "tag": "N6",
+  "name": "Fujifilm NATURA 1600",
+  "format135": [
+   24,
+   36
+  ],
+  "format120": false,
+  "ev100": 221,
+  "contrast_ppm": 941230,
+  "model": 65796,
+  "code_x100": 211,
+  "radius_um_x100": 422,
+  "chroma_pct": 22,
+  "native": "SL"
+ },
+ {
+  "id": 8,
+  "tag": "GN",
+  "name": "Ricoh GR Negative Film",
+  "format135": [],
+  "format120": false,
+  "ev100": 190,
+  "contrast_ppm": 998657
+ },
+ {
+  "id": 9,
+  "tag": "GP",
+  "name": "Ricoh GR Positive Film",
+  "format135": [],
+  "format120": false,
+  "ev100": 139,
+  "contrast_ppm": 1094455
+ },
+ {
+  "id": 10,
+  "tag": "CG",
+  "name": "Ricoh GR Cinema (Green)",
+  "format135": [],
+  "format120": false,
+  "ev100": 150,
+  "contrast_ppm": 1074355
+ },
+ {
+  "id": 11,
+  "tag": "CY",
+  "name": "Ricoh GR Cinema (Yellow)",
+  "format135": [],
+  "format120": false,
+  "ev100": 121,
+  "contrast_ppm": 1128063
+ },
+ {
+  "id": 12,
+  "tag": "8T",
+  "name": "CineStill 800T",
+  "format135": [
+   36
+  ],
+  "format120": true,
+  "ev100": 185,
+  "contrast_ppm": 1008432,
+  "model": 65796,
+  "code_x100": 188,
+  "radius_um_x100": 402,
+  "chroma_pct": 21,
+  "native": "SL"
+ },
+ {
+  "id": 13,
+  "tag": "G2",
+  "name": "Kodak Gold 200",
+  "format135": [
+   24,
+   36
+  ],
+  "format120": true,
+  "ev100": 122,
+  "contrast_ppm": 1125267,
+  "model": 65795,
+  "code_x100": 166,
+  "radius_um_x100": 363,
+  "chroma_pct": 17,
+  "native": "SS"
+ },
+ {
+  "id": 14,
+  "tag": "E1",
+  "name": "Kodak Ektar 100",
+  "format135": [
+   36
+  ],
+  "format120": true,
+  "ev100": 126,
+  "contrast_ppm": 1119169,
+  "model": 65793,
+  "code_x100": 72,
+  "radius_um_x100": 183,
+  "chroma_pct": 10,
+  "native": "WS"
+ },
+ {
+  "id": 15,
+  "tag": "M9",
+  "name": "Leica M9 CCD",
+  "format135": [],
+  "format120": false,
+  "ev100": 171,
+  "contrast_ppm": 1034477
+ },
+ {
+  "id": 16,
+  "tag": "IQ",
+  "name": "Phase One IQ4",
+  "format135": [],
+  "format120": false,
+  "ev100": 165,
+  "contrast_ppm": 1045204
+ },
+ {
+  "id": 17,
+  "tag": "5D",
+  "name": "Kodak VISION3 50D",
+  "format135": [],
+  "format120": false,
+  "ev100": 152,
+  "contrast_ppm": 1069440,
+  "model": 65793,
+  "code_x100": 73,
+  "radius_um_x100": 182,
+  "chroma_pct": 9
+ },
+ {
+  "id": 18,
+  "tag": "2T",
+  "name": "Kodak VISION3 200T",
+  "format135": [],
+  "format120": false,
+  "ev100": 182,
+  "contrast_ppm": 1012813,
+  "model": 65793,
+  "code_x100": 119,
+  "radius_um_x100": 265,
+  "chroma_pct": 14
+ },
+ {
+  "id": 19,
+  "tag": "5T",
+  "name": "Kodak VISION3 500T",
+  "format135": [],
+  "format120": false,
+  "ev100": 205,
+  "contrast_ppm": 970283,
+  "model": 65793,
+  "code_x100": 161,
+  "radius_um_x100": 345,
+  "chroma_pct": 17
+ },
+ {
+  "id": 20,
+  "tag": "47",
+  "name": "Eastman Color Neg. II 5247",
+  "format135": [],
+  "format120": false,
+  "ev100": 167,
+  "contrast_ppm": 1041424,
+  "model": 65793,
+  "code_x100": 140,
+  "radius_um_x100": 315,
+  "chroma_pct": 16
+ },
+ {
+  "id": 21,
+  "tag": "EX",
+  "name": "Eastman EXR 100T",
+  "format135": [],
+  "format120": false,
+  "ev100": 144,
+  "contrast_ppm": 1085486,
+  "model": 65793,
+  "code_x100": 113,
+  "radius_um_x100": 248,
+  "chroma_pct": 12
+ },
+ {
+  "id": 22,
+  "tag": "LT",
+  "name": "Kodak VISION 320T",
+  "format135": [],
+  "format120": false,
+  "ev100": 258,
+  "contrast_ppm": 870638,
+  "model": 65793,
+  "code_x100": 168,
+  "radius_um_x100": 374,
+  "chroma_pct": 18
+ },
+ {
+  "id": 23,
+  "tag": "F5",
+  "name": "Fujifilm ETERNA 500",
+  "format135": [],
+  "format120": false,
+  "ev100": 201,
+  "contrast_ppm": 978720,
+  "model": 65793,
+  "code_x100": 157,
+  "radius_um_x100": 343,
+  "chroma_pct": 15
+ },
+ {
+  "id": 24,
+  "tag": "FV",
+  "name": "Fujifilm ETERNA Vivid 500",
+  "format135": [],
+  "format120": false,
+  "ev100": 137,
+  "contrast_ppm": 1097360,
+  "model": 65793,
+  "code_x100": 164,
+  "radius_um_x100": 351,
+  "chroma_pct": 16
+ },
+ {
+  "id": 25,
+  "tag": "TX",
+  "name": "Kodak Tri-X 400",
+  "format135": [
+   24,
+   36
+  ],
+  "format120": true,
+  "ev100": 106,
+  "contrast_ppm": 1155722,
+  "model": 66308,
+  "code_x100": 224,
+  "radius_um_x100": 443,
+  "chroma_pct": 0,
+  "native": "SL"
+ },
+ {
+  "id": 26,
+  "tag": "MH",
+  "name": "Ricoh GR Hi-Contrast B&W",
+  "format135": [],
+  "format120": false,
+  "ev100": 100,
+  "contrast_ppm": 1391603
+ },
+ {
+  "id": 27,
+  "tag": "H5",
+  "name": "Ilford HP5 Plus",
+  "format135": [
+   24,
+   36
+  ],
+  "format120": true,
+  "ev100": 188,
+  "contrast_ppm": 1002654,
+  "model": 66308,
+  "code_x100": 201,
+  "radius_um_x100": 397,
+  "chroma_pct": 0,
+  "native": "SL"
+ },
+ {
+  "id": 28,
+  "tag": "D1",
+  "name": "Ilford Delta 100",
+  "format135": [
+   24,
+   36
+  ],
+  "format120": true,
+  "ev100": 147,
+  "contrast_ppm": 1079675,
+  "model": 66561,
+  "code_x100": 109,
+  "radius_um_x100": 217,
+  "chroma_pct": 0,
+  "native": "WS"
+ },
+ {
+  "id": 29,
+  "tag": "XS",
+  "name": "Ilford XP2 Super",
+  "format135": [
+   24,
+   36
+  ],
+  "format120": true,
+  "ev100": 300,
+  "contrast_ppm": 792683,
+  "model": 66817,
+  "code_x100": 124,
+  "radius_um_x100": 257,
+  "chroma_pct": 0,
+  "native": "WS"
+ },
+ {
+  "id": 30,
+  "tag": "MM",
+  "name": "Leica M Monochrom",
+  "format135": [],
+  "format120": false,
+  "ev100": 192,
+  "contrast_ppm": 994685
+ },
+ {
+  "id": 31,
+  "tag": "O8",
+  "name": "Ilford Ortho Plus 80",
+  "format135": [
+   36
+  ],
+  "format120": true,
+  "ev100": 139,
+  "contrast_ppm": 1093592,
+  "model": 66561,
+  "code_x100": 89,
+  "radius_um_x100": 188,
+  "chroma_pct": 0,
+  "native": "WS"
+ },
+ {
+  "id": 32,
+  "tag": "SF",
+  "name": "Ilford SFX 200",
+  "format135": [
+   36
+  ],
+  "format120": true,
+  "ev100": 120,
+  "contrast_ppm": 1129548,
+  "model": 66307,
+  "code_x100": 173,
+  "radius_um_x100": 352,
+  "chroma_pct": 0,
+  "native": "SS"
+ }
+]

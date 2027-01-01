@@ -1,0 +1,473 @@
+<!doctype html>
+<!-- Photo extension V3.23 • SPDX-License-Identifier: GPL-2.0-only -->
+<html lang="zh-CN"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; img-src data:; object-src 'none'; form-action 'none'; base-uri 'none'">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="data:,">
+<title>拍摄时间预检 · 初代 GFX100S V3.23</title>
+<style>
+*{box-sizing:border-box}
+:root{--bg:#f4f3ed;--paper:#fffefb;--ink:#202c27;--text:#414e47;--dim:#566159;--muted:#d8dbd2;--teal:#135849;--lite:#e3eee8;--rust:#904019;--rust-tint:#faeada;--mono:ui-monospace,SFMono-Regular,Consolas,monospace}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.58 system-ui,"PingFang SC","Microsoft YaHei",sans-serif}
+main{width:min(1080px,94%);margin:auto;padding:25px 0 38px}
+header,footer,.row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}
+header{border-bottom:1px solid var(--muted);padding-bottom:15px}
+small,footer{color:var(--dim);font-size:14px}
+h1,h2,p,h3{margin:0}b{font-weight:650}
+.label,.code,.num{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.label{font-size:14px;font-weight:620;letter-spacing:.01em;color:var(--teal)}
+.label::before,.dot{content:"";display:inline-block;width:9px;height:9px;margin-right:9px;background:var(--rust);border-radius:50%}
+h1{font-size:clamp(31px,4.2vw,47px);letter-spacing:-.028em;line-height:1.2;margin:26px 0 12px}
+.lead{max-width:810px;color:var(--text);font-size:17px}
+#drop{background:var(--paper);border:1px solid var(--muted);border-radius:15px;margin:24px 0 20px;display:flex;align-items:center;gap:16px;padding:19px 22px}
+#drop.over{outline:3px dashed var(--teal);outline-offset:4px}
+.icon{height:55px;width:55px;flex:none;color:var(--teal)}
+.prompt{flex:1}.prompt small{display:block;margin-top:4px}
+h2,.prompt b{font-size:20px}
+button,label{font:inherit}
+button{background:var(--teal);color:white;border:1px solid var(--teal);padding:12px 20px;font-weight:620;border-radius:9px;cursor:pointer}
+button:disabled{cursor:default;color:var(--dim);background:#eeefe9;border-color:#d5d9d1}
+button:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid #b95e2c;outline-offset:4px}
+button:hover:not(:disabled){filter:brightness(1.12)}
+button.alt{background:var(--paper);border-color:var(--muted);color:var(--teal)}
+button.alt:disabled{color:var(--dim);background:transparent}
+#caption{min-height:42px;display:block;margin-top:8px;color:var(--text)}
+#caption.pending{color:var(--teal)}#caption.warn{color:var(--rust)}
+.stats{display:grid;grid-template-columns:1.1fr 1fr 1fr;gap:12px;margin-top:20px}
+.count{border:1px solid var(--muted);background:var(--paper);padding:14px 18px;border-radius:12px}
+.count:first-child{background:var(--teal);border-color:var(--teal);color:white}
+.count .num{display:block;font-size:34px;font-weight:600;line-height:1.25;margin-top:4px}
+.count span:first-child{font-weight:560}
+.results{margin:14px 0 8px}
+.controls{gap:9px;display:flex;align-items:center;flex-wrap:wrap}
+.controls button{padding:8px 12px;font-size:15px}
+input[type=checkbox]{width:18px;height:18px;vertical-align:-3px;margin:0 7px 0 0;accent-color:var(--teal)}
+label{color:var(--text);font-size:15px}
+#list{border:1px solid var(--muted);background:var(--paper);border-radius:12px;overflow:hidden;margin:12px 0}
+.entry{display:grid;grid-template-columns:1fr 1.15fr .93fr .88fr 1fr;gap:12px;padding:13px 16px;border-bottom:1px solid var(--muted);align-items:center;color:var(--text);font-size:15px}
+.entry span{overflow-wrap:anywhere}
+.entry:last-child{border:0}
+.head{background:#eaeee7;font-size:14px;color:var(--dim)}
+.id{font:550 14px var(--mono);color:var(--teal)}
+.file{display:block;color:var(--dim);margin-top:4px;font:13px/1.3 var(--mono);unicode-bidi:isolate}
+.chip{font-weight:650;display:inline-block;width:max-content;max-width:100%;font-size:14px;line-height:1.5;padding:4px 9px;border-radius:6px;background:var(--lite);color:var(--teal)}
+.chip.warn{color:var(--rust);background:var(--rust-tint)}
+.note{background:var(--rust-tint);border-left:3px solid var(--rust);color:#743614;padding:13px 16px;margin-top:20px;font-size:15px}
+details{border-top:1px solid var(--muted);margin:25px 0 8px;padding:13px 0}
+summary{font-weight:650;cursor:pointer}
+details p{margin-top:10px;color:var(--text);max-width:920px}
+footer{margin-top:18px;border-top:1px solid var(--muted);padding-top:13px;font-size:13px}
+[hidden]{display:none!important}
+@media(max-width:750px){
+ main{width:92%;padding:18px 0 22px}
+ h1{margin-top:20px}.lead{font-size:16px}
+ #drop{align-items:flex-start;flex-wrap:wrap;gap:12px;padding:16px 15px;margin-top:18px}
+ .icon{width:36px;height:36px}.prompt{flex-basis:calc(100% - 52px)}
+ .prompt b{font-size:17px}#pick{width:100%}
+ .stats{gap:7px;margin-top:14px}.count{padding:11px;font-size:14px}.count .num{font-size:27px}
+ .entry{grid-template-columns:1.1fr 1fr;gap:9px;padding:13px 12px}.head{display:none}
+ .entry .person{grid-column:1}.entry .chip{grid-column:2;grid-row:1;justify-self:end}
+ .entry .body{grid-column:1/-1;font-weight:600}
+ .entry .field::before{display:block;content:attr(data-label);font-size:13px;color:var(--dim)}
+ .results{margin-top:18px}.controls{width:100%;justify-content:flex-end}
+ .controls label{margin-right:auto}
+ .controls button{font-size:14px;padding:8px 10px}
+}
+@media(max-width:410px){.count{padding:9px 8px;font-size:13px}.count .num{font-size:24px}.stats{gap:6px}.controls label{flex-basis:100%}header{gap:6px}h1{font-size:29px}#drop{gap:10px}}
+@media print{body{background:white}#drop,.controls,details,.file{display:none!important}.count:first-child{background:white;color:var(--teal)}main{width:100%}.entry{break-inside:avoid}}
+</style></head>
+<body><main>
+<header><span class="label">GFX100S　/　V3.23</span><small>日期后背　·　初代机身 2.13</small></header>
+<h1>原片里有拍摄时差吗？</h1>
+<p class="lead">用以前拍的 RAF 或 JPG 检查拍摄时间和 UTC 时差是否齐全。可以在安装扩展前做这一步。机身时差是换算的起点，装卷时选择的城市决定照片上印什么时间。</p>
+<div id="drop">
+<svg class="icon" viewBox="0 0 60 60" stroke="currentColor" stroke-width="2" fill="none" aria-hidden="true"><rect x="5" y="10" width="43" height="36" rx="5"/><circle cx="18" cy="22" r="4"/><path d="m6 40 13-10 5 3 11-11 11 9"/><circle cx="41" cy="40" r="15" fill="#fffefb"/><path d="M41 30v11l6 3" stroke-linecap="round"/></svg>
+<div class="prompt"><b>拖入原片或 Archive.zip</b><small>一次最多 64 张，支持 RAF、JPG 和单卷 ZIP。只在本机读取必要的文件头，不解码照片。</small></div>
+<input type="file" id="files" accept=".raf,.jpg,.jpeg,.zip" multiple hidden>
+<button type="button" id="pick">选择文件</button>
+</div>
+<div class="stats" aria-label="预检计数">
+<div class="count"><span>2.13 字段齐全</span><span class="num" id="good">—</span></div>
+<div class="count"><span>2.13 需核对</span><span class="num" id="lack">—</span></div>
+<div class="count"><span>其他或未读</span><span class="num" id="other">—</span></div>
+</div>
+<p id="caption" role="status" aria-live="polite">还未选择文件。建议优先选未经编辑、未导出过的相机直出 JPG。</p>
+<section id="panel" hidden>
+<div class="row results"><h2>文件明细</h2>
+<div class="controls"><label><input type="checkbox" id="names">显示本地文件名</label><button class="alt" id="reset">清空</button><button id="save">保存匿名结果</button></div></div>
+<div id="list"></div>
+<small>结果只统计字段状态、文件类型和机身版本。导出的 JSON 不含日期、时间、时差数值、照片、原文件名或设备序列号。</small>
+</section>
+<div class="note"><b>预检只看文件记录。</b> RAF 取自内嵌预览的 EXIF。字段齐全说明照片记录了换算所需信息，机内印字程序能否在拍照时取得同一组数据，仍需用整卷 JPG 实测。</div>
+<details><summary>怎样看结果，怎样试拍夏令时？</summary>
+<p><b>字段齐全</b>　文件的机型和软件版本指向初代 GFX100S 2.13，DateTimeOriginal 和 OffsetTimeOriginal 都采用可用的格式。工具无法核实机身时钟是否走准、时差是否正确，也不会把电脑的时区套进照片。</p>
+<p><b>需核对</b>　回到机身核对日期时间以及当地时差。缺少时差时，电脑上的日期后背对照页允许手动试算。手动填写不会修改原片，也不会给相机补入时差。</p>
+<p><b>其他或未读</b>　其他机型、旧版本、被软件改写的文件及无法核对的压缩包单列。可从原卡选一张直出 JPG 再试。某些早期固件的 RAF 内嵌预览没有拍摄时差。</p>
+<p><b>伦敦试拍</b>　装卷前选伦敦，日期后背内容带时分和时区。夏令时按城市自动时，冬季印 GMT，夏季印 BST。关闭后全年 GMT，开启后全年 BST。固定 GMT、北京和东京不会额外加一小时。装卷后选项锁定到整卷结束。</p>
+<p><b>读取范围</b>　不保存选择记录，不发出网络请求。不做像素、CRC 或文件完整性检查。支持未加密的存储和 Deflate 压缩，最多读取单张照片开头 4 MiB。无法读取 ZIP 时，请先在电脑上解压再选原片。</p>
+</details>
+<footer><span>照片扩展　·　Y.Zhang　·　GPL-2.0-only</span><span>本地离线检查　/　不写入存储卡</span></footer>
+<noscript>请使用启用 JavaScript 的浏览器打开本地文件。</noscript>
+</main><script>
+'use strict'
+const $=name=>document.getElementById(name)
+const KiB=1024, MiB=KiB*KiB, MAX=64, CAP=4*MiB, MAX_FILE=600*MiB
+const dv=b=>new DataView(b.buffer,b.byteOffset,b.byteLength)
+const valid=(test,reason='文件结构异常')=>{if(!test)throw new Error(reason)}
+const between=(i,n,end)=>valid(Number.isSafeInteger(i)&&Number.isSafeInteger(n)&&i>=0&&n>0&&n<=end-i,'文件头不完整')
+const of=(arr,pos,len)=>{between(pos,len,arr.length);return arr.subarray(pos,pos+len)}
+const plain=(bytes)=>{valid(bytes.length<=256&&bytes.every(c=>c>31&&c<127),'描述字段异常');return String.fromCharCode(...bytes)}
+const dec=new TextDecoder('utf-8')
+async function chunk(file,start,len){
+  between(start,len,file.size)
+  const body=new Uint8Array(await file.slice(start,start+len).arrayBuffer())
+  valid(body.length===len,'文件头不完整')
+  return body
+}
+const flags={ok:'有效',missing:'缺少',bad:'格式异常',unknown:'不能确认'}
+function goodTime(text){
+  if(!/^\d{4}:\d\d:\d\d \d\d:\d\d:\d\d$/.test(text))return false
+  const [y,m,d,h,i,s]=text.split(/[ :]/).map(Number)
+  const leap=y%4===0&&(y%100!==0||y%400===0)
+  return y>=1970&&m>=1&&m<=12&&d>=1&&d<=[31,leap?29:28,31,30,31,30,31,31,30,31,30,31][m-1]&&h<24&&i<60&&s<60
+}
+function goodOffset(text){
+  if(!/^[+-]\d\d:\d\d$/.test(text))return false
+  const h=+text.slice(1,3),m=+text.slice(4)
+  return h<=14&&m<=59&&(h!==14||m===0)
+}
+function metadata(b){
+  const view=dv(b),order=plain(of(b,0,2)),le=order==='II'
+  valid(le||order==='MM','EXIF 字节序异常')
+  const u16=p=>{between(p,2,b.length);return view.getUint16(p,le)}
+  const u32=p=>{between(p,4,b.length);return view.getUint32(p,le)}
+  valid(u16(2)===42,'EXIF 文件头异常')
+  function entries(pos){
+    valid(pos>=8,'EXIF 目录异常')
+    const count=u16(pos)
+    valid(count<=1024,'EXIF 目录过长')
+    between(pos+2,12*count+4,b.length)
+    const items=new Map()
+    for(let n=0;n<count;n++){
+      const p=pos+2+n*12,tag=u16(p)
+      if(![0x110,0x131,0x8769,0x9003,0x9011].includes(tag))continue
+      valid(!items.has(tag),'EXIF 字段重复')
+      items.set(tag,p)
+    }
+    return items
+  }
+  function ascii(table,key,limit){
+    if(!table.has(key))return null
+    const p=table.get(key),length=u32(p+4)
+    if(u16(p+2)!==2||length<1||length>limit+1)return ''
+    const value=of(b,length>4?u32(p+8):p+8,length)
+    const bytes=value.at(-1)===0?value.subarray(0,length-1):value
+    if(bytes.length>limit||!bytes.every(c=>c>=32&&c<=126))return ''
+    return plain(bytes)
+  }
+  const start=u32(4),main=entries(start)
+  const model=(ascii(main,0x110,96)||'').trim().toUpperCase()
+  const version=/^(?:Digital Camera )?GFX100S Ver\.?\s*(\d{1,2}\.\d{2})$/i.exec((ascii(main,0x131,128)||'').trim())
+  const body=model==='GFX100S', ver=body&&version?version[1]:''
+  let shot=new Map()
+  if(main.has(0x8769)){
+    const p=main.get(0x8769),pos=u32(p+8)
+    valid(u16(p+2)===4&&u32(p+4)===1&&pos!==start,'EXIF 拍摄目录异常')
+    shot=entries(pos)
+  }
+  const field=(tag,len,test)=>{
+    const text=ascii(shot,tag,len)
+    return text===null?'missing':test(text)?'ok':'bad'
+  }
+  return {body,ver,date:field(0x9003,19,goodTime),zone:field(0x9011,6,goodOffset)}
+}
+
+async function inspectPhoto(blob,method,size){
+  valid(size>=8&&size<=MAX_FILE,'照片长度异常')
+  const end=Math.min(size,CAP)
+  let used=0, reader=null, sent=0
+  const data=new Uint8Array(end), view=dv(data)
+  if(method===8){
+    let inflater
+    try{inflater=new DecompressionStream('deflate-raw')}catch(e){throw Error('请先解压 ZIP 再选照片')}
+    const ceiling=Math.min(blob.size,end+128*KiB)
+    const src=new ReadableStream({async pull(out){
+      if(sent>=ceiling){out.close();return}
+      const len=Math.min(4096,ceiling-sent)
+      const buf=await chunk(blob,sent,len)
+      sent+=len;out.enqueue(buf)
+    }})
+    reader=src.pipeThrough(inflater).getReader()
+  }else valid(!method&&blob.size===size,'压缩类型不支持')
+  async function ensure(to){
+    valid(to<=end,'文件头不完整或长度超过限制')
+    while(used<to){
+      if(!reader){
+        const take=Math.min(end-used,Math.max(64*KiB,to-used))
+        data.set(await chunk(blob,used,take),used);used+=take
+      }else{
+        const result=await reader.read()
+        valid(!result.done&&result.value.length>0&&used+result.value.length<=size,'压缩数据不完整')
+        const add=result.value.subarray(0,end-used)
+        data.set(add,used);used+=add.length
+      }
+    }
+  }
+  try{
+    await ensure(8)
+    let pos=0,length=size,kind='JPG'
+    if(view.getUint32(0)===0x46554a49){
+      await ensure(148)
+      valid(plain(data.subarray(0,16))==='FUJIFILMCCD-RAW ','RAF 文件头异常')
+      kind='RAF';pos=view.getUint32(84);length=view.getUint32(88)
+      valid(pos>=92&&pos<=MiB&&length>=8&&length<=size-pos,'RAF 预览范围异常')
+    }
+    const edge=pos+length
+    const need=async n=>{valid(n<=edge,'预览文件头不完整');await ensure(n)}
+    await need(pos+4)
+    valid(view.getUint16(pos)===0xffd8,'没有找到 JPG 预览')
+    pos+=2
+    let fields=null,frame=false
+    for(let i=0;i<512;i++){
+      await need(pos+4)
+      valid(data[pos++]===0xff,'JPG 文件头异常')
+      let marker=data[pos++],pad=0
+      while(marker===0xff){valid(++pad<512);await need(pos+3);marker=data[pos++]}
+      valid(marker!==0&&marker!==0xd8&&marker!==0xd9,'JPG 文件头异常')
+      if(marker===1||marker>=0xd0&&marker<=0xd7)continue
+      const n=view.getUint16(pos)
+      valid(n>=2,'JPG 段长度异常');await need(pos+n)
+      if(marker===0xda){
+        valid(frame&&n>=8,'JPG 缺少图像参数')
+        valid(fields!==null,'缺少 EXIF')
+        return {...fields,kind}
+      }
+      if(marker===0xe1&&n>=8&&view.getUint32(pos+2)===0x45786966&&view.getUint16(pos+6)===0){
+        valid(fields===null,'多组 EXIF 有歧义')
+        fields=metadata(of(data,pos+8,n-8))
+      }
+      if([0xc0,0xc1,0xc2].includes(marker)){
+        valid(!frame&&n>=11&&!!view.getUint16(pos+3)&&!!view.getUint16(pos+5)&&n===8+3*data[pos+7],'JPG 图像参数异常')
+        frame=true
+      }
+      pos+=n
+    }
+    throw Error('JPG 文件头超过限制')
+  }finally{
+    if(reader){try{await reader.cancel()}catch(e){}}
+  }
+}
+function number64(view,p){
+  between(p,8,view.byteLength)
+  const k=view.getUint32(p+4,true)
+  valid(k<=2097151,'ZIP64 范围异常')
+  return view.getUint32(p,true)+k*4294967296
+}
+function expandFields(original,bytes){
+  const fields=[...original]
+  let loaded=false,p=0
+  const v=dv(bytes)
+  while(p<bytes.length){
+    between(p,4,bytes.length)
+    const type=v.getUint16(p,true),len=v.getUint16(p+2,true)
+    p+=4
+    valid(p+len<=bytes.length,'ZIP 扩展字段不完整')
+    if(type===1){
+      valid(!loaded,'ZIP64 字段重复');loaded=true
+      let k=p
+      fields.forEach((value,i)=>{
+        if(value===0xffffffff){
+          valid(k+8<=p+len,'ZIP64 长度异常')
+          fields[i]=number64(v,k);k+=8
+        }
+      })
+    }
+    p+=len
+  }
+  valid(!fields.includes(0xffffffff),'ZIP64 字段缺失')
+  return fields
+}
+async function directory(file){
+  const first=Math.max(0,file.size-65557)
+  valid(file.size>=22,'ZIP 文件头不完整')
+  const foot=dv(await chunk(file,first,file.size-first))
+  let at=foot.byteLength-22
+  for(;at>=0;at--){
+    if(foot.getUint32(at,true)===0x06054b50&&at+22+foot.getUint16(at+20,true)===foot.byteLength)break
+  }
+  valid(at>=0&&!foot.getUint32(at+4,true)&&foot.getUint16(at+8,true)===foot.getUint16(at+10,true),'请选择完整单卷 ZIP')
+  let total=foot.getUint16(at+10,true),n=foot.getUint32(at+12,true),start=foot.getUint32(at+16,true),end=first+at
+  // A ZIP64 producer can still put exact small values in the classic footer.
+  if(total===65535||n===0xffffffff||start===0xffffffff||start+n!==end){
+    valid(end>=20,'ZIP64 索引不完整')
+    const link=dv(await chunk(file,end-20,20))
+    valid(link.getUint32(0,true)===0x07064b50&&!link.getUint32(4,true)&&link.getUint32(16,true)===1,'ZIP64 索引异常')
+    const anchor=number64(link,8)
+    const d=dv(await chunk(file,anchor,56))
+    valid(d.getUint32(0,true)===0x06064b50&&number64(d,4)>=44&&number64(d,4)===end-anchor-32&&!d.getUint32(16,true)&&!d.getUint32(20,true)&&number64(d,24)===number64(d,32),'ZIP64 目录异常')
+    valid((total===65535||total===number64(d,32))&&(n===0xffffffff||n===number64(d,40))&&
+      (start===0xffffffff||start===number64(d,48)),'ZIP64 目录与摘要冲突')
+    total=number64(d,32);n=number64(d,40);start=number64(d,48);end=anchor
+  }
+  valid(total>=1&&total<=8192&&n<=8*MiB&&n===end-start,'ZIP 目录异常或过大')
+  const data=await chunk(file,start,n),view=dv(data)
+  const list=[],positions=new Set()
+  let p=0
+  for(let k=0;k<total;k++){
+    between(p,46,n)
+    valid(view.getUint32(p,true)===0x02014b50&&view.getUint16(p+34,true)===0,'ZIP 目录异常')
+    const w=off=>view.getUint16(p+off,true),u=off=>view.getUint32(p+off,true)
+    const flag=w(8),method=w(10),nm=w(28),ex=w(30),comment=w(32)
+    valid(nm>0&&nm<=4096&&p+46+nm+ex+comment<=n,'ZIP 条目异常')
+    const bytes=of(data,p+46,nm),path=dec.decode(bytes).replaceAll('\\','/')
+    const extra=data.subarray(p+46+nm,p+46+nm+ex)
+    const [size,packed,index]=expandFields([u(24),u(20),u(42)],extra)
+    valid(index<=start-30&&packed<=start-index-30&&!positions.has(index),'ZIP 条目重复或越界')
+    positions.add(index)
+    const parts=path.split('/'), name=parts.pop()
+    if(name&&!name.startsWith('.')&&/\.(raf|jpe?g)$/i.test(name)&&!parts.some(x=>x==='__MACOSX'||(x!=='.'&&x.startsWith('.')))){
+      list.push({name,bytes,flag,method,size,packed,index})
+      valid(list.length<=MAX,'请分批选择，每批最多 64 张')
+    }
+    p+=46+nm+ex+comment
+  }
+  valid(p===n,'ZIP 目录计数异常')
+  valid(list.length>0,'ZIP 中没有找到 RAF 或 JPG')
+  const offsets=[...positions].sort((a,b)=>a-b)
+  offsets.push(start)
+  for(const entry of list)entry.end=offsets[offsets.indexOf(entry.index)+1]
+  return list
+}
+async function openMember(zip,entry){
+  const {index,method,flag,size,packed,bytes,end}=entry
+  valid(!(flag&0x41)&&[0,8].includes(method),'请先解压 ZIP 再选照片')
+  valid(size>0&&size<=MAX_FILE&&packed>0&&packed<=MAX_FILE+MiB,'照片长度异常')
+  const h=dv(await chunk(zip,index,30)),nm=h.getUint16(26,true),ex=h.getUint16(28,true)
+  const start=index+30+nm+ex
+  valid(h.getUint32(0,true)===0x04034b50&&h.getUint16(6,true)===flag&&h.getUint16(8,true)===method&&nm===bytes.length&&packed<=end-start,'ZIP 条目信息冲突')
+  const label=await chunk(zip,index+30,nm)
+  valid(bytes.every((b,i)=>label[i]===b),'ZIP 文件名不一致')
+  if(!(flag&8)){
+    let stored=[h.getUint32(22,true),h.getUint32(18,true)]
+    if(stored.includes(0xffffffff))stored=expandFields(stored,await chunk(zip,index+30+nm,ex))
+    valid(stored[0]===size&&stored[1]===packed,'ZIP 长度不一致')
+  }
+  return inspectPhoto(zip.slice(start,start+packed),method,size)
+}
+
+let records=[],busy=false
+function classification(v){
+  return v.body&&v.ver==='2.13'?(v.date==='ok'&&v.zone==='ok'?'good':'lack'):'other'
+}
+function exportData(){
+  const counts={good:0,lack:0,other:0}
+  const items=records.map(v=>{
+    const state=classification(v)
+    counts[state]++
+    return {type:v.kind||'unknown',gfx100s:!!v.body,version:v.ver||'',date:v.date||'unknown',
+            offset:v.zone||'unknown',state}
+  })
+  return {schema:'gfx-exif-time/1',scope:'EXIF headers only',cameraImprintVerified:false,
+          counts,items}
+}
+function summary(message='',warn=false){
+  const {counts}=exportData()
+  for(const id of Object.keys(counts))$(id).textContent=records.length?String(counts[id]):'—'
+  $('caption').textContent=message
+  $('caption').className=warn?'warn':busy?'pending':''
+}
+function add(parent,txt,cls=''){
+  const b=document.createElement('span')
+  b.textContent=txt;b.className=cls;parent.append(b);return b
+}
+function draw(){
+  const titles=['序号 / 来源','机身记录','原始拍摄时间','原始时差','预检结果']
+  $('panel').hidden=!records.length
+  $('list').replaceChildren()
+  if(!records.length)return
+  const head=document.createElement('div');head.className='entry head'
+  titles.forEach(s=>add(head,s))
+  $('list').append(head)
+  records.forEach((v,k)=>{
+    const title=v.kind==='RAF'?'RAF 预览':v.kind==='JPG'?'JPG':'未读'
+    const node=document.createElement('div');node.className='entry'
+    const seq=add(node,'','person')
+    add(seq,String(k+1).padStart(2,'0')+' / '+title,'id')
+    if($('names').checked)add(seq,v.name.replace(/[\u0000-\u001f\u007f\u202a-\u202e\u2066-\u2069]/g,'').slice(0,180),'file')
+    add(node,v.error||(!v.body?'非初代或型号不明':'初代 '+(v.ver||'版本不明')),'body')
+    add(node,flags[v.date||'unknown'],'field').dataset.label=titles[2]
+    add(node,flags[v.zone||'unknown'],'field').dataset.label=titles[3]
+    const c=classification(v)
+    const mark=c==='good'?'字段齐全':c==='lack'?'需核对':v.error?'未读':'其他记录'
+    add(node,mark,'chip'+(c==='good'?'':' warn'))
+    $('list').append(node)
+  })
+}
+const readable=e=>e instanceof Error&&e.constructor===Error&&e.message.length<50?e.message:'读取失败，建议先解压再试'
+async function run(files){
+  if(busy||!files.length)return
+  busy=true;records=[];$('names').checked=false;draw()
+  $('pick').disabled=true;$('drop').setAttribute('aria-busy','true')
+  summary('正在读取文件目录…')
+  try{
+    valid(files.length<=MAX,'请分批选择，每批最多 64 个文件')
+    const queue=[]
+    for(const file of files){
+      if(/\.zip$/i.test(file.name)){
+        let found
+        try{found=await directory(file)}
+        catch(e){queue.push({name:file.name,error:readable(e)});continue}
+        for(const e of found)queue.push({name:e.name,inspect:()=>openMember(file,e)})
+      }else queue.push({name:file.name,inspect:()=>inspectPhoto(file,0,file.size)})
+      valid(queue.length<=MAX,'请分批选择，每批最多 64 张')
+    }
+    valid(queue.length<=MAX,'请分批选择，每批最多 64 张')
+    for(const item of queue){
+      summary('正在核对 '+(records.length+1)+' / '+queue.length+' …')
+      let row
+      try{row=item.error?{error:item.error}:await item.inspect()}
+      catch(e){row={error:readable(e)}}
+      records.push({...row,name:item.name})
+    }
+    busy=false
+    draw()
+    const {good,lack,other}=exportData().counts
+    const text='共 '+records.length+' 项。'
+    if(lack)summary(text+'有 2.13 记录缺少字段或格式异常。请检查机身时间设置，并用未经编辑的直出 JPG 复核。',true)
+    else if(good)summary(text+'可用这批 2.13 记录对照日期后背的换算。'+(other?'另有 '+other+' 项未纳入。':''),false)
+    else summary(text+'未确认初代 GFX100S 2.13 的记录。请查看下方机身记录和字段状态。',true)
+  }catch(e){
+    records=[];busy=false;draw();summary(readable(e),true)
+  }finally{
+    $('pick').disabled=false;busy=false;$('drop').removeAttribute('aria-busy')
+  }
+}
+const initial=$('caption').textContent
+$('reset').onclick=()=>{
+  if(busy)return
+  records=[];$('names').checked=false;$('files').value='';draw();summary(initial);$('pick').focus()
+}
+$('pick').onclick=()=>$('files').click()
+$('files').onchange=()=>{
+  const batch=[...$('files').files]
+  $('files').value='';run(batch)
+}
+$('names').onchange=draw
+$('save').onclick=()=>{
+  if(busy||!records.length)return
+  const payload=JSON.stringify(exportData(),null,2)+'\n'
+  const a=document.createElement('a')
+  const path=URL.createObjectURL(new Blob([payload],{type:'application/json'}))
+  a.href=path;a.download='GFX100S-Exif-Time-Check.json';document.body.append(a);a.click();a.remove()
+  setTimeout(()=>URL.revokeObjectURL(path),30000)
+}
+for(const event of ['dragover','dragleave','drop']){
+  document.addEventListener(event,e=>{
+    e.preventDefault()
+    $('drop').classList.toggle('over',event==='dragover'&&!busy)
+    if(event==='drop'&&e.dataTransfer)run([...e.dataTransfer.files])
+  })
+}
+</script></body></html>

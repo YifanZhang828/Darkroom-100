@@ -1,0 +1,27 @@
+{
+  "distinctWidths": 78,
+  "events": 73,
+  "notMultipleOf32": 39,
+  "parserOnlyNotMultipleOf32": 235,
+  "parserOnlyWidths": 471,
+  "policy": {
+    "crop_candidate": 9645,
+    "roll_locked": 9,
+    "stock": 1719,
+    "wide_only": 246
+  },
+  "primeSeries": 1248,
+  "probeRects": 689,
+  "roles": {
+    "dial": 4680,
+    "guide": 528,
+    "legacy": 6,
+    "legacy_ineligible": 138,
+    "output": 3,
+    "plain": 1296,
+    "prime": 4959,
+    "roll": 9
+  },
+  "sequences": 11,
+  "static": 11619
+}

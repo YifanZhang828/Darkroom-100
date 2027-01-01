@@ -1,0 +1,511 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline' 'wasm-unsafe-eval'; img-src data:">
+<meta name="color-scheme" content="light">
+<title>GFX100S V3.23 · 菜单操作指南</title>
+<style>
+:root{--ink:#1f2e2e;--muted:#51635f;--sheet:#f6f5ef;--line:#c9d1ca;--sea:#126257;--hot:#af3929;--mono:"SFMono-Regular",Consolas,"Liberation Mono",monospace}
+*{box-sizing:border-box}html{scroll-padding:1rem}body{margin:0;background:var(--sheet);color:var(--ink);font:16px/1.68 -apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans CJK SC","PingFang SC","Microsoft YaHei",Arial,sans-serif}
+button,input{font:inherit;color:inherit}button{cursor:pointer;padding:0;border:0;background:none;font-weight:600;touch-action:manipulation}button:disabled{cursor:default}button:focus-visible,a:focus-visible,[tabindex]:focus-visible,input:focus-visible{outline:3px solid #dc762b;outline-offset:3px}
+a{color:var(--sea);text-underline-offset:4px}b,strong{font-weight:700}h1,h2,h3,p{margin:0}h1,h2,h3{line-height:1.24;letter-spacing:-.03em}h1{font-size:clamp(30px,4.2vw,54px);margin:13px 0 14px}h2{font-size:clamp(23px,2.8vw,32px);margin:8px 0 18px}h3{font-size:19px}p+p{margin-top:.75em}code,kbd{font: .92em/1.5 var(--mono);overflow-wrap:anywhere}
+main,header,footer{width:min(1100px,calc(100% - 80px));margin:auto}
+header,nav,footer,.line,.displaytop,.bar,.tools,.buttons,.tick,.action{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{min-height:74px;border-bottom:1px solid var(--line)}header strong{font:bold 21px/1 var(--mono);letter-spacing:-1.25px}header strong i{display:inline-block;width:.43em;height:.43em;margin-right:8px;background:var(--hot)}
+nav{gap:23px;font-size:14px;font-weight:600}nav a{text-decoration:none;color:var(--ink)}nav a:hover{text-decoration:underline}#lang{min-width:86px;border:1px solid #8b9994;padding:6px 13px;border-radius:25px;line-height:1.6}
+main{padding:34px 0 52px}.kicker{font:600 12px/1.5 var(--mono);letter-spacing:1.25px;color:var(--sea)}.intro{display:grid;grid-template-columns:1.47fr 1fr;gap:36px;margin:0 0 30px;align-items:center}.lead{color:var(--muted);max-width:630px}.warn{line-height:1.65;padding:6px 0 6px 19px;border-left:3px solid var(--hot);font-size:14px;color:#5d3932}.warn strong{color:var(--hot);display:block;font-size:16px;margin-bottom:4px}
+.demo{display:grid;grid-template-columns:1.28fr 1fr;gap:clamp(24px,4.6vw,58px);align-items:start}
+.console{border-radius:15px;background:#1d2526;border:1px solid #141b1b;color:#f4f7f8;padding:22px;box-shadow:0 7px 18px #28362e19;min-width:0}
+.displaytop{font:600 12px/1.4 var(--mono);color:#acbbb7;margin-bottom:14px;letter-spacing:.6px}.led{display:inline-block;width:7px;height:7px;border-radius:50%;background:#8bd6af;margin-right:8px}#idx{font-variant-numeric:tabular-nums}
+.lcd{border:5px solid #0e1718;border-radius:7px;background:#364044;min-width:0;overflow:hidden}.bar{min-height:41px;font-size:14px;line-height:1.3;color:#dbe5e4;background:#253031;padding:8px 12px;overflow-wrap:anywhere}.bar b{color:#fff;letter-spacing:.3px}.bar span{font:600 12px/1.3 var(--mono);color:#b7c5c1;text-align:right}
+#menu{background:repeating-linear-gradient(#374245,#374245 41px,#515d5e 41px,#515d5e 42px);min-height:336px}
+#menu button{display:flex;align-items:center;justify-content:space-between;gap:6px;width:100%;min-height:42px;line-height:1.3;text-align:left;padding:6px 10px 6px 11px;border-left:4px solid transparent;font-size:16px;overflow-wrap:anywhere}
+#menu button[aria-current=true]{background:#fbfbf8;border-left-color:#ed4d31;color:#182326}#menu button[aria-current=false]:not(:disabled):hover{background:#455354}#menu button:disabled{color:#c0ccca;opacity:1}#menu button small{font:bold 13px/1.2 var(--mono);color:#a9bdb9;white-space:nowrap}#menu button[aria-current=true] small{color:var(--sea)}#menu button[data-done=true] small{color:#a4f2c9}#menu button[data-done=true][aria-current=true] small{color:var(--sea)}
+#menu button:focus-visible{outline-offset:-3px}.buttons{gap:8px;margin-top:16px}.buttons button{background:#333e40;border:1px solid #566063;border-bottom-width:3px;min-height:46px;border-radius:8px;font:600 15px/1.35 var(--mono);flex:1}
+.buttons button[data-act=ok]{background:#f3f5f1;border-color:#f3f5f1 #f3f5f1 #87918b;color:#162320}.buttons button:active{transform:translateY(1px);border-bottom-width:1px}.buttons button:hover{border-color:#add1c5}.buttons button[data-act=back]{flex:1.6;font-size:13px}
+.right{min-width:0;padding:5px 0 0}.right h2{margin-bottom:13px}.tools{justify-content:flex-start;flex-wrap:wrap;gap:9px}.tools button{min-height:39px;border:1px solid #9aada5;border-radius:6px;padding:6px 12px;font-size:14px;line-height:1.45;text-align:left}.tools button:hover,#lang:hover,.tools button.current{background:#deebe4;border-color:var(--sea);color:#0e524a}
+.path{margin:23px 0 12px;line-height:1.55;font-size:14px;color:var(--sea);font-weight:700;overflow-wrap:anywhere}
+#help{font-size:15px;min-height:6.5em;line-height:1.7}#picked{color:var(--muted);margin:9px 0 0;font-size:14px;min-height:1.7em}.keyhint,.note{font-size:14px;color:var(--muted);line-height:1.66}.keyhint{padding-top:15px;border-top:1px solid var(--line);margin-top:16px}
+.action{margin-top:13px;gap:12px;justify-content:flex-start;font-size:13px;color:var(--muted)}.action button{font-size:14px;color:var(--sea);text-decoration:underline;text-underline-offset:3px;flex-shrink:0}
+section.block{border-top:1px solid var(--line);padding-top:29px;margin-top:43px}.duo{display:grid;grid-template-columns:1fr 1.35fr;align-items:start;gap:44px}.duo p,.step p{font-size:15px;color:#455856}
+table{border-collapse:collapse;width:100%;font-size:15px;text-align:left;font-variant-numeric:tabular-nums;margin-bottom:11px}th,td{border-bottom:1px solid var(--line);padding:10px 5px}th{font-weight:600;color:var(--muted);font-size:13px}td:nth-child(2){font-family:var(--mono)}td:last-child,th:last-child{text-align:right}.triplet{display:grid;gap:25px;grid-template-columns:repeat(3,1fr)}.step{border-top:2px solid var(--sea);padding-top:15px}.step h3{margin-bottom:11px}.step code{font-size:14px}.line{gap:14px;align-items:baseline}#count{font:600 15px/1.5 var(--mono);white-space:nowrap;color:var(--sea)}
+.tick{justify-content:flex-start;padding:13px 0;gap:13px;line-height:1.59;border-top:1px solid var(--line);cursor:pointer;font-size:15px}.tick input{height:21px;width:21px;accent-color:var(--sea);margin:0;flex-shrink:0}.tick:has(:checked){color:var(--sea)}.footnote{margin-top:15px;padding:14px 17px;background:#ebece5;border-radius:7px;font-size:14px}
+footer{padding:23px 0 36px;border-top:1px solid var(--line);font-size:13px;color:var(--muted);align-items:flex-start}footer p{max-width:720px}footer code{white-space:nowrap}
+@media(max-width:875px){main,header,footer{width:calc(100% - 40px)}.console{padding:15px}.demo{gap:22px;grid-template-columns:1.24fr 1fr}.duo{gap:28px}.intro{gap:25px}.triplet{gap:18px}#menu button{font-size:15px}}
+@media(max-width:725px){.intro,.demo,.duo,.triplet{grid-template-columns:1fr}.intro{margin:0 0 23px;gap:19px}.demo{gap:21px}.right{padding:0}.right h2{font-size:24px}header{min-height:61px}header strong{font-size:18px}nav{gap:14px}nav a{display:none}main{padding:25px 0 37px}.warn{padding:2px 0 2px 13px}.duo,.triplet{gap:19px}.console{padding:14px}.displaytop{margin-bottom:11px}#help{min-height:auto}.buttons{margin-top:12px}.tools{gap:7px}.path{margin:16px 0 9px}section.block{margin-top:28px;padding-top:24px}footer{flex-wrap:wrap}.line{flex-wrap:wrap;gap:5px}.line h2{margin-bottom:10px}.lead{font-size:15px}#count{margin-bottom:9px}}
+@media(max-width:405px){main,header,footer{width:calc(100% - 28px)}.lcd{border-width:3px}#menu button{font-size:14px;padding:6px 7px;gap:4px}.console{padding:12px}.buttons button[data-act=back]{font-size:11px;flex:1.75}.buttons{gap:6px}.bar{font-size:13px}.displaytop{font-size:11px}table{font-size:14px}.tools button{font-size:13px}h1{font-size:29px}.right h2{font-size:22px}.intro{gap:15px}.kicker{font-size:11px}}
+@media print{body{background:white;color:black}main,header,footer{width:100%}header nav,.console,.tools,.keyhint,.action,#picked{display:none}.intro,.demo,.duo,.triplet{display:block}.demo{display:none}.step{margin:1em 0}section.block{margin-top:20px;padding-top:14px}.step,.tick,table{break-inside:avoid}footer{margin-top:10px}*{box-shadow:none!important}}
+.previewHead{display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap}
+#date h2{margin-bottom:0}
+#date .tools,.previewHead+div{margin:15px 0}
+#date .tools button{color:var(--sea);background:transparent}
+#date .tools button:hover,#date .tools button:focus{background:#e1eae5}
+.stampGrid{display:grid;grid-template-columns:1.55fr 1fr;gap:12px 26px;align-items:start}
+.stampGrid>*,.stampFields>*{min-width:0}
+.stampFields{display:grid;grid-template-columns:1fr 1fr;gap:12px 18px;margin-top:17px}
+.stampField{display:block;font-weight:700;font-size:13px;color:var(--muted)}
+.stampField select,#moment{width:100%;display:block;line-height:1.5;font-family:inherit;font-weight:500;font-size:15px;color:var(--ink);background:#fffefa;padding:7px 10px;border:1px solid #b2bfb8;min-height:42px;max-width:100%;margin-top:3px;border-radius:6px}
+.stampField select:focus-visible{outline:2px solid var(--sea)}
+.stampField select:disabled{background:transparent;color:#5d6862;opacity:.75}
+#moment{font-family:var(--mono);font-variant-numeric:tabular-nums;width:100%;min-width:0}
+.stampHead,.stampFoot{display:flex;justify-content:space-between;align-items:baseline;gap:9px;flex-wrap:wrap}
+.stampHead{font:600 12px/1.4 var(--mono);letter-spacing:.35px;color:#b6c7c2}
+.stampFoot{font:600 clamp(12px,2.75vw,16px)/1.5 var(--mono);color:#faecdc}
+.print{background:radial-gradient(ellipse at 72% 28%,#363b39,#171e1e 83%);border:1px solid #1b2827;border-radius:13px;box-shadow:inset 0 0 20px #121b1b24;padding:17px 21px}
+.print:focus-within{border-color:var(--sea)}
+.strip{display:flex;align-items:center;justify-content:flex-end;min-height:112px;overflow:hidden}
+#letters{display:block;width:100%;height:auto;filter:drop-shadow(0 0 3px #ff5c283f)}
+#stampMono{accent-color:#ec7a47}.stampFoot label{line-height:1.6;font-family:inherit;cursor:pointer;display:flex;align-items:center;font-size:13px;font-weight:400;gap:3px;color:#c3cfc9}
+#ruleNote{font-weight:600;color:var(--sea);font-size:15px;line-height:1.6;margin:.85em 0}
+#date .asides{padding:0 3px 0 9px}
+#date .asides p{font-size:14px;line-height:1.68;margin:0 0 11px}
+.upgrade{display:grid;grid-template-columns:1fr 1fr;gap:22px 42px}
+.upgrade h3{font-size:18px;margin-bottom:10px}
+.upgrade p{font-size:15px;line-height:1.73;margin-bottom:7px}
+#stills .footnote{padding-top:14px;margin-top:10px}
+#goClock{display:inline-block;margin:12px 0 4px;font-weight:650;font-size:15px}
+@media(max-width:875px){.stampGrid{grid-template-columns:1.3fr 1fr;gap:12px}.print{padding:15px}.stampFields{gap:9px 12px}.strip{min-height:95px}}
+@media(max-width:725px){.stampGrid,.upgrade{grid-template-columns:minmax(0,1fr)}#date .asides{padding:0}.strip{min-height:86px}.stampFields{gap:11px 8px}.stampField select{font-size:14px;padding:4px}.print{padding:13px}.previewHead{gap:5px}.previewHead label{width:100%;max-width:100%}}
+@media(max-width:385px){.stampFields{grid-template-columns:minmax(0,1fr)}}
+@media print{.print{print-color-adjust:exact;-webkit-print-color-adjust:exact;break-inside:avoid}#goClock{display:none}}
+#regions [aria-pressed=true]{background:var(--sea);color:#fff}
+@media(max-width:725px){#menu:has(button:last-child:nth-child(-n+4)){min-height:0}}
+.timeFields{display:grid;grid-template-columns:minmax(0,1fr) 62px 5px 62px;align-items:center;gap:6px}
+.timeFields select{font-family:var(--mono);padding:6px 7px;min-width:0}
+.clockControls{width:316px;max-width:100%}
+@media(max-width:405px){.timeFields{grid-template-columns:minmax(0,1fr) 54px 5px 54px;gap:4px}.timeFields select{padding:4px}#moment{padding:6px;font-size:14px}.clockControls{width:100%}}
+</style>
+</head>
+<body>
+<header><strong><i></i>GFX100S &nbsp;V3.23</strong><nav><a href="#date" data-s="s12"></a><a href="#start" data-s="start"></a><a href="#test" data-s="verify"></a><button id="lang" type="button">English</button></nav></header>
+<main>
+<div class="intro">
+<div><div class="kicker">GFX100S &nbsp; / &nbsp; 2.13 &nbsp; · &nbsp; PHOTOS</div><h1 data-s="title"></h1><p class="lead" data-s="lead"></p></div>
+<div class="warn"><strong data-s="risk"></strong><span data-s="warning"></span></div>
+</div>
+<section class="demo" id="browse">
+<div>
+<div class="console" tabindex="0" id="console" role="region">
+<div class="displaytop"><span><i class="led"></i><span data-s="model"></span></span><span id="idx"></span></div>
+<div class="lcd"><div class="bar"><b id="topic"></b><span id="area"></span></div><div id="menu"></div></div>
+<div class="buttons">
+<button type="button" data-act="up">▲</button><button type="button" data-act="down">▼</button><button type="button" data-act="ok">OK</button><button type="button" data-act="back">DISP/BACK</button>
+</div>
+</div>
+<div class="action"><button id="reset" type="button" data-s="reset"></button><span data-s="resetnote"></span></div>
+</div>
+<div class="right">
+<div class="kicker" data-s="tryit"></div><h2 data-s="go"></h2>
+<div class="tools" id="jump"></div>
+<div aria-live="polite" aria-atomic="true"><div class="path" id="path"></div><p id="help"></p><p id="picked"></p></div>
+<a id="goClock" href="#date" data-s="proof"></a><p class="keyhint" data-s="keyhint"></p>
+</div>
+</section>
+<section class="block" id="date">
+<div class="kicker">01 &nbsp;/&nbsp; DATE BACK</div>
+<div class="previewHead"><h2 data-s="dateTitle"></h2><div class="stampField clockControls">
+<label for="moment" data-s="moment"></label>
+<div class="timeFields"><input id="moment" type="date" min="2008-01-01" max="2099-12-31" value="2026-07-18">
+<select id="hours" aria-label="24H"></select><span aria-hidden="true">:</span><select id="minutes" aria-label="MM"></select></div></div></div>
+<div class="tools" id="regions">
+<button type="button" data-city="1">GMT</button><button type="button" data-city="2" data-s="cn"></button><button type="button" data-city="12" data-s="uk"></button><button type="button" data-city="6" data-s="jp"></button><button type="button" data-city="13" data-s="fr"></button><button type="button" data-city="18" data-s="us"></button><button type="button" data-city="26" data-s="au"></button>
+</div>
+<div class="stampGrid">
+<div>
+<div class="print"><div class="stampHead"><span id="cityCode"></span><span>GFX &nbsp; / &nbsp; 24H</span></div>
+<div class="strip"><canvas id="letters" width="1280" height="96" aria-hidden="true"></canvas></div>
+<div class="stampFoot"><output id="resultClock" aria-live="polite"></output><label><input id="stampMono" type="checkbox"><span data-s="mono"></span></label></div></div>
+<div class="stampFields" id="stampFields"></div>
+<p id="ruleNote" aria-live="polite"></p>
+</div>
+<div class="asides"><h3 data-s="zoneHint"></h3><p data-s="dateIntro"></p><p data-s="dateTip"></p><p data-s="dateGuard"></p><p data-s="dateLimits"></p></div>
+</div>
+</section>
+<section id="stills" class="block">
+<div class="kicker">02 &nbsp;/&nbsp; STILLS</div><h2 data-s="fixedTitle"></h2>
+<div class="upgrade">
+<div><h3 data-s="qTitle"></h3><p data-s="qAction"></p><p data-s="qOpt"></p><p data-s="power"></p></div>
+<div><h3 data-s="singleTitle"></h3><p data-s="singleText"></p><p data-s="singleWB"></p><p data-s="singleRoll"></p></div>
+</div>
+<div class="footnote" data-s="aeLimit"></div>
+</section>
+<section class="block" id="sizes">
+<div class="kicker">03 &nbsp;/&nbsp; JPEG</div><h2 data-s="wide"></h2>
+<div class="duo">
+<div><table><thead><tr><th data-s="size"></th><th data-s="pixel"></th><th data-s="mp"></th></tr></thead>
+<tbody><tr><td>L 21:9</td><td>11648 × 4992</td><td>58.1 MP</td></tr><tr><td>M 21:9</td><td>8256 × 3528</td><td>29.1 MP</td></tr><tr><td>S 21:9</td><td>4000 × 1712</td><td>6.8 MP</td></tr></tbody></table><div class="note" data-s="rounded"></div></div>
+<div><p data-s="wide1"></p><p data-s="wide2"></p><p data-s="wide3"></p></div>
+</div>
+</section>
+<section class="block" id="start">
+<div class="kicker">04 &nbsp;/&nbsp; SD CARD</div><h2 data-s="start"></h2>
+<div class="triplet">
+<div class="step"><h3 data-s="pre"></h3><p data-s="pre1"></p></div>
+<div class="step"><h3 data-s="copy"></h3><p data-s="copy1"></p><p><code>ffinit.bin &nbsp; ffboot.bin<br>MODELS/ &nbsp;&nbsp;&nbsp; LENSES/</code></p></div>
+<div class="step"><h3 data-s="boot"></h3><p data-s="boot1"></p></div>
+</div><div class="footnote" data-s="stop"></div>
+</section>
+<section class="block" id="test">
+<div class="kicker">05 &nbsp;/&nbsp; CAMERA</div><div class="line"><h2 data-s="verify"></h2><span id="count" aria-live="polite"></span></div>
+<div id="tasks"></div>
+<div class="action"><button type="button" id="clear" data-s="clear"></button><span data-s="session"></span></div>
+<div class="footnote" data-s="diag"></div>
+</section>
+</main>
+<footer><p data-s="scope"></p><code>Y.Zhang &nbsp; · &nbsp; GPL-2.0-only</code></footer>
+<noscript>请用支持 JavaScript 的浏览器打开此文件。Open this file in a JavaScript-enabled browser.</noscript>
+<script>
+'use strict'
+const guideData={"pages":{"iq":["size","31","33","2","55","4","5","8","25","26","50","48","24","28","56","57","58","29"],"screen":["41","40","45","44","43","42","38","35","37","39"],"buttons":["33","53","47"],"user":["about"]},"opt":{"2":[["JPEG 画质","JPEG QUALITY"],[["标准","STANDARD"],["超高画质 (Q98)","ULTRA (Q98)"],["最高画质 (Q99)","MAX (Q99)"],["超高动态范围 JPEG","ULTRA HDR JPEG"]]],"4":[["自定义 3D LUT","CUSTOM 3D LUT"],[["关","OFF"],["仅用于显示","DISPLAY ONLY"],["照片及显示","STILLS + DISPLAY"]]],"5":[["自定义配方","CUSTOM RECIPES"],[["关","OFF"],["柔和暖调","WARM SOFT"],["清透冷调","COOL CRISP"],["从存储卡载入","LOAD FROM CARD"]]],"8":[["清晰度处理速度","CLARITY SPEED"],[["关","OFF"],["缩短拍摄等待","NEXT SHOT SOONER"]]],"24":[["颗粒模型","GRAIN MODEL"],[["标准颗粒","STANDARD GRAIN"],["精细乳剂 / 仅 JPEG","EMULSION / JPEG ONLY"]]],"25":[["整卷胶片","ROLL FILM"],[["Kodak Portra 400","Kodak Portra 400"],["Fujifilm PRO 400H","Fujifilm PRO 400H"],["Kodak Kodachrome 64","Kodak Kodachrome 64"],["Kodak Ektachrome E100","Kodak Ektachrome E100"],["Fujifilm NATURA 1600","Fujifilm NATURA 1600"],["CineStill 800T","CineStill 800T"],["Kodak Gold 200","Kodak Gold 200"],["Kodak Ektar 100","Kodak Ektar 100"],["Kodak Tri-X 400","Kodak Tri-X 400"],["Ilford HP5 Plus","Ilford HP5 Plus"],["Ilford Delta 100","Ilford Delta 100"],["Ilford XP2 Super","Ilford XP2 Super"],["Ilford Ortho Plus 80","Ilford Ortho Plus 80"],["Ilford SFX 200","Ilford SFX 200"],["Kodak Portra 160","Kodak Portra 160"],["Kodak Portra 800","Kodak Portra 800"],["Kodak UltraMax 400","Kodak UltraMax 400"],["Kodak ColorPlus 200","Kodak ColorPlus 200"],["Kodak Pro Image 100","Kodak Pro Image 100"],["Fujifilm Superia X-TRA 400","Fujifilm Superia X-TRA 400"],["Fujifilm Fujicolor C200","Fujifilm Fujicolor C200"],["Fujifilm PRO 160S","Fujifilm PRO 160S"],["Fujichrome Velvia 50","Fujichrome Velvia 50"],["Fujichrome Velvia 100","Fujichrome Velvia 100"],["Fujichrome Provia 100F","Fujichrome Provia 100F"],["Fujichrome Provia 400X","Fujichrome Provia 400X"],["Fujichrome Astia 100F","Fujichrome Astia 100F"],["CineStill 50D","CineStill 50D"],["CineStill 400D","CineStill 400D"],["Lomography Color 800","Lomography Color 800"],["Kodak T-MAX 100","Kodak T-MAX 100"],["Kodak T-MAX 400","Kodak T-MAX 400"],["Kodak T-MAX P3200","Kodak T-MAX P3200"],["Fujifilm Neopan Acros II","Fujifilm Neopan Acros II"],["Ilford FP4 Plus","Ilford FP4 Plus"],["Ilford PAN F Plus","Ilford PAN F Plus"],["Ilford Delta 400","Ilford Delta 400"],["Ilford Delta 3200","Ilford Delta 3200"],["Kentmere PAN 100","Kentmere PAN 100"],["Kentmere PAN 400","Kentmere PAN 400"],["Fomapan 100 Classic","Fomapan 100 Classic"],["Fomapan 400 Action","Fomapan 400 Action"],["Rollei RPX 25","Rollei RPX 25"]]],"26":[["整卷画幅和张数","ROLL FORMAT"],[["135，24张","135  24 FRAMES"],["135，36张","135  36 FRAMES"],["120 645，16张","120 645  16 FRAMES"],["120 6X6，12张","120 6X6  12 FRAMES"],["120 6X7，10张","120 6X7  10 FRAMES"],["120 6X8，9张","120 6X8  9 FRAMES"],["120 6X9，8张","120 6X9  8 FRAMES"],["120 6X12，6张","120 6X12  6 FRAMES"],["120 6X17，4张","120 6X17  4 FRAMES"]]],"28":[["日期后背与时区","ROLL DATE BACK"],[["关","OFF"],["固定 GMT（全年）","GMT ALL YEAR"],["北京 CST","BEIJING CST"],["香港 HKT","HONG KONG HKT"],["台北 CST","TAIPEI CST"],["新加坡 SGT","SINGAPORE SGT"],["东京 JST","TOKYO JST"],["首尔 KST","SEOUL KST"],["曼谷 ICT","BANGKOK ICT"],["新德里 IST","NEW DELHI IST"],["加德满都 NPT","KATHMANDU NPT"],["迪拜 GST","DUBAI GST"],["伦敦 GMT/BST","LONDON GMT / BST"],["巴黎 CET/CEST","PARIS CET / CEST"],["柏林 CET/CEST","BERLIN CET / CEST"],["罗马 CET/CEST","ROME CET / CEST"],["马德里 CET/CEST","MADRID CET / CEST"],["雅典 EET/EEST","ATHENS EET / EEST"],["纽约 EST/EDT","NEW YORK EST / EDT"],["多伦多 EST/EDT","TORONTO EST / EDT"],["芝加哥 CST/CDT","CHICAGO CST / CDT"],["丹佛 MST/MDT","DENVER MST / MDT"],["洛杉矶 PST/PDT","LOS ANGELES PST / PDT"],["菲尼克斯 MST","PHOENIX MST"],["安克雷奇 AKST/AKDT","ANCHORAGE AKST / AKDT"],["檀香山 HST","HONOLULU HST"],["悉尼 AEST/AEDT","SYDNEY AEST / AEDT"],["奥克兰 NZST/NZDT","AUCKLAND NZST / NZDT"]]],"29":[["整卷操作","ROLL MENU"],[["保持当前状态","NO CHANGE"],["关闭菜单时装入","LOAD WHEN MENU CLOSES"],["申请退出本卷","ASK TO END THIS ROLL"],["确认退出并保留照片","EXIT & KEEP PHOTOS"]]],"31":[["输出尺寸与超采样","FULL FRAME OUTPUT"],[["跟随图像尺寸","USE IMAGE SIZE"],["50MP 原生M，单张4:3","50MP M / SINGLE 4:3"],["25MP 超采样 4:3 慢","25MP / SINGLE 4:3 SLOW"],["50MP 超采样 4:3 慢","50MP HQ / 4:3 SLOW"]]],"33":[["前拨轮与虚拟定焦","CROP / VIRTUAL LENS"],[["关","OFF"],["按倍率裁切","CROP BY RATIO"],["虚拟定焦，至少25MP","PRIMES / MIN 25MP"],["虚拟定焦，至少36MP","PRIMES / MIN 36MP"],["虚拟定焦，至少50MP","PRIMES / MIN 50MP"],["虚拟定焦，至少12MP","PRIMES / MIN 12MP"]]],"35":[["深色菜单","DARK MENU"],[["关","OFF"],["开","ON"],["星光模式","STARLIGHT MODE"]]],"37":[["液晶屏刷新率 (Hz)","LCD REFRESH (Hz)"],[["50Hz (默认)","50Hz (DEFAULT)"],["60Hz","60Hz"],["59.94Hz","59.94Hz"]]],"38":[["屏幕色彩模式","DISPLAY PROFILE"],[["标准","STANDARD"],["中性 (D65)","NEUTRAL (D65)"],["鲜艳 (户外)","VIVID (OUTDOOR)"],["暖调 (5500K)","WARM (5500K)"],["冷调 (7500K)","COOL (7500K)"],["柔和高光","SOFT HIGHLIGHTS"]]],"39":[["肩屏显示","SUB MONITOR DISP."],[["关","OFF"],["电量及温度","BATTERY + TEMP."],["双轴水平仪","2-AXIS LEVEL"],["完整显示","FULL DISPLAY"]]],"40":[["水平仪及状态","LEVEL / STATUS"],[["关","OFF"],["电量及温度","BATTERY + TEMP."],["双轴水平仪","2-AXIS LEVEL"],["完整显示","FULL DISPLAY"]]],"41":[["取景框线","SURROUND VIEW"],[["关","OFF"],["65:24 全景","65:24 PANORAMA"],["17:6 全景","17:6 PANORAMA"],["3:4 竖幅","3:4 VERTICAL"],["7:6","7:6"],["5:4","5:4"],["1:1 正方形","1:1 SQUARE"],["2.39:1 宽银幕","2.39:1 SCOPE"],["明亮框线","BRIGHT FRAME"],["仅显示1.30倍框线","1.30X FRAME ONLY"],["仅显示1.60倍框线","1.60X FRAME ONLY"],["仅显示2.06倍框线","2.06X FRAME ONLY"],["1.30倍 JPEG 测试","1.30X JPEG TEST"],["1.60倍 JPEG 测试","1.60X JPEG TEST"],["2.06倍 JPEG 测试","2.06X JPEG TEST"]]],"42":[["视频示波器","CINEMA SCOPES"],[["关","OFF"],["亮度波形图","LUMA WAVEFORM"],["矢量示波器","VECTORSCOPE"],["亮度直方图","LUMA HISTOGRAM"],["溢出区域","CLIPPED AREAS"],["波形、矢量及直方图","WAVE + VECTOR + HISTO"],["伪色显示","FALSE COLOR"],["曝光分区","EV ZONES"]]],"43":[["画中画取景","DIRECTORS PIP"],[["关","OFF"],["1.4倍长焦小窗","1.4X TELE WINDOW"],["2.0倍长焦小窗","2.0X TELE WINDOW"],["35/50/80mm 取景框","35/50/80mm FRAMES"]]],"44":[["梯形校正辅助","KEYSTONE GUIDE"],[["关","OFF"],["透视汇聚辅助线","CONVERGENCE GUIDE"],["校正后裁切","CORRECTED CROP"]]],"45":[["抖动指示","SHAKE METER"],[["关","OFF"],["稳定度标靶","STABILITY TARGET"],["标靶及稳定提示","TARGET + STEADY"]]],"47":[["F2 快捷功能","F2 SHORTCUT"],[["关","OFF"],["保存屏幕截图","SAVE SCREENSHOT"],["深色菜单","DARK MENU"],["星光模式","STARLIGHT MODE"],["取景框线","SURROUND VIEW"],["关闭屏幕和取景器","DISPLAYS OFF"]]],"48":[["黑白彩色滤镜","B&W FILTER"],[["关","OFF"],["黄镜 / 轻压蓝天","YELLOW / SOFT SKY"],["橙镜 / 加深蓝天","ORANGE / DARK SKY"],["红镜 / 强烈反差","RED / DRAMATIC SKY"],["绿镜 / 提亮绿叶","GREEN / FOLIAGE"],["蓝镜 / 表现雾气","BLUE / LIGHT HAZE"]]],"50":[["胶片冲洗方式","FILM DEVELOPMENT"],[["标准冲洗","NORMAL DEVELOPMENT"],["减感1档，柔和","PULL -1 / SOFTER"],["增感1档，对比增强","PUSH +1 / CONTRAST"],["增感2档，强反差","PUSH +2 / STRONG"]]],"53":[["Q 键短按","Q BUTTON"],[["关闭屏幕和取景器","Q: DISPLAYS OFF"],["原厂按键功能","Q: NATIVE ACTION"]]],"55":[["色彩处理","COLOUR PIPELINE"],[["原厂","STOCK"],["自然","NATURAL"],["自然翻拍","NATURAL REPRO"]]],"56":[["日期后背格式","DATE FORMAT"],[["YYYY.MM.DD","YYYY.MM.DD"],["YYYY/MM/DD","YYYY/MM/DD"],["YYYY-MM-DD","YYYY-MM-DD"],["YYYY MM DD","YYYY MM DD"],["YYYYMMDD","YYYYMMDD"],["DD.MM.YYYY","DD.MM.YYYY"],["DD/MM/YYYY","DD/MM/YYYY"],["DD-MM-YYYY","DD-MM-YYYY"],["DD MM YYYY","DD MM YYYY"],["DDMMYYYY","DDMMYYYY"],["MM.DD.YYYY","MM.DD.YYYY"],["MM/DD/YYYY","MM/DD/YYYY"],["MM-DD-YYYY","MM-DD-YYYY"],["MM DD YYYY","MM DD YYYY"],["MMDDYYYY","MMDDYYYY"],["YY.MM.DD","YY.MM.DD"],["YY/MM/DD","YY/MM/DD"],["YY-MM-DD","YY-MM-DD"],["YY MM DD","YY MM DD"],["YYMMDD","YYMMDD"],["DD.MM.YY","DD.MM.YY"],["DD/MM/YY","DD/MM/YY"],["DD-MM-YY","DD-MM-YY"],["DD MM YY","DD MM YY"],["DDMMYY","DDMMYY"],["MM.DD.YY","MM.DD.YY"],["MM/DD/YY","MM/DD/YY"],["MM-DD-YY","MM-DD-YY"],["MM DD YY","MM DD YY"],["MMDDYY","MMDDYY"]]],"57":[["日期后背内容","DATE IMPRINT"],[["日期时间和时区","DATE TIME ZONE"],["仅日期","DATE ONLY"],["日期和时间","DATE AND TIME"],["月日和时间","MONTH DAY AND TIME"],["仅月日","MONTH AND DAY"],["仅时间","TIME ONLY"],["月日时间和时区","MONTH DAY TIME ZONE"],["时间和时区","TIME AND ZONE"],["日期和时区","DATE AND ZONE"],["月日和时区","MONTH DAY AND ZONE"]]],"58":[["日期后背夏令时","DAYLIGHT SAVING"],[["按城市自动","DST BY CITY"],["关闭","STANDARD TIME"],["开启","SUMMER TIME"]]],"size":[["图像尺寸","IMAGE SIZE"],[["L 4:3","L 4:3"],["L 3:2","L 3:2"],["L 16:9","L 16:9"],["L 21:9 11648x4992","L 21:9 11648x4992"],["L 1:1","L 1:1"],["L 65:24","L 65:24"],["L 5:4","L 5:4"],["L 7:6","L 7:6"],["M 4:3","M 4:3"],["M 3:2","M 3:2"],["M 16:9","M 16:9"],["M 21:9 8256x3528","M 21:9 8256x3528"],["M 1:1","M 1:1"],["M 65:24","M 65:24"],["M 5:4","M 5:4"],["M 7:6","M 7:6"],["S 4:3","S 4:3"],["S 3:2","S 3:2"],["S 16:9","S 16:9"],["S 21:9 4000x1712","S 21:9 4000x1712"],["S 1:1","S 1:1"],["S 65:24","S 65:24"],["S 5:4","S 5:4"],["S 7:6","S 7:6"]]],"about":[["关于固件 V3.23","ABOUT FIRMWARE V3.23"],[["免费开源固件","FREE & OPEN SOURCE"],["作者 Y.Zhang","AUTHOR Y.Zhang"],["GPL-2.0-only","GPL-2.0-only"],["返回","BACK"]]]},"stock":[6,6,3,6,3,6,7,6,7,7,7,7,6,6,6,6,3,3,2,3,3,6,6,6,6,6,6,6,6,6,7,7,2,6,7,7,7,6,7,7,7,7,6]}
+const text={
+title:['菜单操作指南','Menu field guide'],
+lead:["拍照时短按 Q 熄灭双屏，长按约半秒调出快捷菜单。下方可以试走菜单、比较日期印字，也能查看单张胶片的锁定范围。","Tap Q to blank both displays. Hold for about half a second to open the quick menu. Try the menu paths, compare date imprints and check which film controls lock."],
+s10:["Q 键短按","Q button"],
+s11:["F2 快捷功能","F2 shortcut"],
+s12:["日期后背","Date back"],
+s13:["日期格式","Date format"],
+s14:["显示内容","Imprint"],
+s15:["夏令时","Daylight saving"],
+dateTitle:["日期后背试印","Date back proof"],
+moment:["示例拍摄时刻，按 GMT 输入","Example exposure time in GMT"],
+cn:["北京","Beijing"],
+uk:["伦敦","London"],
+jp:["东京","Tokyo"],
+fr:["巴黎","Paris"],
+us:["纽约","New York"],
+au:["悉尼","Sydney"],
+mono:["黑白试印","Mono proof"],
+zoneHint:["先定时区，再装卷","Choose a zone before loading"],
+dateIntro:["图像质量设置 → 日期后背与时区。机身默认关闭。这里用伦敦的夏天举例，菜单保存和试印会相互同步。勾选黑白只切换示意图，机内颜色跟随片种。","Open IMAGE QUALITY SETTING → ROLL DATE BACK. The camera starts with the stamp off. This guide starts in London in July. The preview follows confirmed choices. Mono changes only the proof. In camera the film determines the colour."],
+dateTip:["选择年月日、日月年或月日年的顺序，再选四位或两位年份。分隔符可以用点、斜线、短横、空格或省略。另有 10 种显示内容。时间统一为 24 小时制。","Choose year first, day first or month first. Pick a two or four digit year and one of five separators, including no separator. Ten field combinations are available. Time uses a 24-hour clock."],
+dateGuard:["固定 GMT 全年不调钟。英国当地时间请选伦敦并设为「按城市自动」。关闭时用标准时间，开启时全年用夏令时间。固定时区不加一小时。","GMT stays fixed all year. For local UK time use London with DST BY CITY. OFF uses standard time and ON forces summer time. Fixed zones ignore the extra hour."],
+dateLimits:["装卷后这四项一起锁定。印字依赖照片中的拍摄时间和 UTC 时差。请先校准机身，缺失或无效时会跳过。自动模式按当前常见换季规则计算，无法还原历年政策变化。","All four settings lock on loading. Set the camera clock and UTC offset correctly. If these fields are missing or invalid the imprint is skipped. Automatic switching uses modern seasonal rules. Historical changes are outside its scope."],
+clockErr:["浏览器未启用 WebAssembly。菜单仍可使用。","WebAssembly is unavailable. The menu still works."],
+zoneOff:["印字已关闭，选一座城市即可试印。","Printing is off. Select a zone for a preview."],
+timeErr:["请输入有效日期和时间。","Enter a valid date and time."],
+off:["不印日期","No imprint"],
+noDST:["固定时区，全年使用同一时差。","This zone keeps the same offset year round."],
+autoDST:["自动按该城市的换季日期调整时间和缩写。","Automatic switching follows this city’s seasonal rules."],
+winter:["夏令时关闭，全年使用标准时间。","Daylight saving is off. Standard time applies year round."],
+summer:["夏令时开启，全年比该城市的标准时间快一小时。","Summer time is forced one hour ahead of this city’s standard time."],
+proof:["试印日期与夏令时 ↓","Try date and daylight settings ↓"],
+fixedTitle:["拍摄时的操作变化","Changes while shooting"],
+qTitle:["Q 键与 F2","Q and F2"],
+qAction:["在 P、S、A 或 M 照片取景界面，短按 Q 关闭屏幕和取景器，半按快门唤醒。相机仍在运行。长按约 0.5 秒交给原厂短按动作，原厂 Q 分配须保留为快捷菜单。","In P, S, A or M still live view, tap Q to blank both displays. Half-press the shutter to wake them. The camera stays on. Holding Q for about 0.5 seconds calls the normal tap action. Keep Q assigned to QUICK MENU."],
+qOpt:["在「设置 → 按钮/拨盘设置 → Q 键短按」选「原厂按键功能」可恢复原按法。F2 快捷功能在同一页，可另选关屏。","To restore the normal gesture choose SET UP → BUTTON/DIAL SETTING → Q BUTTON → Q: NATIVE ACTION. F2 SHORTCUT is on the same page and also offers DISPLAYS OFF."],
+power:["菜单、回放、快门已按下和外接 HDMI 时先不要使用关屏。熄屏后第一次操作用于唤醒。未经功耗仪测量，续航提升未知。","Try blanking with menus closed, playback off, shutter released and HDMI disconnected. Use the first input to wake. Battery savings have not been measured."],
+singleTitle:["普通拍摄的实物胶片","Physical films in single shots"],
+singleText:["在胶片模拟里选 52 款扩展实物片之一，使用 P/S/A/M 单张。固定为 JPG、按片种设定的 HDR、标准冲洗、精细乳剂、无附加黑白滤镜。曝光和 ISO 可调，可立即回看或换片。富士原厂模拟与 9 款数码选项保留原有调节方式。","Select one of 52 physical stocks and use P/S/A/M single frame. It fixes JPEG, film-specific HDR, standard development, emulsion grain and no extra B&W filter. You can set exposure and ISO, review and change film. Factory simulations and nine digital looks retain their controls."],
+singleWB:["白平衡菜单锁定。扩展按日光或灯光片基准补偿颜色。原厂白平衡偏移、动态范围、降噪和锐度等已有设置仍可能影响结果，建议从中性值试拍。","White balance controls lock. Colour compensation targets daylight or tungsten stock. Existing camera settings including WB shift, dynamic range, noise reduction and sharpness may still influence the result. Start with neutral values."],
+singleRoll:["要自选整卷冲洗或滤镜，先切回原厂模拟，再选整卷胶片和参数，最后进「整卷操作」明确装卷。拍满或确认退卷后才能回看。请在同一版本结束自定义日期的胶卷。","To choose a roll treatment or filter, return to a factory simulation, set the film and options, then explicitly load in ROLL MENU. Playback resumes on completion or confirmed exit. Finish custom-date rolls on this version."],
+aeLimit:["实裁达到 2.0× 时临时锁定原厂点测光，低于 2.0× 时恢复当前档的设置。SPOT 表示已选择点测光，AE WAIT 请松开快门等待。FACE AE 表示脸眼识别优先，STD AE 表示机身保留原厂测光。点测光仍取样一个小区域，开启重点 AE 和聚焦区域互锁后会跟随对焦框。","At 2.0× or above, the extension locks the spot selector temporarily. Reducing the crop restores the current bank. SPOT indicates the selection. For AE WAIT, release the shutter and wait. FACE AE leaves face detection in control. STD AE leaves the native selection unchanged. Spot samples a small area and follows the focus frame if linked."],
+risk:['仅适用初代 GFX100S，机身版本 2.13','Original GFX100S with firmware 2.13 only'],
+warning:['非官方扩展，尚未真机验证。可能出现无法开机、照片丢失、机身损坏或保修受影响。请勿用于重要拍摄。','Unofficial extension. No physical camera test yet. Possible startup failure, loss of photos, equipment damage or warranty issues. Keep it off critical shoots.'],
+model:['离线演示','LOCAL DEMO'],reset:['重置演示','Reset demo'],resetnote:['仅供练习，不读写相机或存储卡。','Practice only. No camera or card access.'],
+tryit:['菜单定位  /  中英对照','MENU FINDER  /  ZH · EN'],go:['选择一个入口','Choose a starting point'],
+keyhint:['导航键移动，OK 或右键打开。点按未选中的设置行可定位，再点一次打开。选项内按 OK 保存，DISP/BACK 取消。示意图只列相关行，省略了其他原厂条目。','Move with ▲ or ▼. Press OK or → to open. Tap a setting to highlight it, then tap again to open it. OK saves, DISP/BACK cancels. Other factory rows are omitted in this preview.'],
+size:['图像尺寸','Image size'],start:['写卡与恢复','Card setup and recovery'],verify:['真机核对清单','On-camera checklist'],
+wide:['在「图像尺寸」里选 21:9','Select 21:9 in IMAGE SIZE'],
+pixel:['输出像素','Output pixels'],mp:['约合','Approx.'],rounded:['M 和 S 档按 JPEG 编码行对齐，画幅接近 21:9。','M and S are aligned to JPEG blocks and approximate 21:9.'],
+wide1:['选择「图像质量设置 → 图像尺寸」。L、M、S 各有一项 21:9，均排在同档的 16:9 之后。选回任何普通尺寸即可退出。','Open IMAGE QUALITY SETTING → IMAGE SIZE. Each L, M and S group places 21:9 just after 16:9. Select any standard size to leave the crop.'],
+wide2:['若 21:9 不可选，请使用普通单张 JPEG，关闭 35 mm 格式模式，并在「图像质量设置 → 输出尺寸与超采样」选「跟随图像尺寸」。装卷后尺寸锁定。','If 21:9 is unavailable, use single-frame JPEG, switch off 35 mm format mode and select IMAGE QUALITY SETTING → FULL FRAME OUTPUT → USE IMAGE SIZE. A loaded roll locks image size.'],
+wide3:['扩展从机身的 16:9 JPEG 居中裁切，RAW + JPEG 时只裁 JPEG。机身原生设置仍为 16:9，扩展标记只在本次开机有效。关机重启后需要重新选择 21:9。','The extension crops the center of a 16:9 JPEG. In RAW + JPEG, the RAF is unaffected. The camera stores 16:9. The 21:9 flag lasts for the current session, so select it again after power cycling.'],
+pre:['1　核实机身','1　Check the body'],pre1:['先用普通卡按住 DISP/BACK 开机，确认初代 GFX100S 2.13。备份原卡与设置，保留原卡。另备一张空卡，充满电。','Use a standard card and hold DISP/BACK during startup to confirm the original GFX100S and version 2.13. Back up settings and photos. Keep the original card, prepare a blank spare and fully charge the battery.'],
+copy:['2　复制四项','2　Copy four items'],copy1:['将写卡 ZIP 解压到备用卡根目录，共 11 个文件。不要多套文件夹或混入 DAT、旧版 BIN。保留 LENSES 中四个镜头模板。','Extract the card ZIP to the top of the spare card, 11 files in all. Avoid a wrapper folder, firmware DAT or earlier binaries. Keep the four lens templates.'],
+boot:['3　正常开机','3　Start normally'],boot1:['安全弹出，断开 USB。关机时插到卡槽 1。正常开机，无须进入升级界面。打开「设置 → 用户设置 → 关于固件 V3.23」。','Eject safely and disconnect USB. With power off insert the card into slot 1. Power on normally. Skip the update screen. Open SET UP → USER SETTING → ABOUT FIRMWARE V3.23.'],
+stop:['遇到异常就停止试拍。等写卡结束、指示灯熄灭，正常关机后换回无扩展的普通卡。不要在写入时拔卡或断电。退出扩展后也请复查原机尺寸和画质。','Stop if anything looks wrong. Wait for writing to finish and the access light to go out. Power down normally and replace the card with a plain one. Never pull a card or cut power while writing. Recheck stock size and quality settings afterward.'],
+clear:['清空勾选','Clear checks'],session:['勾选只在本页有效，刷新即清空。','Marks last until this page is reloaded.'],
+diag:['发现异常时，请记录机身版本、菜单语言、P/S/A/M 或 C 档、图像质量、操作顺序和实际停留行。保留原卡、照片及进度记录，先备份再排查。','If a test fails, record body version, language, exposure or custom mode, quality, the exact key sequence and final highlighted row. Keep the original card, photos and roll records intact and back them up first.'],
+scope:['“免费开源固件”指 GPL-2.0-only 授权的 V3.23 照片扩展。富士原厂固件和第三方模型各自适用原许可。此页为操作示意，未连接机身。','Free and open source refers to the V3.23 photo extension under GPL-2.0-only. Fujifilm firmware and third-party models retain their own licences. This menu guide runs independently of the camera.'],
+home:['入口索引','Menu index'],prompt:['请选择位置','Choose an item'],ok:['当前选择','Current choice'],back:['已取消，本次更改未保存。','Cancelled. The previous choice is unchanged.'],saved:['演示已选择','Demo selection'],done:['已完成','Done'],prev:['▲ 上一项','Previous row'],next:['▼ 下一项','Next row'],atstart:['已回到设置页。可选择其他入口。','On the settings page. Choose another shortcut.'],only:['本页只演示选择，不会执行读卡或装卷。','This page illustrates the choice without loading a file or roll.'],
+iq:['图像质量设置','IMAGE QUALITY SETTING'],screen:['设置 → 屏幕设置','SET UP → SCREEN SET-UP'],user:['设置 → 用户设置','SET UP → USER SETTING'],
+buttons:['设置 → 按钮/拨盘设置','SET UP → BUTTON/DIAL SETTING'],
+locked:['已选固定输出。先把「输出尺寸与超采样」改为「跟随图像尺寸」。','A fixed output is selected. Choose USE IMAGE SIZE first.'],
+boundary:['到达本页示例边界。其他原厂项目已省略。','End of the example rows. Other camera items are omitted.'],
+s1:['图像尺寸 · 21:9','Image size · 21:9'],s2:['自定义配方','Recipes'],s3:['整卷胶片','Roll film'],s4:['输出尺寸','Output size'],s5:['取景框线','Surround view'],s6:['屏幕色彩','Display profile'],s7:['关于固件','About'],s8:['前拨轮','Front dial'],s9:['按钮设置入口','Dial shortcut'],
+}
+const notes={
+58:["按城市自动、关闭或开启。关闭为全年标准时间。开启为全年夏令时间。固定 GMT、北京和东京等不调钟。","Automatic follows the city. OFF keeps standard time. ON keeps summer time. Fixed GMT, Beijing and Tokyo keep a constant offset."],
+57:["10 种印字组合可选。若省略年份，月和日仍按所选格式排列。仅时间或时间和时区不受日期格式影响。","Choose among ten field combinations. Omitting the year keeps day and month in the selected order. Time-only options ignore the date format."],
+56:["30 种数字格式，按四位年、两位年分组。每组先年月日，再日月年，最后月日年。每种顺序可用 5 种分隔方式。","There are 30 numeric formats. Four-digit years come first, then two-digit years. Each group contains YMD, DMY and MDY, each with five separators."],
+53:["默认短按关双屏，半按快门唤醒。长按约半秒调用原厂的 Q 短按功能，请保留快捷菜单分配。可选「原厂按键功能」恢复原操作。","Tap to blank both displays and half-press the shutter to wake. Hold about 0.5 s for the normal Q action. Keep Q assigned to QUICK MENU. Q: NATIVE ACTION restores normal handling."],
+47:["机身上的 F2 可以另设快捷操作。例如，选「关闭屏幕和取景器」后，Q 和 F2 都能关屏。","Use F2 for a separate action. Choose DISPLAYS OFF here if you want both Q and F2 to blank the screens."],
+size:['L、M、S 的 21:9 都紧跟同档 16:9。按 OK 选中，再打开「图像尺寸」确认。换回普通尺寸即可关闭。','21:9 follows 16:9 within each of L, M and S. Press OK and reopen IMAGE SIZE to check the selection. Pick a standard size to turn it off.'],
+about:['这里显示扩展版本、开源说明与作者。前三行只读，按 OK 或 DISP/BACK 返回。','This page identifies the extension, licence and author. The first three rows are read-only. OK or DISP/BACK returns to the parent.'],
+31:['共 4 档。要用 21:9 或虚拟定焦，选「跟随图像尺寸」。25MP 和 50MP 超采样用于 4:3 单张 JPEG，需要额外处理时间。25MP 从高分辨率图像缩小，未改变传感器读出。','Four choices. Select USE IMAGE SIZE for 21:9 or a virtual lens. The 25MP and 50MP HQ options process a full 4:3 single JPEG. Downsampling takes time and leaves the sensor readout unchanged.'],
+33:["按前拨轮切换光圈、ISO 和裁切，旋转调倍率或虚拟焦段。实际裁切达到 2.0× 时，关闭脸部及眼睛识别可用自动点测。仅 RAW、整卷与全视角输出不触发。RAW + JPG 共用曝光。","Press the front dial to cycle aperture, ISO and crop. Turn to select magnification or a virtual focal length. Turn face/eye detection off to allow spot at 2.0×. RAW only, film rolls and full-field output are excluded. RAW + JPEG share exposure."],
+25:['43 款胶片可装卷。先选片种，再选规格，最后在「整卷操作」里明确装卷。选片本身不会启动整卷。','Choose one of 43 roll stocks, then a compatible format. Start a roll explicitly in ROLL MENU. Selecting a stock alone does not start one.'],
+26:['画幅和可拍张数跟随片种。换一款「整卷胶片」后，再打开这里查看可选的 135 和 120 规格。','The stock determines the available formats and frame counts. Choose another ROLL FILM and return here to see its 135 and 120 options.'],
+50:["先在原厂模拟下预选整卷冲洗方式。普通实物胶片固定为标准冲洗。装卷后不能更改。","Choose roll development from a factory simulation before loading. Ordinary physical films use standard development. The roll locks on loading."],
+48:["整卷黑白片可预选滤镜。普通实物胶片使用片种固有的光谱响应，不加附加滤镜。","Choose a filter for a B&W roll before loading. Ordinary physical films use their own spectral response without an extra filter."],
+24:["普通实物胶片固定使用精细乳剂。要为整卷自行选择颗粒模型，请先切回原厂模拟。装卷后固定。","Single-frame physical films use emulsion grain. To choose a roll grain model, return to a factory simulation and set it before loading."],
+28:["仅用于整卷。先选固定 GMT 或城市，再在下方三行依次定格式、内容和夏令时。关时不印日期。试印区会跟随保存的选项。","For rolls only. Choose a zone or turn printing off. The next three items set format, content and daylight saving. Confirmed choices appear in the proof below."],
+29:['装卷后仅存 JPEG，拍满自动结束。提前退出请先申请，在 30 秒内再次进入并确认，已拍照片保留。这里仅列举各阶段的动作。','A loaded roll saves JPEG only and ends automatically when full. To leave early, request exit, reopen this list and confirm within 30 seconds. Saved photos remain. This guide lists actions for each stage.'],
+2:["普通实物胶片和已装入的整卷均固定为 HDR JPG。各片种的增益余量不同。原厂模拟下可以调整。","Physical films and loaded rolls use HDR JPEG with film-specific headroom. Return to a factory simulation to adjust the setting."],
+55:['先用「原厂」作基准，再试「自然」或「自然翻拍」。每次只改一个设置，便于比较。','Start with STOCK and compare NATURAL or NATURAL REPRO. Change one setting at a time.'],
+4:['可选仅显示或照片及显示。需要另备有效的 3D LUT 文件，写卡包未附自定义色表。','Choose display only or stills plus display. Supply your own compatible 3D LUT file. The card bundle includes no custom table.'],
+5:['试选「柔和暖调」并确认。重进后移到「清透冷调」，按 DISP/BACK 取消。再次打开时应仍停在「柔和暖调」。末项是「从存储卡载入」，需要另备配方。','Confirm WARM SOFT. Reopen, move to COOL CRISP and press DISP/BACK. On the next visit WARM SOFT should remain selected. The last row, LOAD FROM CARD, needs a separate recipe.'],
+8:['检查关闭与缩短等待两项。实际拍摄间隔还取决于所选画质和机身处理。','Compare OFF and NEXT SHOT SOONER. Actual shot intervals depend on image quality and body processing.'],
+41:['这是取景框线菜单。要保存 21:9 JPEG，请使用「图像尺寸」。','This menu contains framing aids. For a 21:9 JPEG, choose IMAGE SIZE.'],
+40:['查看水平仪和状态信息的组合。','Choose the combination of level and status indicators.'],
+45:['这是取景时的稳定性提示，无法改变机身防抖性能。','This is a visual stability indicator. It does not increase the performance of the camera stabilizer.'],
+44:['选择透视线或校正范围辅助构图。','Use guide lines or a crop indication to frame perspective.'],
+43:['选择放大窗口或焦段框线，辅助取景。','Use a magnified window or focal-length frames while composing.'],
+42:['此处为取景辅助显示。本版只更新照片功能。','These are display aids. This release changes still-photo features only.'],
+38:['屏幕配色只影响观看。调整拍摄配方请到「图像质量设置 → 自定义配方」。','Display profiles affect viewing. Choose photographic recipes in IMAGE QUALITY SETTING → CUSTOM RECIPES.'],
+35:['查看默认、深色和星光模式下的菜单。','Compare the standard, dark and starlight menu views.'],
+37:['调整液晶屏刷新率。该设置与连拍速度无关。','This sets the rear screen refresh rate independently of the still-photo burst rate.'],
+39:['选择肩屏上的附加信息。','Choose additional information for the top display.'],
+}
+const checks=[
+['普通卡核对初代机身 2.13。换备用卡正常开机，关于页显示 V3.23、免费开源固件、作者 Y.Zhang 和 GPL-2.0-only。','Verify original body version 2.13 with a plain card. Start normally with the spare. Check V3.23, FREE & OPEN SOURCE, AUTHOR Y.Zhang and GPL-2.0-only on the About page.'],
+["先用原厂模拟、单张 P 档。核对 Q 分配为快捷菜单。短按 Q，确认双屏关闭且机身仍开机。半按快门唤醒，松开后长按 Q，确认打开快捷菜单。","In P single frame with a factory simulation, check that Q is assigned to QUICK MENU. Tap Q to blank the displays. Half-press the shutter to wake, release, then hold Q to check the quick menu."],
+["选 RAW + JPG 并拍基准片。改选扩展 Portra 400 或 800T，查白平衡、画质和颗粒锁，调 ISO 和曝光，拍摄并确认仅存 JPG、可回放。切回原厂后再拍，检查 RAW + JPG 已恢复。","Start with a RAW + JPEG control. Select Portra 400 or 800T. Verify WB, quality and grain locks. Change ISO and exposure, capture, and confirm JPEG only with immediate playback. Return to a factory simulation and confirm the next shot saves both files."],
+["校准时钟和时差。先试印同一时刻的固定 GMT、伦敦与北京。装卷前选四位年或两位年、印字内容及夏令时。装卷后四行应锁定，拍满或确认退卷后核对印字。","Verify the clock and offset. Preview GMT, London and Beijing at the same instant. Choose a format, fields and daylight saving before loading. Verify all four locks. Check the saved imprint after finishing or confirming exit."],
+['普通单张 JPEG，35 mm 格式模式关闭，无活动整卷。在图像尺寸下方第一行按 OK，看见 4 档。换一档按 DISP/BACK，重进确认原值保留。','Use single-frame JPEG with 35 mm format off and no active roll. Press OK on the first row below IMAGE SIZE. Verify four choices. Change the highlight, cancel and reopen to verify the previous value.'],
+['将输出恢复为跟随图像尺寸。下一行按右键，检查前拨轮的 6 档。保存按倍率裁切，再从按钮/拨盘设置进入，核对相同选择及返回位置。','Set USE IMAGE SIZE. Press → on the following row to show all six dial choices. Save CROP BY RATIO. Reopen through BUTTON/DIAL SETTING and check both the value and the return position.'],
+['拍摄设置 → 测光选平均，关闭脸眼识别、重点 AE 和聚焦区域互锁及曝光锁。固定机位，在 1.8×、2.0×、2.06×、1.8× 各拍一张。中间两张应为点测，末张恢复平均。最后在 1.8× 手动点测再拍一张，用原片核对快门。','Set AVERAGE and turn face detection, focus linkage and AE lock off. Fix the camera. Shoot at 1.8×, 2.0×, 2.06× and 1.8×. Expect spot for the middle pair and average again for the fourth. Manually select spot at 1.8× for a fifth, reference exposure. Compare the shutter speeds.'],
+['图像质量设置 → 自定义配方。确认柔和暖调后重进，改选清透冷调并取消。应仍保留暖调，末行显示从存储卡载入。','In CUSTOM RECIPES, save WARM SOFT. Reopen, highlight COOL CRISP, then cancel. Check that WARM SOFT remains and the last row says LOAD FROM CARD.'],
+['上下滚动，跨页后换方向。检查整卷设置和屏幕设置中的项目可进入、可取消，返回时保留焦点。切到英文再试一次，随后恢复原值。','Scroll across pages in both directions. Open roll and display items and cancel. Confirm the original row stays highlighted. Repeat in English and restore previous settings.'],
+['普通单张 JPEG 下依次试 L、M、S 21:9，拍摄并检查文件尺寸。再选 4:3，确认不再裁成 21:9。','Use single-frame JPEG. Shoot L, M and S at 21:9. Check the files against the table. Select 4:3 and ensure the wide crop clears.'],
+['若已将图像尺寸分配给我的菜单、Fn 或 Q，分别试确认和取消。检查 RAW + JPEG 保留 RAF，再恢复原画质。','For each configured shortcut in MY MENU, Fn or Q, test accept and cancel. Check that RAW + JPEG keeps the RAF. Restore original quality.'],
+['选片不装卷，确认可正常退出。若要试装卷，请用备用卡验证回放锁定、申请退出及确认后恢复。','Choose a film without loading and leave normally. For an optional roll test use the spare card to check playback lock, exit request, confirmation and restored operation.'],
+['待写入结束，正常关机，换回普通卡再开机。核对图像尺寸、画质和原厂菜单。','After writing finishes, power down normally, insert a plain card and start again. Verify image size, quality and stock menus.']
+]
+const el=id=>document.getElementById(id),make=(tag,label)=>{const x=document.createElement(tag);x.textContent=label;return x}
+const {pages,opt,stock}=guideData
+const short=[["s10","53"],["s11","47"],["s12","28"],["s13","56"],["s14","57"],["s15","58"],["s3","25"],["s4","31"],["s8","33"],["s1","size"],["s2","5"],["s5","41"],["s6","38"],["s9","alias"],["s7","about"]]
+let lang=0,root='iq',which='31',value=null,choices={},message='',marks=checks.map(()=>false)
+const tr=key=>text[key][lang],label=pair=>pair[lang]
+const locked=q=>!!choices[31]&&(q==='33'||q==='size')
+function rows(){
+ if(value===null)return pages[root].map(id=>({id,name:label(opt[id][0]),dis:locked(id)}))
+ return opt[which][1].map((pair,id)=>({id,name:label(pair),dis:which==='about'&&id<3})).filter(r=>{
+  if(which!=='26')return true
+  const bit=r.id===0?1:r.id===1?2:4
+  return Boolean(stock[choices[25]]&bit)
+ })
+}
+function jump(q){
+ root=(q==='alias'||q==='47'||q==='53')?'buttons':q==='about'?'user':pages.screen.includes(q)?'screen':'iq'
+ which=q==='alias'?'33':q
+ value=null
+ message=''
+ if(locked(which)){
+  root='iq'
+  which='31'
+  message='locked'
+ }
+ draw()
+}
+function reset(){
+ choices=Object.fromEntries(Object.keys(opt).map(k=>[k,0]))
+ choices[2]=3
+ choices[33]=1
+ choices[28]=12 // London summer example in this guide only
+ choices[26]=(stock[0]&2)?1:(stock[0]&1)?0:2
+ jump('31')
+}
+function act(op,rowId){
+ const main=value===null
+ const available=rows().filter(row=>!row.dis)
+ const current=main?which:value
+ const i=available.findIndex(row=>row.id===current)
+ message=''
+ if(op==='up'||op==='down'){
+  const n=i+(op==='down'?1:-1)
+  if(main&&(n<0||n>=available.length)){
+   message='boundary'
+  }else{
+   const dest=available[(n+available.length)%available.length].id
+   if(main)which=dest
+   else value=dest
+  }
+ }else if(op==='back'){
+  if(main)message='atstart'
+  else{
+   if(which!=='about')message='back'
+   value=null
+  }
+ }else if(op==='ok'){
+  if(rowId!==undefined&&!available.some(r=>r.id===rowId))return
+  if(main){
+   if(rowId!==undefined&&rowId!==which)which=rowId
+   else{
+    value=which==='about'?3:choices[which]
+    if(!rows().some(r=>r.id===value&&!r.dis))value=rows().find(r=>!r.dis).id
+   }
+  }else{
+   if(rowId!==undefined)value=rowId
+   if(which==='29'||which==='5'&&value===3||which==='4'&&value!==0)message='only'
+   else if(which!=='about'){
+    choices[which]=value
+    if(which==='25'){
+     const mask=stock[value]
+     const bit=choices[26]===0?1:choices[26]===1?2:4
+     if(!(mask&bit))choices[26]=(mask&1)?0:(mask&2)?1:2
+    }
+    message='saved'
+   }
+   value=null
+  }
+ }
+ draw()
+}
+function draw(){
+ preview()
+ const main=value===null
+ const items=rows(),selected=main?which:value
+ const pos=items.findIndex(row=>row.id===selected)
+ const first=main?Math.min(Math.floor(pos/8)*8,Math.max(0,items.length-8)):Math.min(Math.max(0,pos-6),Math.max(0,items.length-8))
+ const caption=label(opt[which][0])
+ el('topic').textContent=main?tr(root):caption
+ el('area').textContent=root==='iq'?'I.Q.':'SET'
+ el('idx').textContent=String(pos+1).padStart(2,'0')+' / '+String(items.length).padStart(2,'0')
+ el('path').textContent=tr(root)+' → '+caption
+ el('help').textContent=label(notes[which])
+ const pick=which==='about'?'':label(opt[which][1][choices[which]])
+ el('picked').textContent=message&&message!=='saved'?tr(message):pick?tr(message==='saved'?'saved':'ok')+' · '+pick:''
+ const menu=el('menu')
+ menu.replaceChildren()
+ for(const row of items.slice(first,first+8)){
+  const b=make('button','')
+  b.type='button'
+  b.disabled=!!row.dis
+  b.dataset.id=String(row.id)
+  b.setAttribute('aria-current',String(row.id===selected))
+  const chosen=!main&&which!=='about'&&choices[which]===row.id
+  b.dataset.done=String(chosen)
+  b.append(make('span',row.name),make('small',main?(row.dis?'—':'›'):(chosen?'✓':'')))
+  b.onclick=()=>{act('ok',row.id);el('console').focus({preventScroll:true})}
+  menu.append(b)
+ }
+ const link=root==='buttons'&&which==='33'?'alias':which
+ for(const b of el('jump').children)b.classList.toggle('current',b.dataset.jump===link)
+}
+for(const b of document.querySelectorAll('[data-act]'))b.onclick=()=>{act(b.dataset.act);el('console').focus({preventScroll:true})}
+function keyboard(e){
+ if(e.altKey||e.ctrlKey||e.metaKey||e.target.tagName==='INPUT'||e.target.tagName==='SELECT'||e.target.tagName==='A')return
+ if(e.key==='Enter'&&e.target.tagName==='BUTTON')return
+ const op={ArrowUp:'up',ArrowDown:'down',ArrowLeft:value===null?'back':'ok',ArrowRight:'ok',Enter:'ok',Escape:'back',Backspace:'back'}[e.key]
+ if(!op)return
+ const rect=el('console').getBoundingClientRect()
+ if(!el('console').contains(e.target)&&(rect.bottom<=0||rect.top>=innerHeight))return
+ e.preventDefault()
+ if(e.repeat&&op!=='up'&&op!=='down')return
+ el('console').focus({preventScroll:true})
+ act(op)
+}
+window.addEventListener('keydown',keyboard)
+function count(){el('count').textContent=tr('done')+' '+marks.filter(Boolean).length+' / '+marks.length}
+const clockBytes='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'
+let engine=null
+try{
+ const d=Uint8Array.from(atob(clockBytes),x=>x.charCodeAt(0))
+ engine=new WebAssembly.Instance(new WebAssembly.Module(d)).exports
+}catch(err){engine=null}
+const fields=[28,56,57,58]
+function updateFields(){
+ el('stampFields').replaceChildren()
+ for(const i of fields){
+  const box=make('label',label(opt[i][0]))
+  box.className='stampField'
+  const select=make('select','')
+  select.id='f'+i
+  opt[i][1].forEach((v,n)=>select.add(new Option(label(v),String(n))))
+  select.onchange=()=>{
+   choices[i]=Number(select.value)
+   if(value!==null&&which===String(i))value=null
+   message=''
+   draw()
+  }
+  box.append(select);el('stampFields').append(box)
+ }
+}
+for(const b of document.querySelectorAll('[data-city]'))b.onclick=()=>{
+ choices[28]=Number(b.dataset.city)
+ value=null;message='';draw()
+}
+function stamp(id,time){
+ if(!engine||time.length!==16)return ''
+ const encoded=time.replaceAll('-',':').replace('T',' ')+':00\0+00:00\0'
+ const heap=new Uint8Array(engine.memory.buffer)
+ heap.set(new TextEncoder().encode(encoded),engine.date_in())
+ const ptr=engine.label(id)
+ return String.fromCharCode(...heap.subarray(ptr,ptr+21)).replaceAll('\0','')
+}
+function preview(){
+ const zone=choices[28],daylight=choices[58]
+ const city=label(opt[28][1][zone])
+ const time=el('moment').value+'T'+el('hours').value+':'+el('minutes').value
+ for(const i of fields)el('f'+i).value=String(choices[i])
+ for(const b of document.querySelectorAll('[data-city]'))b.setAttribute('aria-pressed',String(zone===Number(b.dataset.city)))
+ const fixed=zone<=11||zone===23||zone===25
+ el('cityCode').textContent=city
+ const screen=el('letters'),ctx=screen.getContext('2d')
+ ctx.clearRect(0,0,screen.width,screen.height)
+ const id=zone|(choices[56]<<8)|(choices[57]<<13)|(daylight<<17)
+ const printed=zone&&el('moment').validity.valid?stamp(id,time):''
+ el('ruleNote').textContent=tr(!engine?'clockErr':!zone?'zoneOff':!printed?'timeErr':fixed?'noDST':daylight===0?'autoDST':daylight===1?'winter':'summer')
+ el('resultClock').textContent=printed||(zone?'—':tr('off'))
+ if(!printed)return
+ const w=engine.mask_w(),bw=el('stampMono').checked
+ const ptr=engine.mask(Number(bw)),heap=new Uint8Array(engine.memory.buffer)
+ const im=ctx.createImageData(w,96)
+ for(let n=0;n<96*w;n++){
+  const j=4*n,k=heap[ptr+n]
+  im.data[j]=255;im.data[j+1]=bw?255:Math.round(28+k*.36);im.data[j+2]=bw?255:27
+  im.data[j+3]=Math.min(255,k*1.12)
+ }
+ ctx.putImageData(im,screen.width-w,0)
+}
+for(const [name,range,v] of [['hours',24,'18'],['minutes',60,'05']]){
+ const node=el(name)
+ for(let i=0;i<range;i++){
+  const num=String(i).padStart(2,'0')
+  node.add(new Option(num,num))
+ }
+ node.value=v;node.onchange=preview
+}
+el('moment').oninput=preview
+el('stampMono').onchange=preview
+function staticUI(){
+ updateFields()
+ el('hours').setAttribute('aria-label',lang?'Hour (24-hour clock)':'小时（24 小时制）')
+ el('minutes').setAttribute('aria-label',lang?'Minute':'分钟')
+ document.documentElement.lang=lang?'en':'zh-CN'
+ document.title='GFX100S V3.23 · '+tr('title')
+ el('lang').textContent=lang?'简体中文':'English'
+ el('console').setAttribute('aria-label',tr('model'))
+ for(const k of document.querySelectorAll('[data-s]'))k.textContent=tr(k.dataset.s)
+ for(const [id,key] of [['up','prev'],['down','next']])document.querySelector('[data-act="'+id+'"]').setAttribute('aria-label',tr(key))
+ el('jump').replaceChildren()
+ for(const [s,q] of short){
+  const b=make('button',tr(s))
+  b.type='button';b.dataset.jump=String(q)
+  b.onclick=()=>{
+   jump(q)
+   el('console').focus({preventScroll:true})
+   if(innerWidth<=725&&el('console').getBoundingClientRect().top<0)el('console').scrollIntoView({block:'start'})
+  }
+  el('jump').append(b)
+ }
+ el('tasks').replaceChildren()
+ checks.forEach((item,i)=>{
+  const line=make('label',''),c=document.createElement('input')
+  c.type='checkbox';c.checked=marks[i];c.onchange=()=>{marks[i]=c.checked;count()}
+  line.className='tick';line.append(c,make('span',label(item)));el('tasks').append(line)
+ })
+ count()
+}
+el('lang').onclick=()=>{lang=1-lang;staticUI();draw()}
+el('reset').onclick=()=>{reset();el('console').focus({preventScroll:true})}
+el('clear').onclick=()=>{marks.fill(false);document.querySelectorAll('.tick input').forEach(i=>i.checked=false);count()}
+staticUI()
+reset()
+jump('53')
+</script>
+</body>
+</html>

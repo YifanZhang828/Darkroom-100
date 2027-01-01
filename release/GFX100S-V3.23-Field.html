@@ -1,0 +1,210 @@
+<!doctype html>
+<!-- SPDX-License-Identifier: GPL-2.0-only -->
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>初代 GFX100S · V3.23 实拍验收单</title>
+<style>
+:root{color-scheme:light;--paper:#f5f4ee;--ink:#22251f;--muted:#595d52;--line:#d3d4c8;--green:#14584b;--rust:#973c13}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.64 system-ui,"PingFang SC","Microsoft YaHei",sans-serif}
+main{width:min(95%,1070px);margin:auto;padding:25px 15px 40px}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(30px,4vw,44px);line-height:1.2;margin:25px 0 11px}
+h2{font-size:20px;margin-bottom:8px}h3{font-size:17px;font-weight:650;line-height:1.45}
+header,.row,.controls,.counter,.stat{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+header{font:600 14px/1.5 ui-monospace,monospace;color:var(--green);border-bottom:1px solid var(--line);padding-bottom:15px}
+header span:first-child:before{content:"";display:inline-block;width:9px;height:9px;margin-right:10px;background:var(--rust);border-radius:50%}
+.muted,footer{color:var(--muted);font-size:14px}
+.warn{padding:14px 18px;margin:18px 0;border-left:4px solid #a94d1c;background:#f7e9d9;color:#6a300f}
+.track{background:#fffef9;border:1px solid var(--line);padding:17px 20px;border-radius:12px;margin-bottom:14px}
+.counter span:first-child{font-weight:650}.n{font:600 17px/1.45 ui-monospace,monospace}.bad{color:var(--rust)}
+progress{display:block;width:100%;height:10px;margin:10px 0 16px;accent-color:var(--green)}
+progress::-webkit-progress-bar{background:#e9eadf;border-radius:8px}progress::-webkit-progress-value{background:var(--green);border-radius:8px}
+.controls{gap:9px;justify-content:flex-start}button,.file,select,input,textarea{font:inherit;color:inherit;border-radius:7px;border:1px solid #aaaea3;background:white;padding:8px 11px;min-width:0}
+button,.file{cursor:pointer;display:inline-block;text-align:center;font-weight:600;font-size:14px;line-height:1.6}
+button:focus-visible,.file:focus-within,select:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid var(--green);outline-offset:3px}
+button.strong{background:var(--green);color:white;border-color:var(--green)}
+button:hover,.file:hover{box-shadow:0 0 0 1px var(--green)}input[type=file]{clip-path:inset(100%);position:absolute;width:1px;height:1px;overflow:hidden;padding:0;border:0}
+#message{margin-top:10px;font-size:14px;color:var(--green);min-height:1.6em}#message.fail{color:#963914}
+label.sub{display:block;font-size:14px;color:var(--muted);margin-top:14px}
+textarea,input[type=text]{display:block;width:100%;margin-top:5px;resize:vertical;line-height:1.45;min-height:42px;font-size:15px}
+fieldset{padding:0;border:0;min-width:0;margin:0}
+details{border:1px solid var(--line);border-radius:12px;margin:12px 0;background:#fffef9}
+summary{cursor:pointer;font-weight:650;font-size:18px;padding:17px 20px}
+summary span{float:right;font-size:14px;color:var(--green);font-weight:600}
+.unit{border-top:1px solid #e0dfd4;padding:17px 20px;break-inside:avoid}
+.unit[data-state="bad"]{border-left:4px solid #b04e1f;background:#fff4ec}
+.unit[data-state="ok"] select{color:var(--green);background:#edf6ed;border-color:#79a998}
+.unit[data-state="bad"] select{color:#873307;border-color:#b96426}
+.unit select{min-width:138px;font-size:15px;padding:7px 8px}
+.unit p{font-size:15px;margin:6px 0 10px}
+.num{display:inline-block;font:600 14px ui-monospace,monospace;color:var(--green);margin-right:9px}
+aside{padding:19px;margin:20px 0;background:#e7efe9;border-radius:12px}aside p{font-size:15px}
+footer{margin-top:22px;padding-top:12px;border-top:1px solid var(--line)}
+#printOnly,.printValue{display:none;white-space:pre-wrap;overflow-wrap:anywhere}
+@media(max-width:560px){main{width:100%;padding:20px 14px}header{font-size:12px}summary{font-size:16px}summary span{font-size:13px}.track,.unit,summary,.warn{padding:14px}.controls{display:grid;grid-template-columns:1fr 1fr}.row{display:grid;gap:9px;grid-template-columns:1fr}.unit select{width:100%}.unit textarea,input[type=text]{font-size:16px}}
+@media print{body{background:white}main{width:100%;padding:5px}.controls,select,textarea,input,progress,#message,.file{display:none!important}.printValue,#printOnly{display:block}details{break-inside:auto}.warn,aside{border:1px solid #aaa}summary,header,h3{break-after:avoid}}
+</style>
+</head>
+<body><main>
+<header><span>GFX100S　/　V3.23</span><span>机身 2.13　·　照片扩展</span></header>
+<h1>实拍验收单</h1>
+<p>仅记录你在初代机身看到的结果。遇到异常时写下最后一步、画面、指示灯状态和文件编号。</p>
+<p class="warn"><b>先保护原片和机身。</b>保留原卡，备份照片和设置，用满电电池和已检查的备用空卡试拍。若无法唤醒、写卡持续异常或按键失灵，立即停止测试。写卡时不要拔卡或断电。</p>
+<section class="track">
+<div class="counter"><span id="done">等待载入</span><span id="counts" class="muted"></span></div>
+<progress id="progress" value="0" max="1" aria-label="已实测比例"></progress>
+<div class="controls">
+<button class="strong" type="button" id="save">保存进度</button>
+<label class="file">读入进度<input id="load" type="file" accept=".json,application/json"></label>
+<button type="button" id="send">导出文字记录</button><button type="button" id="paper">打印或存为 PDF</button>
+</div>
+<p id="message" role="status" aria-live="polite">本页离线使用，不上传、不自动保存。关闭前请保存进度，稍后可读入 JSON 继续。</p>
+<label for="setup" class="sub">本次测试设置，可填镜头、卡槽、卡型和机身时区</label>
+<input id="setup" maxlength="400" type="text" autocomplete="off" placeholder="例如 GF 50mm、卡槽 1、北京时间"><p class="printValue"></p>
+</section>
+<noscript>请启用 JavaScript，或使用工具包里的「真机验收单.md」。</noscript>
+<section id="list"></section>
+<aside>
+<h2>五张测光记录</h2>
+<p>在 Spot 核对页选择五张原片，展开文字记录，复制到这里。测光方式和曝光值分别核对。点测锁定后，场景明暗变化仍会影响快门。</p>
+<label class="sub" for="memo">测光表现和其他现象</label>
+<textarea id="memo" rows="2" maxlength="1500" placeholder="可填画幅、倍率、测光方式、快门速度和现象"></textarea><p class="printValue"></p>
+</aside>
+<footer>此表仅记录人工观察，不能代替机身安全认证。测试后等指示灯熄灭，正常关机，换回普通卡并检查原厂设置。请勿在未完成新格式胶卷时切回旧版。<br>Y.Zhang　·　GPL-2.0-only</footer>
+</main>
+<script>
+'use strict'
+const groups=[
+ ['启动与操作',[
+  ['boot','核对版本与启动','确认初代 GFX100S 和原厂 2.13。用卡检查页核对全部 11 个文件。测试卡放卡槽 1，正常开机，在「设置 → 用户设置」查看「关于固件 V3.23」。不要执行固件升级。'],
+  ['blank','Q 短按关屏，半按唤醒','在 P/S/A/M 照片取景、机身空闲时试。等机身从节电状态恢复，解除按键锁并断开 HDMI。短按松开 Q 后靠近和移开目镜，LCD 和 EVF 都应保持熄灭。半按即可唤醒，按原有设置对焦和测光。只需唤醒时别按到底。分别从 LCD、EVF 各试一次。'],
+  ['quick','Q 长按快捷菜单','保留 Q 的原厂快捷菜单分配。按住约 1 秒后松手，应只进入快捷菜单一次。菜单可操作，松手不熄屏。菜单或回放中按 Q 不应误关屏。'],
+  ['f2','F2 与 Q 可分别设置','「设置 → 按钮/拨盘设置」应显示 F2。临时将 F2 设为「关闭屏幕和取景器」，半按唤醒，再选「关」恢复原分配。将 Q 键短按改回原厂功能试一次，之后恢复短按关屏。']
+ ]],
+ ['2× 数码裁切与点测',[
+  ['ae-start','1.8× 保留原选择','用原厂模拟、单张 JPG 4:3、A 档、固定 ISO、0 EV 补偿。关闭脸部和眼睛识别、重点 AE 和聚焦区域互锁、曝光锁和 35 mm 格式。选「平均」测光、跟随图像尺寸、按倍率裁切。固定机位，用 Spot 页测试图或明亮背景中央放暗纸，在 1.8× 拍第 1 张。'],
+  ['ae-spot','2.0× 进入，2.06× 保持','每次松开快门再转前拨轮，等显示 SPOT。2.0× 和 2.06× 各拍一张，依次为第 2、3 张。若尝试通过菜单或 Q 改测光，应不能修改。出现 AE WAIT 时先松手，提示消失后再拍。'],
+  ['ae-resume','退到 1.8× 恢复平均','退回 1.8×，核对测光项恢复且可调。保持「平均」不变拍第 4 张。再在「拍摄设置 → 测光」手动选「点」，仍在 1.8× 拍第 5 张。之后恢复原设置。'],
+  ['ae-compare','比较五张快门和 EXIF','用 Spot 页核对。原选择和手动点测应有足够反差。第 2、3 张应接近第 5 张，第 4 张应接近第 1 张。若 EXIF 与图标不同，请分开记录。无法区分时保持待实测，换场景重拍。'],
+  ['ae-priority','脸眼优先与非裁切状态','回到 2.0×，开启脸部识别应看到 FACE AE。整体关闭后恢复 SPOT。单独 RAW、只有辅助线或全幅输出生效时，确认没有扩展强制点测。退回正常拍摄，复核自己的测光和识别设置。']
+ ]],
+ ['普通单张与胶片锁定',[
+  ['native','原厂模拟可调','未装卷时选一款原厂模拟，使用单张和 RAW＋JPG，关闭多重曝光和合成。记下白平衡、颗粒、色调和锐度。实拍确认两个文件可打开。'],
+  ['look','选实物片后只存 JPG','选 Kodak Portra 400。检查 HDR、颗粒、白平衡、动态范围、锐度等在菜单、Q 和分配的按键中都不能被改动。光圈、快门和 ISO 仍按曝光模式可调。拍一张，仅存 JPG，可立即回放。'],
+  ['glow','片名和亮部处理','切换到 CineStill 800T，拍暗背景下的灯。检查亮部周边红晕和回放片名，确认普通换片没有自动装卷。保留未转存的 JPG 便于核对。'],
+  ['restore','离开实物片后恢复','保存完成再切回原厂模拟，核对之前的画质、白平衡、颗粒等设置。试拍并确认 RAW＋JPG 恢复，记录有无遗留锁定。']
+ ]],
+ ['日期后背和整卷',[
+  ['setup-date','装卷前选择印字内容','在「图像质量设置 → 日期后背与时区」选伦敦。分别试选格式、内容和夏令时，再选按城市自动、完整日期加时分和时区。相机日期与实际拍摄地时差要正确。关闭机身 35mm 格式和间隔拍摄。在「整卷胶片」另选支持 120 的片种，用 6×17 四张卷。'],
+  ['dated','装卷锁定与自然取景','用「整卷操作」装卷后再拍第一张。卷内保持原来的 P/S/A/M 档位。取景应使用自然预览。时区、格式、内容、夏令时与片种、颗粒等均锁定，不能回看或换片。'],
+  ['restart','正常关机续拍','等写卡灯熄灭，正常关机再开，确认片种、画幅、已拍张数和印字选项保持。不要模拟断电。'],
+  ['finish','拍满后自动退出','拍完整卷。若用 6×17，第四张成功保存后应可回放，四张都仅有 JPG。选择另一款普通胶片不应自动开始新卷。'],
+  ['read','核对每张与末张印字','查看右下角。用 Date-Check 对照原始 JPG 与装卷时的四项设置，核对分隔符、时分、时区和跨日。末张也应有印字。若 EXIF 缺字段，请在备注说明。'],
+  ['exit','误装卷时退出','试装一卷，再申请退出。关菜单后 30 秒内重进，先取消并核对张数，再重新申请、确认退出并关菜单。期间成功拍照会取消申请。已拍 JPG 应保留，无需拍满即可退出。'],
+  ['dst','比较手动开关','如需实拍对照，在伦敦分别选择关闭和开启，各完成一卷。按实际拍摄时刻对照，标准时为 GMT，夏令时为 BST。固定 GMT、北京、东京始终使用本来时差。']
+ ]],
+ ['照片与恢复',[
+  ['crop','裁切、宽幅与文件完整性','退出胶卷，输出设为跟随图像尺寸。前拨轮切换到数码裁切并转动，核对画框与保存范围。另试 21:9。逐张打开 JPG，检查尺寸与有无破图。'],
+  ['recover','换回普通卡','确认没有未完成的卷。等写卡灯熄灭后正常关机，换回普通卡启动，核对按键和原有设置。']
+ ]]
+]
+const $=id=>document.getElementById(id),statusText=['待实测','符合预期','遇到异常','未测试'],codes=['todo','ok','bad','skip']
+const rows=[],panels=[],schema='GFX100S/2.13/photos/3.23/field/1'
+let dirty=false,revision=0
+function node(tag,cls,text){
+ const el=document.createElement(tag)
+ if(cls)el.className=cls
+ if(text)el.textContent=text
+ return el
+}
+function tell(s,fail=false){$('message').textContent=s;$('message').className=fail?'fail':''}
+for(const [group,list] of groups){
+ const panel=node('details');panel.open=panels.length<2
+ const summary=node('summary','',group),part=node('span')
+ summary.prepend(part);panel.append(summary);$('list').append(panel)
+ const local=[];panels.push({panel,part,local})
+ for(const [id,title,method] of list){
+  const line=node('div','unit'),header=node('div','row'),h=node('h3','',title)
+  h.prepend(node('span','num',String(rows.length+1).padStart(2,'0')))
+  const pick=node('select');pick.id='test-'+id;pick.setAttribute('aria-label',title+'结果')
+  codes.forEach((c,i)=>pick.add(new Option(statusText[i],c)))
+  const notes=node('textarea');notes.rows=1;notes.maxLength=600
+  notes.placeholder='备注或文件编号';notes.id='note-'+id;notes.setAttribute('aria-label',title+'备注')
+  header.append(h,pick);line.append(header,node('p','',method),notes,node('div','printValue'))
+  panel.append(line)
+  const rec={id,group,title,method,pick,notes,line}
+  rows.push(rec);local.push(rec)
+ }
+}
+const completed=r=>['ok','bad'].includes(r.pick.value)
+function refresh(){
+ let flags=rows.filter(r=>r.pick.value==='bad').length
+ const n=rows.filter(completed).length
+ $('progress').max=rows.length;$('progress').value=n
+ $('done').textContent='已实测 '+n+' / '+rows.length+' 项'
+ $('counts').textContent='符合 '+(n-flags)+'　异常 '+flags+'　未测或待测 '+(rows.length-n)
+ $('counts').className=flags?'bad':'muted'
+ for(const {local,part} of panels){
+  part.textContent=local.filter(completed).length+' / '+local.length
+ }
+ for(const r of rows){
+  r.line.dataset.state=r.pick.value
+  r.notes.nextElementSibling.textContent=statusText[r.pick.selectedIndex]+'　'+r.notes.value
+ }
+ for(const k of ['setup','memo'])$(k).nextElementSibling.textContent=$(k).value
+}
+function change(){
+ revision++;dirty=true;refresh();tell('有未保存的修改。关闭前请保存进度。')
+}
+for(const r of rows){r.pick.onchange=change;r.notes.oninput=change}
+$('setup').oninput=$('memo').oninput=change
+function data(){
+ return {schema,setup:$('setup').value,memo:$('memo').value,rows:rows.map(r=>({id:r.id,result:r.pick.value,note:r.notes.value}))}
+}
+function download(name,text,type){
+ const a=node('a');a.download=name
+ const src=URL.createObjectURL(new Blob([text],{type}))
+ a.href=src;document.body.append(a);a.click();a.remove()
+ setTimeout(()=>URL.revokeObjectURL(src),2000)
+}
+$('save').onclick=()=>{
+ download('GFX100S-V3.23-Field.json',JSON.stringify(data(),null,2)+'\n','application/json')
+ tell('已请求下载进度。请在关闭页面前确认 JSON 已保存。')
+}
+$('send').onclick=()=>{
+ let last='',lines=['初代 GFX100S · 原厂 2.13 · 照片扩展 V3.23 · 手工验收记录',$('done').textContent,$('counts').textContent,'测试设置　'+$('setup').value]
+ for(const r of rows){
+  if(last!==r.group){last=r.group;lines.push('',last)}
+  lines.push('['+statusText[r.pick.selectedIndex]+'] '+r.title+(r.notes.value?'　'+r.notes.value:''))
+ }
+ lines.push('','测光和其他记录',$('memo').value)
+ download('GFX100S-V3.23-Field.txt','\ufeff'+lines.join('\n')+'\n','text/plain;charset=utf-8')
+ tell('已请求下载文字记录。需要稍后继续填写，请另存 JSON 进度。')
+}
+$('load').onchange=async function(){
+ const file=this.files[0];this.value=''
+ if(!file)return
+ const old=revision
+ try{
+  if(file.size>160000)throw 0
+  const obj=JSON.parse(await file.text())
+  const valid=(s,n)=>typeof s==='string'&&s.length<=n
+  if(obj.schema!==schema||!valid(obj.setup,400)||/[\r\n]/.test(obj.setup)||!valid(obj.memo,1500)||!Array.isArray(obj.rows)||obj.rows.length!==rows.length)throw 0
+  if(!rows.every((r,i)=>obj.rows[i]&&r.id===obj.rows[i].id&&codes.includes(obj.rows[i].result)&&valid(obj.rows[i].note,600)))throw 0
+  if(old!==revision){tell('读取期间有新的修改，未覆盖。',true);return}
+  if(dirty&&!confirm('读入会替换本页填写的记录。确认继续吗？')){tell('已取消，保留本页记录。');return}
+  $('setup').value=obj.setup;$('memo').value=obj.memo
+  rows.forEach((r,i)=>{r.pick.value=obj.rows[i].result;r.notes.value=obj.rows[i].note})
+  dirty=false;revision++;refresh();tell('已从本机恢复记录。继续修改后请重新保存。')
+ }catch{tell('无法读入。请选择本版生成的完整进度 JSON，现有记录已保留。',true)}
+}
+let beforePrint=null
+addEventListener('beforeprint',()=>{if(!beforePrint)beforePrint=panels.map(({panel})=>panel.open);panels.forEach(({panel})=>panel.open=true);refresh()})
+addEventListener('afterprint',()=>{if(beforePrint)panels.forEach(({panel},i)=>panel.open=beforePrint[i]);beforePrint=null})
+$('paper').onclick=()=>window.print()
+refresh()
+</script>
+</body>
+</html>

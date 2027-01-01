@@ -1,0 +1,32 @@
+[
+  {
+    "name": "ANIMAL.GSC",
+    "size": 100920,
+    "sha256": "56bba44127a90ef958d00dc7a3494d965ea9d8b280d3685f8d2b2b1d6a2bce3f",
+    "url": "https://github.com/YutingXu/GFX100SFirmwarePatch/releases/download/v0.2/ANIMAL.GSC"
+  },
+  {
+    "name": "BIRD.GSC",
+    "size": 100520,
+    "sha256": "04a7439e2b93fc0de2532ac0b754fe0b5cc44b32cef7dfdac919bbc78de194f7",
+    "url": "https://github.com/YutingXu/GFX100SFirmwarePatch/releases/download/v0.2/BIRD.GSC"
+  },
+  {
+    "name": "EYE.GSC",
+    "size": 16824,
+    "sha256": "8abddd292de42d5991017153dc95b1245b47fd32f3cd8388f71261b1b8eff25a",
+    "url": "https://github.com/YutingXu/GFX100SFirmwarePatch/releases/download/v0.2/EYE.GSC"
+  },
+  {
+    "name": "PEOPLE.GSC",
+    "size": 101120,
+    "sha256": "612e7f583abd6f96bb851d51369d327644802ecd9ecff7941ce56777d7cf63a9",
+    "url": "https://github.com/YutingXu/GFX100SFirmwarePatch/releases/download/v0.2/PEOPLE.GSC"
+  },
+  {
+    "name": "VEHICLE.GSC",
+    "size": 100920,
+    "sha256": "73f3ed1034bc07dab750c767a4a26a07b57e8a18119599ce7f50563f76d3c68a",
+    "url": "https://github.com/YutingXu/GFX100SFirmwarePatch/releases/download/v0.2/VEHICLE.GSC"
+  }
+]
